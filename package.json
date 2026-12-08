@@ -1,0 +1,28 @@
+{
+  "name": "tg-testlab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "tests",
+    "app"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "lint": "eslint shared server tests",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspaces --if-present",
+    "start": "npm start -w server",
+    "postinstall": "npm run build -w shared"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

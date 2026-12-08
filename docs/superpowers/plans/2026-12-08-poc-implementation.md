@@ -8,7 +8,7 @@
 
 **Architecture:** npm workspaces in one repo. `shared/` holds Zod schemas and the typed API contract. `server/` (Fastify) owns files, Git, secrets, GitLab/Jira, Playwright and the `claude` CLI, and serves REST + SSE on `localhost:4321`. `app/` (Angular) only talks to that API through an `ApiClient` interface, with a fixture implementation so it can be built before the server exists. `tests/` is the Playwright project the server runs.
 
-**Tech Stack:** Node 22, TypeScript strict, Fastify 5, Zod 3, `yaml`, `simple-git`, `@napi-rs/keyring`, `@playwright/test` + `playwright`, `ajv` + `ajv-formats`, `@apidevtools/swagger-parser`, `exceljs`, Vitest; Angular (latest stable, standalone, signals), Angular CDK.
+**Tech Stack:** Node 22+, TypeScript strict, Fastify 5, Zod 4, `yaml`, `simple-git`, `@napi-rs/keyring`, `@playwright/test` + `playwright`, `ajv` + `ajv-formats`, `@apidevtools/swagger-parser`, `exceljs`, Vitest; Angular (latest stable, standalone, signals), Angular CDK.
 
 **Spec:** `docs/superpowers/specs/2026-12-08-tg-testlab-poc-design.md`. **Mockups:** `design/poc-mockups/` (screens in `screens/*.html`, screenshots in `screenshots/`, design tokens in the `<style>` block of any `source/*.dc.html`).
 
