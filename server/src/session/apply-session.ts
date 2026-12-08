@@ -1,4 +1,4 @@
-import type { BrowserContext, Page } from 'playwright';
+import type { BrowserContext, Cookie, Page } from 'playwright';
 import { CONTEXT_KEYS, SESSION_KEYS, SYNC_FLAGS, TOKEN_KEYS } from './bpa-profile.js';
 import type { Session } from './login.js';
 
@@ -40,17 +40,24 @@ export async function applyIsolated(context: BrowserContext, s: Session): Promis
 }
 
 /**
- * Same-window mode (spec §6.2, like the extension's runSwitch): clear cookies, clear every session key
- * in both storages, write the new session and the sync flags, then load `landing` or reload the current URL.
+ * Same-window mode (spec §6.2, like the extension's runSwitch):
+ * 1. cookies first: clear all (the IdP SSO cookie always goes, it belongs to the previous user), then put back
+ *    this user's own app/gateway cookies saved when we last left them;
+ * 2. clear every session key and every tab-sync key (`*_st`) in both storages; tokens only in sessionStorage;
+ * 3. write the new session and the sync flags, then navigate (never location.reload) to `landing` or the current URL.
  */
-export async function applySameWindow(page: Page, s: Session, landing: string | 'stay'): Promise<void> {
+export async function applySameWindow(page: Page, s: Session, landing: string | 'stay', cookies: Cookie[] = []): Promise<void> {
   const current = page.url();
   const onOrigin = current.startsWith(s.origin + '/') || current === s.origin;
   const target = landing === 'stay' && onOrigin ? current : new URL(landing === 'stay' ? '/' : landing, s.origin).toString();
   await page.context().clearCookies();
+  if (cookies.length) await page.context().addCookies(cookies);
   if (!onOrigin) await page.goto(new URL('/', s.origin).toString(), { waitUntil: 'commit' }).catch(() => undefined);
   await page.evaluate((p) => {
     for (const k of p.clear) { sessionStorage.removeItem(k); localStorage.removeItem(k); }
+    for (const store of [sessionStorage, localStorage]) {
+      for (const k of Object.keys(store)) if (k.endsWith('_st')) store.removeItem(k);
+    }
     for (const [k, v] of Object.entries(p.session)) sessionStorage.setItem(k, v);
     for (const [k, v] of Object.entries(p.local)) localStorage.setItem(k, v);
   }, payload(s));

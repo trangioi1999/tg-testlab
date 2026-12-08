@@ -10,7 +10,8 @@
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
     "testlab": "tsx src/cli.ts",
-    "demo": "tsx src/testing/demo.ts"
+    "demo": "tsx src/testing/demo.ts",
+    "switch-check": "tsx src/switch-check.ts"
   },
   "dependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",

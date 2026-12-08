@@ -31,6 +31,8 @@ export class FakeBpa {
   readonly refresh = new Map<string, Grant>();
   readonly contexts = new Map<string, string>();
   readonly log: string[] = [];
+  /** Origin header of each request in `log` (undefined for server-to-server calls). */
+  readonly origins: (string | undefined)[] = [];
   origin = '';
   accessTtlSec: number;
   refreshTtlSec: number;
@@ -89,6 +91,7 @@ export class FakeBpa {
     const url = new URL(req.url ?? '/', this.origin);
     const body = await readBody(req);
     this.log.push(`${req.method} ${url.pathname}`);
+    this.origins.push(req.headers.origin);
     const json = (status: number, data: unknown, headers: Record<string, string> = {}) => {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Access-Control-Expose-Headers': CONTEXT_HEADER, ...headers });
       res.end(JSON.stringify(data));
