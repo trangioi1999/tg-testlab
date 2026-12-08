@@ -4,6 +4,7 @@ import { PlaceholderComponent } from './features/placeholder';
 import { NotFoundComponent } from './features/not-found';
 import { SetupComponent } from './features/setup/setup';
 import { SettingsComponent } from './features/settings/settings';
+import { UsersComponent } from './features/users/users';
 
 export const routes: Routes = [
   { path: 'setup', component: SetupComponent },
@@ -21,7 +22,7 @@ export const routes: Routes = [
       { path: 'runs', component: PlaceholderComponent, data: { title: 'Lần chạy' } },
       { path: 'runs/:id', component: PlaceholderComponent, data: { title: 'Chi tiết lần chạy' } },
       { path: 'test-cases', component: PlaceholderComponent, data: { title: 'Test cases' } },
-      { path: 'users', component: PlaceholderComponent, data: { title: 'Test users và roles' } },
+      { path: 'users', component: UsersComponent },
       { path: 'settings', component: SettingsComponent },
       { path: '**', component: NotFoundComponent },
     ],
