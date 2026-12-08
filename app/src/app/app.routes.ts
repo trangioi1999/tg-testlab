@@ -2,9 +2,11 @@ import { Routes } from '@angular/router';
 import { ShellComponent } from './shell/shell';
 import { PlaceholderComponent } from './features/placeholder';
 import { NotFoundComponent } from './features/not-found';
+import { SetupComponent } from './features/setup/setup';
+import { SettingsComponent } from './features/settings/settings';
 
 export const routes: Routes = [
-  { path: 'setup', component: PlaceholderComponent, data: { title: 'Khởi tạo' } },
+  { path: 'setup', component: SetupComponent },
   {
     path: '',
     component: ShellComponent,
@@ -20,7 +22,7 @@ export const routes: Routes = [
       { path: 'runs/:id', component: PlaceholderComponent, data: { title: 'Chi tiết lần chạy' } },
       { path: 'test-cases', component: PlaceholderComponent, data: { title: 'Test cases' } },
       { path: 'users', component: PlaceholderComponent, data: { title: 'Test users và roles' } },
-      { path: 'settings', component: PlaceholderComponent, data: { title: 'Cài đặt' } },
+      { path: 'settings', component: SettingsComponent },
       { path: '**', component: NotFoundComponent },
     ],
   },
