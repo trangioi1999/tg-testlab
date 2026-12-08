@@ -12,6 +12,7 @@ import { playwrightExecutor } from './runner/playwright-job.js';
 import { RunQueue } from './runner/queue.js';
 import { RunStore } from './runner/run-store.js';
 import { runRoutes } from './routes/runs.js';
+import { openapiRoutes } from './routes/openapi.js';
 import { SecretsFile } from './secrets/secrets-file.js';
 import { ChainTokenStore, EnvTokenStore, KeychainTokenStore, type TokenStore } from './secrets/token-store.js';
 import { FileStore } from './store/file-store.js';
@@ -42,7 +43,7 @@ export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = proces
   await queue.init();
 
   return {
-    plugins: [runRoutes(queue, runStore, who)],
+    plugins: [runRoutes(queue, runStore, who), openapiRoutes],
     rootDir,
     store,
     git: new GitSync(rootDir),

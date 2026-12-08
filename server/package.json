@@ -11,17 +11,20 @@
     "start": "tsx src/main.ts"
   },
   "dependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
     "@fastify/multipart": "^10.1.9",
     "@fastify/static": "^11.0.0",
     "@napi-rs/keyring": "^2.1.2",
     "@tg/shared": "*",
     "exceljs": "^4.4.0",
     "fastify": "^5.12.8",
+    "picomatch": "^4.0.7",
     "playwright": "^1.65.2",
     "simple-git": "^4.2.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/picomatch": "^4.0.3",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2"
   }

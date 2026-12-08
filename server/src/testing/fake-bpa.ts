@@ -18,6 +18,8 @@ export interface FakeBpaOptions {
   refreshTtlSec?: number;
   /** Extra pages: path → html body (gets the standard session script). */
   pages?: Record<string, string>;
+  /** Extra API routes under /api for logged-in users; return undefined for 404. */
+  api?: (method: string, path: string, body: unknown, username: string) => { status: number; body?: unknown } | undefined;
 }
 
 interface Grant { username: string; expires: number }
@@ -148,6 +150,8 @@ export class FakeBpa {
         this.contexts.set(ctx, sa.name);
         return json(200, {}, { [CONTEXT_HEADER]: ctx });
       }
+      const extra = this.opts.api?.(req.method ?? 'GET', path, body ? safeJson(body) : undefined, user);
+      if (extra) return json(extra.status, extra.body ?? {});
       return json(404, { message: 'not found' });
     }
 
@@ -193,6 +197,10 @@ function page(title: string, content: string): string {
       el.textContent = r.ok ? (await r.json()).username : 'Hết phiên';
     })();
   </script></body></html>`;
+}
+
+function safeJson(s: string): unknown {
+  try { return JSON.parse(s); } catch { return s; }
 }
 
 function readBody(req: IncomingMessage): Promise<string> {

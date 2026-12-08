@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info: { title: Payment, version: 1.0.0 }
+servers: [{ url: /api }]
+paths:
+  /payment-orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200':
+          description: ok
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Order' } } } }
+    post:
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, beneficiary]
+              properties:
+                amount: { type: integer, minimum: 1, example: 15000000 }
+                beneficiary: { type: string, example: Công ty XYZ }
+      responses:
+        '201': { description: created, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+        '400': { description: bad }
+  /payment-orders/{id}:
+    get:
+      tags: [orders]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: ok, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } }
+  /payment-orders/{id}/approve:
+    put:
+      tags: [approval]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { decision: { type: string, enum: [APPROVE, REJECT] } } }
+      responses:
+        '200': { description: ok }
+  /beneficiaries/{code}:
+    get:
+      tags: [beneficiary]
+      parameters: [{ name: code, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: ok } }
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: string }
+        status: { type: string }
+        amount: { type: integer }
