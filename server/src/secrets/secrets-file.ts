@@ -15,9 +15,17 @@ const MSG_INVALID = 'TESTLAB_KEY không đúng với secrets.enc.yaml. Kiểm tr
  * A `_check` entry lets a wrong key be detected even before any password is read.
  */
 export class SecretsFile {
-  constructor(private readonly path: string, private keyB64: string | undefined) {}
+  constructor(readonly path: string, private keyB64: string | undefined) {}
 
-  setKey(keyB64: string): void {
+  get hasKey(): boolean {
+    return !!this.keyB64;
+  }
+
+  get currentKey(): string | undefined {
+    return this.keyB64;
+  }
+
+  setKey(keyB64: string | undefined): void {
     this.keyB64 = keyB64;
   }
 
