@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Test theo ticket · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1100px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="tickets" hint-size="232px,1100px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" running="{{ false }}" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <div>
+        <h1>Test theo ticket Jira</h1>
+        <p class="muted" style="margin: 4px 0 0">Từ ticket tìm MR trên GitLab, xem code đổi ảnh hưởng tới đâu, rồi chạy đúng phần đó.</p>
+      </div>
+      <form style="display: flex; gap: 8px; flex-wrap: wrap" onSubmit="{{ noop }}">
+        <label for="tk" style="position: absolute; left: -9999px">Mã ticket</label>
+        <input id="tk" class="f mono" value="BPA-1284" style="width: 220px">
+        <button type="button" class="btn btn-p">Phân tích</button>
+        <span class="muted" style="font-size: 13px; align-self: center">Hoặc chọn từ sprint hiện tại: BPA-1279, BPA-1284, BPA-1290</span>
+      </form>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px">
+        <section class="panel" aria-labelledby="tk-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+            <span class="mono" style="font-weight: 600">BPA-1284</span>
+            <span class="pill neu">Story</span>
+            <span class="pill warn">Ready for test</span>
+          </div>
+          <h2 id="tk-h">Approver phải nhập ghi chú khi phê duyệt lệnh trên 1 tỷ</h2>
+          <div style="font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px">
+            <span class="muted">Acceptance criteria</span>
+            <span>1. Lệnh trên 1 tỷ: ô Ghi chú phê duyệt bắt buộc, tối đa 500 ký tự.</span>
+            <span>2. Lệnh từ 1 tỷ trở xuống: ô Ghi chú không bắt buộc.</span>
+            <span>3. Ghi chú hiển thị trong lịch sử lệnh cho Maker và Checker.</span>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="mr-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+          <h2 id="mr-h">MR liên quan</h2>
+          <sc-for list="{{ mrs }}" as="m" hint-placeholder-count="2">
+            <div style="border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="mono" style="font-weight: 600">{{ m.id }}</span><span class="{{ m.cls }}">{{ m.state }}</span><span class="mono muted" style="font-size: 12px">{{ m.repo }}</span></div>
+              <span style="font-size: 13px">{{ m.title }}</span>
+              <span class="mono muted" style="font-size: 12px">{{ m.files }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="imp-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+          <h2 id="imp-h">Phân tích ảnh hưởng</h2>
+          <span class="muted" style="font-size: 13px">Theo nx affected trên repo bpa-web và diff OpenAPI của payment-service</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; font-size: 13px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="muted">FE bị ảnh hưởng</span><span class="mono">approval-mfe</span><span class="mono">shared-ui</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="muted">API thay đổi</span><span class="mono">PUT /payment-orders/{id}/approve</span><span class="mono">GET /payment-orders/{id}/history</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="muted">Chưa có test bao phủ</span><span>Nhánh lệnh từ 1 tỷ trở xuống (AC 2)</span></div>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 16px; align-items: start">
+        <section class="panel" aria-labelledby="sug-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px">
+            <h2 id="sug-h">Đề xuất chạy</h2>
+            <button type="button" class="btn btn-p">Chạy {{ selCount }} mục trên UAT</button>
+          </div>
+          <sc-for list="{{ sugs }}" as="s" hint-placeholder-count="5">
+            <label style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer">
+              <input type="checkbox" checked="{{ s.on }}" onChange="{{ s.toggle }}" style="width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent-bright)">
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="pill neu">{{ s.kind }}</span><span style="font-weight: 500">{{ s.name }}</span></span>
+                <span class="muted" style="font-size: 12.5px">{{ s.why }}</span>
+              </span>
+            </label>
+          </sc-for>
+        </section>
+
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <section aria-labelledby="ai-h" style="background: var(--ai-soft); border: 1px solid var(--ai-line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <h2 id="ai-h" style="color: var(--ai)">Draft test case từ AC</h2>
+              <span class="pill ai">AI đề xuất</span>
+            </div>
+            <ol style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px">
+              <li>Lệnh 1.500.000.000: bỏ trống ghi chú, nút Phê duyệt bị khóa, có thông báo bắt buộc.</li>
+              <li>Lệnh 800.000.000: phê duyệt không cần ghi chú.</li>
+              <li>Ghi chú 501 ký tự: báo lỗi độ dài.</li>
+            </ol>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="btn btn-sm">Duyệt và thêm vào Test cases</button><button type="button" class="btn btn-sm">Bỏ</button></div>
+          </section>
+          <section class="panel" aria-labelledby="jc-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="jc-h">Comment sẽ gửi lên Jira</h2>
+            <div style="background: var(--side); border-radius: 8px; padding: 12px; font-size: 12.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px">
+              <span>TG TestLab, chạy bởi Minh Anh trên UAT.</span>
+              <span>Workflow: 2 đạt. API: 8 đạt, 1 lỗi (PUT approve trả 400 khi thiếu approvalNote).</span>
+              <span>Đính kèm: ảnh và video của test lỗi, link MR !482.</span>
+            </div>
+            <button type="button" class="btn btn-sm" style="align-self: flex-start" disabled>Gửi sau khi chạy xong</button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: { 4: true } }; }
+  renderVals() {
+    const off = this.state.off;
+    const mrs = [['!482', 'Đã merge', 'pill ok', 'bpa/bpa-web', 'feat(approval): bắt buộc ghi chú khi duyệt lệnh lớn', '7 file trong apps/approval-mfe, 1 file trong libs/shared-ui'], ['!219', 'Đã merge', 'pill ok', 'bpa/payment-service', 'BPA-1284 add approvalNote to approve endpoint', 'openapi/payment.yaml, 4 file Java']].map(([id, state, cls, repo, title, files]) => ({ id, state, cls, repo, title, files }));
+    const raw = [
+      ['Workflow', 'Duyệt lệnh thanh toán', 'Bước Phê duyệt chạy trên approval-mfe và gọi PUT /payment-orders/{id}/approve'],
+      ['Workflow', 'Hủy lệnh thanh toán', 'Bước Phê duyệt hủy chạy trên approval-mfe'],
+      ['API', 'Smoke payment-service, 2 endpoint', 'Endpoint đổi schema trong MR !219'],
+      ['API', 'Smoke approval-service, 9 endpoint', 'approval-mfe gọi các endpoint này'],
+      ['Workflow', 'Duyệt hạn mức tín dụng', 'Dùng shared-ui, ít liên quan. Tắt mặc định']
+    ];
+    const sugs = raw.map(([kind, name, why], i) => ({ kind, name, why, on: !off[i], toggle: () => this.setState({ off: { ...off, [i]: !off[i] } }) }));
+    return { mrs, sugs, selCount: sugs.filter((s) => s.on).length, noop: (e) => e && e.preventDefault && e.preventDefault() };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khởi tạo · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<main style="min-height: 1000px; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 40px 24px; box-sizing: border-box; font-family: var(--sans)">
+  <div style="width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path></svg>
+      </span>
+      <span style="font-weight: 700; font-size: 16px">TG TestLab</span>
+    </div>
+    <div>
+      <h1 style="font-size: 26px">Thiết lập TestLab trên máy này</h1>
+      <p class="muted" style="margin: 6px 0 0">Repo đã có cấu hình chung của team. Bạn chỉ cần token của mình, đường dẫn repo trên máy và khóa giải mã mật khẩu.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: start">
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <li>
+            <button type="button" onClick="{{ s.pick }}" aria-current="{{ s.cur }}" style="{{ s.style }}">
+              <span class="num" style="{{ s.badge }}">{{ s.mark }}</span>
+              <span style="display: flex; flex-direction: column; text-align: left; gap: 1px">
+                <span style="font-weight: 600">{{ s.label }}</span>
+                <span style="font-size: 12px; color: var(--muted)">{{ s.hint }}</span>
+              </span>
+            </button>
+          </li>
+        </sc-for>
+      </ol>
+
+      <section class="panel" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+        <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+          <h2 style="font-size: 17px">GitLab và Jira</h2>
+          <p class="muted" style="margin: -8px 0 0; font-size: 13px">URL lấy từ <span class="mono">data/project.yaml</span>. Token chỉ lưu trong Keychain của máy này.</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">GitLab URL<input class="f" value="https://gitlab.company.vn" readonly></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">GitLab token (scope api, read_repository)<input class="f" type="password" value="glpat-xxxxxxxxxxxx"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Jira URL<input class="f" value="https://jira.company.vn" readonly></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Jira personal access token<input class="f" type="password" value=""></label>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; gap: 10px; align-items: center"><span class="pill ok">Kết nối được</span><span style="font-size: 13px">GitLab: đăng nhập là minh.anh, thấy 4 project trong nhóm bpa</span></div>
+            <div style="display: flex; gap: 10px; align-items: center"><span class="pill neu">Chưa kiểm tra</span><span style="font-size: 13px">Jira: chưa nhập token</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 17px">Repo trên máy</h2>
+          <p class="muted" style="margin: -8px 0 0; font-size: 13px">Dùng để đọc source MFE khi AI làm sạch test, và để tìm phần bị ảnh hưởng bằng nx affected. Lưu trong <span class="mono">.testlab/local.yaml</span>.</p>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Repo FE (bpa/bpa-web)<input class="f mono" value="~/code/bpa-web"></label>
+          <div style="display: flex; gap: 10px; align-items: center"><span class="pill ok">Khớp origin</span><span style="font-size: 13px">Nx workspace, 6 remote: shell, payment-mfe, approval-mfe, customer-mfe, report-mfe, admin-mfe</span></div>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Repo BE (không bắt buộc, OpenAPI được kéo thẳng từ GitLab)<input class="f mono" placeholder="Để trống"></label>
+        </sc-if>
+        <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 17px">Môi trường</h2>
+          <p class="muted" style="margin: -8px 0 0; font-size: 13px">Team đã khai báo 3 môi trường. Kiểm tra máy bạn truy cập được.</p>
+          <table class="t">
+            <thead><tr><th scope="col">Môi trường</th><th scope="col">App</th><th scope="col">Keycloak</th><th scope="col">Đăng nhập</th><th scope="col">Truy cập</th></tr></thead>
+            <tbody>
+              <tr><td>Dev</td><td class="mono">bpa-dev.company.vn</td><td class="mono">realms/bpa-dev</td><td>Direct grant</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>Staging</td><td class="mono">bpa-stg.company.vn</td><td class="mono">realms/bpa</td><td>Direct grant</td><td><span class="pill ok">OK</span></td></tr>
+              <tr><td>UAT</td><td class="mono">bpa-uat.company.vn</td><td class="mono">realms/bpa</td><td>Direct grant</td><td><span class="pill warn">Cần VPN</span></td></tr>
+            </tbody>
+          </table>
+        </sc-if>
+        <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 17px">Khóa giải mã mật khẩu</h2>
+          <p class="muted" style="margin: -8px 0 0; font-size: 13px">Mật khẩu test user trong repo đã được mã hóa. Xin khóa <span class="mono">TESTLAB_KEY</span> từ trưởng nhóm, không gửi qua Git hay chat công khai.</p>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">TESTLAB_KEY<input class="f mono" type="password" value="xxxxxxxxxxxxxxxxxxxx"></label>
+          <div style="display: flex; gap: 10px; align-items: center"><span class="pill ok">Giải mã được</span><span style="font-size: 13px">18 mật khẩu của 3 môi trường</span></div>
+        </sc-if>
+        <div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; flex-wrap: wrap">
+          <button type="button" class="btn" onClick="{{ back }}">Quay lại</button>
+          <div style="display: flex; gap: 8px">
+            <button type="button" class="btn">Kiểm tra kết nối</button>
+            <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-p" onClick="{{ next }}">Tiếp tục</button></sc-if>
+            <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><a class="btn btn-p" href="Main.dc.html">Vào TestLab</a></sc-if>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { st: 0 }; }
+  renderVals() {
+    const st = this.state.st;
+    const raw = [['GitLab và Jira', 'Token cá nhân'], ['Repo trên máy', 'Source FE cho AI và impact'], ['Môi trường', 'Dev, Staging, UAT'], ['Khóa bí mật', 'Giải mã mật khẩu test user']];
+    const steps = raw.map(([label, hint], i) => {
+      const done = i < st, cur = i === st;
+      return { label, hint, mark: done ? '✓' : String(i + 1), cur: cur ? 'step' : 'false', pick: () => this.setState({ st: i }),
+        style: 'display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;cursor:pointer;font:13.5px var(--sans);color:var(--ink);border:1px solid ' + (cur ? 'var(--line);background:var(--surface)' : 'transparent;background:transparent'),
+        badge: 'flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;' + (done ? 'background:var(--accent);color:var(--on-accent)' : cur ? 'background:var(--tint);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-bright)' : 'background:var(--side);color:var(--muted)') };
+    });
+    return { steps, s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, notLast: st < 3,
+      next: () => this.setState({ st: Math.min(3, st + 1) }), back: () => this.setState({ st: Math.max(0, st - 1) }) };
+  }
+}
+</script>
+</body>
+</html>

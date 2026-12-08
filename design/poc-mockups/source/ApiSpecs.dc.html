@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>API specs · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="api" hint-size="232px,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1>API specs</h1>
+          <p class="muted" style="margin: 4px 0 0">File OpenAPI kéo từ GitLab, nhánh <span class="mono">develop</span>. Smoke test được sinh lại mỗi lần kéo.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" class="btn">Kéo từ GitLab</button>
+          <button type="button" class="btn">Sinh lại test</button>
+          <a class="btn btn-p" href="RunDetail.dc.html">Chạy smoke trên UAT</a>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; align-items: start">
+        <nav class="panel" aria-label="Service" style="padding: 10px; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+            <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="{{ s.style }}">
+              <span class="mono" style="font-size: 13px; font-weight: 500">{{ s.name }}</span>
+              <span style="font-size: 12px; color: var(--muted)">{{ s.meta }}</span>
+              <sc-if value="{{ s.changed }}" hint-placeholder-val="{{ false }}"><span class="pill warn" style="margin-top: 2px">{{ s.changed }}</span></sc-if>
+            </button>
+          </sc-for>
+        </nav>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <section aria-labelledby="diff-h" style="border: 1px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center">
+              <h2 id="diff-h" style="color: var(--warn)">3 endpoint thay đổi so với lần kéo trước</h2>
+              <span class="mono" style="font-size: 12px; color: var(--ink-2)">commit 7c41e9a, 09:15 hôm nay</span>
+            </div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px">
+              <li><b>Breaking:</b> <span class="mono">PUT /payment-orders/{id}/approve</span> thêm field bắt buộc <span class="mono">approvalNote</span>. Ảnh hưởng bước Phê duyệt của workflow Duyệt lệnh thanh toán.</li>
+              <li>Thêm mới: <span class="mono">POST /payment-orders/{id}/cancel-request</span></li>
+              <li>Đổi response: <span class="mono">GET /payment-orders/{id}</span> thêm field <span class="mono">cancelReason</span></li>
+            </ul>
+          </section>
+
+          <section class="panel" aria-labelledby="ep-h" style="overflow: hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; flex-wrap: wrap">
+              <h2 id="ep-h">Endpoint của {{ cur }}</h2>
+              <span class="muted" style="font-size: 13px">18 endpoint: 14 có test, 4 cần dữ liệu mẫu</span>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="t">
+                <thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Tag</th><th scope="col">Smoke test</th><th scope="col">Lần chạy cuối</th><th scope="col">Dùng trong workflow</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ eps }}" as="e" hint-placeholder-count="8">
+                    <tr>
+                      <td><span class="mono" style="{{ e.mStyle }}">{{ e.m }}</span></td>
+                      <td class="mono">{{ e.p }}</td>
+                      <td class="muted">{{ e.tag }}</td>
+                      <td><span class="{{ e.tCls }}">{{ e.test }}</span></td>
+                      <td><span class="{{ e.rCls }}">{{ e.res }}</span></td>
+                      <td class="muted">{{ e.wf }}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const cur = this.state.s;
+    const raw = [['payment-service', '2 file, 18 endpoint', '3 thay đổi'], ['approval-service', '1 file, 11 endpoint', ''], ['customer-service', '1 file, 23 endpoint', ''], ['notify-service', '1 file, 6 endpoint', '']];
+    const services = raw.map(([name, meta, changed], i) => ({ name, meta, changed, on: String(i === cur), pick: () => this.setState({ s: i }),
+      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink);font-family:var(--sans);border:1px solid ' + (i === cur ? 'var(--accent-bright);background:var(--tint)' : 'transparent;background:transparent') }));
+    const mc = { GET: 'var(--ok)', POST: 'var(--accent)', PUT: 'var(--warn)', DELETE: 'var(--bad)' };
+    const eps = [
+      ['GET', '/payment-orders', 'orders', 'Có', 'pill ok', 'Đạt', 'pill ok', 'Duyệt lệnh, Hủy lệnh'],
+      ['POST', '/payment-orders', 'orders', 'Có', 'pill ok', 'Đạt', 'pill ok', 'Duyệt lệnh, Hủy lệnh'],
+      ['GET', '/payment-orders/{id}', 'orders', 'Có', 'pill ok', 'Lỗi schema', 'pill bad', 'Duyệt lệnh'],
+      ['PUT', '/payment-orders/{id}/check', 'approval', 'Có', 'pill ok', 'Đạt', 'pill ok', 'Duyệt lệnh'],
+      ['PUT', '/payment-orders/{id}/approve', 'approval', 'Sinh lại', 'pill warn', 'Lỗi 400', 'pill bad', 'Duyệt lệnh'],
+      ['POST', '/payment-orders/{id}/cancel-request', 'cancel', 'Mới', 'pill warn', 'Chưa chạy', 'pill neu', 'Hủy lệnh'],
+      ['GET', '/beneficiaries/{code}', 'beneficiary', 'Cần dữ liệu', 'pill neu', 'Bỏ qua', 'pill neu', 'Chưa có'],
+      ['DELETE', '/payment-orders/{id}/draft', 'orders', 'Có', 'pill ok', 'Tắt trên UAT', 'pill neu', 'Chưa có']
+    ].map(([m, p, tag, test, tCls, res, rCls, wf]) => ({ m, p, tag, test, tCls, res, rCls, wf, mStyle: 'font-weight:600;color:' + mc[m] }));
+    return { services, cur: raw[cur][0], eps };
+  }
+}
+</script>
+</body>
+</html>

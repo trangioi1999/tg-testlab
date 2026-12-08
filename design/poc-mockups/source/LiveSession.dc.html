@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Live session · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="workflows" hint-size="232px,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" running="{{ false }}" hint-size="100%,56px"></dc-import>
+    <main style="padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <nav aria-label="Breadcrumb" style="font-size: 13px"><a href="Workflows.dc.html">Workflows</a> <span class="muted">/ Hủy lệnh thanh toán / Live session</span></nav>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+          <h1>Ghi lại: Hủy lệnh thanh toán</h1>
+          <span class="{{ recClass }}">{{ recLabel }}</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" class="btn" onClick="{{ toggleRec }}">{{ recBtn }}</button>
+          <a class="btn btn-p" href="AiReview.dc.html">Kết thúc và làm sạch bằng AI</a>
+        </div>
+      </div>
+      <p class="muted" style="margin: -6px 0 0; font-size: 13px">Chromium đang mở trên máy bạn, ở chế độ một cửa sổ. Bấm vào một bước để TestLab chuyển sang user của bước đó, rồi thao tác trong cửa sổ Chromium.</p>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 320px); gap: 16px; align-items: start">
+        <section class="panel" aria-labelledby="st-h" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+          <h2 id="st-h" style="padding: 2px 4px 4px">Các bước</h2>
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="{{ s.style }}">
+              <span style="display: flex; justify-content: space-between; gap: 6px; width: 100%">
+                <span style="font-weight: 600">{{ s.n }}. {{ s.name }}</span>
+                <span class="{{ s.cls }}">{{ s.state }}</span>
+              </span>
+              <span class="mono" style="font-size: 12px; color: var(--ink-2)">{{ s.user }}</span>
+            </button>
+          </sc-for>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px">
+            <button type="button" class="btn" style="justify-content: center">Chuyển sang user của bước này</button>
+            <button type="button" class="btn" style="justify-content: center">Bước tiếp theo</button>
+            <button type="button" class="btn" style="justify-content: center">Để Playwright tự chạy bước này</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="ev-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+            <h2 id="ev-h">Thao tác ghi được ở bước {{ curN }}</h2>
+            <span class="muted" style="font-size: 12.5px">Locator dễ vỡ được tô vàng, AI sẽ đề xuất thay</span>
+          </div>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+            <sc-for list="{{ events }}" as="e" hint-placeholder-count="7">
+              <li style="display: grid; grid-template-columns: 52px 76px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line)">
+                <span class="mono muted num" style="font-size: 12px">{{ e.t }}</span>
+                <span style="font-size: 13px; font-weight: 500">{{ e.act }}</span>
+                <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                  <code class="mono" style="{{ e.locStyle }}">{{ e.loc }}</code>
+                  <span class="muted" style="font-size: 12.5px">{{ e.val }}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <section class="panel" aria-labelledby="who-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="who-h">Phiên hiện tại</h2>
+            <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 10px; font-size: 13px">
+              <span class="muted">User</span><span class="mono">checker01</span>
+              <span class="muted">SA</span><span>Công ty ABC</span>
+              <span class="muted">Token</span><span>Còn hạn 4 phút, tự làm mới</span>
+              <span class="muted">Màn hình</span><span class="mono">/payment/orders/PO-58213</span>
+              <span class="muted">Remote</span><span class="mono">payment-mfe</span>
+            </div>
+          </section>
+          <section class="panel" aria-labelledby="net-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+            <h2 id="net-h">API bắt được</h2>
+            <sc-for list="{{ net }}" as="r" hint-placeholder-count="4">
+              <div style="display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px">
+                <span class="mono" style="font-weight: 600; width: 40px; flex: none">{{ r.m }}</span>
+                <span class="mono" style="flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere">{{ r.p }}</span>
+                <span class="{{ r.cls }}">{{ r.s }}</span>
+              </div>
+            </sc-for>
+          </section>
+          <section class="panel" aria-labelledby="shot-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="shot-h">Ảnh cuối bước 1</h2>
+            <div role="img" aria-label="Chỗ đặt ảnh chụp màn hình cuối bước" style="aspect-ratio: 16 / 10; border-radius: 8px; border: 1px dashed var(--line-2); background: var(--side); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 12.5px; color: var(--muted)">Ảnh chụp màn hình Tạo lệnh, 1440 x 900, lấy từ lần ghi thật</div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cur: 1, rec: true }; }
+  renderVals() {
+    const { cur, rec } = this.state;
+    const raw = [['Tạo lệnh', 'maker01, Công ty ABC', 'Đã ghi', 'pill ok'], ['Kiểm tra và yêu cầu hủy', 'checker01, Công ty ABC', 'Đang ghi', 'pill ok'], ['Xác nhận hủy', 'maker01, Công ty ABC', 'Chưa ghi', 'pill neu'], ['Phê duyệt hủy', 'approver01', 'Chưa ghi', 'pill neu']];
+    const steps = raw.map(([name, user, state, cls], i) => {
+      const on = i === cur;
+      return { n: i + 1, name, user, state, cls, on: String(on), pick: () => this.setState({ cur: i }),
+        style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;font:13.5px var(--sans);color:var(--ink);cursor:pointer;border:1px solid ' + (on ? 'var(--accent-bright);background:var(--tint)' : 'var(--line);background:var(--surface)') };
+    });
+    const ok = 'font-size:12px;color:var(--ink-2);background:var(--side);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere';
+    const bad = 'font-size:12px;color:var(--warn);background:var(--warn-soft);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere';
+    const events = [
+      ['00:02', 'Chuyển user', 'switchTo(checker)', 'checker01, SA Công ty ABC', ok],
+      ['00:05', 'Mở trang', 'goto(/payment/orders)', 'Danh sách lệnh', ok],
+      ['00:09', 'Gõ', 'getByLabel(Mã lệnh)', 'PO-58213', ok],
+      ['00:11', 'Bấm', 'getByRole(button, Tìm kiếm)', '', ok],
+      ['00:14', 'Bấm', 'div.mat-row:nth-child(1) > span', 'Dòng đầu tiên của bảng', bad],
+      ['00:19', 'Chọn', 'getByLabel(Lý do hủy)', 'Sai thông tin người nhận', ok],
+      ['00:23', 'Bấm', 'button.btn-danger.ml-2', 'Yêu cầu hủy', bad],
+      ['00:24', 'Thấy', 'getByText(Đã gửi yêu cầu hủy)', 'Thông báo thành công', ok]
+    ].map(([t, act, loc, val, locStyle]) => ({ t, act, loc, val, locStyle }));
+    const net = [['GET', '/payment-orders?code=PO-58213', '200', 'pill ok'], ['GET', '/payment-orders/58213', '200', 'pill ok'], ['GET', '/cancel-reasons', '200', 'pill ok'], ['POST', '/payment-orders/58213/cancel-request', '201', 'pill ok']].map(([m, p, s, cls]) => ({ m, p, s, cls }));
+    return {
+      steps, events, net, curN: cur + 1,
+      recLabel: rec ? 'Đang ghi' : 'Tạm dừng', recClass: rec ? 'pill bad' : 'pill neu', recBtn: rec ? 'Tạm dừng ghi' : 'Tiếp tục ghi',
+      toggleRec: () => this.setState({ rec: !rec })
+    };
+  }
+}
+</script>
+</body>
+</html>

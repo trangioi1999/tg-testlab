@@ -1,5 +1,7 @@
 # TG TestLab Phase 1: Shell, Design System, Overview, Projects – Implementation Plan
 
+> **ĐÃ THAY THẾ:** spec mới là [`../specs/2026-12-08-tg-testlab-poc-design.md`](../specs/2026-12-08-tg-testlab-poc-design.md). Plan này không còn dùng.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Dựng Nx workspace, Design System `@tg/ui`, Application Shell (Sidebar, Topbar, routing đủ 23 màn hình), tầng data mock theo repository interface, và hai module hoàn chỉnh là **Overview** và **Projects**. Tất cả chạy thật trên mock data, có đủ Loading, Empty, Error và Success.

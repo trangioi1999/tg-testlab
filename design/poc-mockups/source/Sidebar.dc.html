@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<nav aria-label="Điều hướng chính" style="width: 232px; min-height: 900px; height: 100%; box-sizing: border-box; background: var(--side); border-right: 1px solid var(--line); font-family: var(--sans); display: flex; flex-direction: column; padding: 16px 12px; gap: 20px">
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 2px 8px; color: var(--ink)">
+    <span style="width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path></svg>
+    </span>
+    <span style="display: flex; flex-direction: column; line-height: 1.25">
+      <span style="font-weight: 700; font-size: 15px">TG TestLab</span>
+      <span style="font-size: 12px; color: var(--muted)">Dự án BPA</span>
+    </span>
+  </a>
+  <sc-for list="{{ groups }}" as="group" hint-placeholder-count="2">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 12px; color: var(--muted); padding: 0 10px 6px">{{ group.label }}</div>
+      <sc-for list="{{ group.items }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" aria-current="{{ item.current }}" style="{{ item.style }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 16px"><path d="{{ item.icon }}"></path></svg>
+          <span style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.label }}</span>
+          <sc-if value="{{ item.hasCount }}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 12px; color: var(--muted)">{{ item.count }}</span></sc-if>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+  <div style="margin-top: auto; border-top: 1px solid var(--line); padding: 12px 10px 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted)">
+    <span>Chạy trên máy này: <span class="mono">localhost:4321</span></span>
+    <span>Repo <span class="mono">tg-testlab</span>, nhánh <span class="mono">main</span></span>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["overview","workflows","tickets","api","runs","cases","users","settings"],"default":"overview"},"$preview":{"width":232,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'overview';
+    const I = {
+      overview: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+      workflows: 'M5 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 6v5a3 3 0 0 0 3 3h8a3 3 0 0 1 3 3v1',
+      tickets: 'M3 8a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 1 0-4V3H3zM9 3v18',
+      api: 'M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2',
+      runs: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8l6 4-6 4z',
+      cases: 'M3 6l2 2 4-4M3 14l2 2 4-4M13 6h8M13 14h8M13 20h8',
+      users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6',
+      settings: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4'
+    };
+    const href = { overview: 'Main.dc.html', workflows: 'Workflows.dc.html', tickets: 'TicketTesting.dc.html', api: 'ApiSpecs.dc.html', runs: 'Runs.dc.html', cases: 'TestCases.dc.html', users: 'TestUsers.dc.html', settings: 'Settings.dc.html' };
+    const count = { workflows: '6', runs: '1 đang chạy' };
+    const raw = [
+      ['Kiểm thử', [['overview', 'Tổng quan'], ['workflows', 'Workflows'], ['tickets', 'Test theo ticket'], ['api', 'API specs'], ['runs', 'Lần chạy'], ['cases', 'Test cases']]],
+      ['Thiết lập', [['users', 'Test users và roles'], ['settings', 'Cài đặt']]]
+    ];
+    const base = 'display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:8px;font-size:13.5px;text-decoration:none;';
+    const groups = raw.map(([label, items]) => ({
+      label,
+      items: items.map(([id, text]) => {
+        const on = id === active;
+        return {
+          label: text, icon: I[id], href: href[id], current: on ? 'page' : 'false',
+          hasCount: !!count[id], count: count[id] || '',
+          style: base + (on ? 'background:var(--surface);color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--line);' : 'color:var(--ink-2);font-weight:500;')
+        };
+      })
+    }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

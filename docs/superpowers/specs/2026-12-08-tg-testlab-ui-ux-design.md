@@ -1,5 +1,7 @@
 # TG TestLab – UI/UX & Frontend Architecture Design
 
+> **ĐÃ THAY THẾ** bởi [`2026-12-08-tg-testlab-poc-design.md`](2026-12-08-tg-testlab-poc-design.md). Giữ lại để tham khảo, không làm theo nữa.
+
 - **Ngày:** 2026-12-08
 - **Trạng thái:** Draft – chờ review
 - **Phạm vi:** Toàn bộ UI/UX của 23 màn hình trong spec, Design System, kiến trúc frontend, tầng data (mock → API thật), và lộ trình triển khai.

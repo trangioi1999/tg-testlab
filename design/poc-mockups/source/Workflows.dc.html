@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Workflows · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 900px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="workflows" hint-size="232px,900px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1>Workflows</h1>
+          <p class="muted" style="margin: 4px 0 0">Quy trình nghiệp vụ nhiều user. Mỗi workflow là một file trong <span class="mono">data/workflows/</span>.</p>
+        </div>
+        <a class="btn btn-p" href="LiveSession.dc.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle></svg>
+          Ghi workflow mới
+        </a>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+        <label style="position: relative; flex: 1 1 280px; max-width: 360px">
+          <span style="position: absolute; left: -9999px">Tìm workflow</span>
+          <input class="f" type="search" placeholder="Tìm theo tên, tag, user" style="width: 100%">
+        </label>
+        <div role="group" aria-label="Lọc trạng thái" style="display: flex; gap: 6px">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+            <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="panel" style="overflow-x: auto">
+        <table class="t">
+          <thead><tr><th scope="col">Workflow</th><th scope="col">Actors</th><th scope="col">Bước</th><th scope="col">Trạng thái</th><th scope="col">Độ ổn định</th><th scope="col">Lần chạy cuối</th><th scope="col">Sửa lần cuối</th><th scope="col"><span style="position: absolute; left: -9999px">Thao tác</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <tr>
+                <td style="min-width: 240px">
+                  <a href="WorkflowDetail.dc.html" style="font-weight: 600; color: var(--ink)">{{ r.name }}</a>
+                  <div class="mono muted" style="font-size: 12px">{{ r.file }}</div>
+                </td>
+                <td style="color: var(--ink-2)">{{ r.actors }}</td>
+                <td class="num">{{ r.steps }}</td>
+                <td><span class="{{ r.stClass }}">{{ r.status }}</span></td>
+                <td class="num">{{ r.stable }}</td>
+                <td><span class="{{ r.lastClass }}">{{ r.last }}</span> <span class="muted num" style="font-size: 12.5px">{{ r.lastAt }}</span></td>
+                <td class="muted">{{ r.editor }}</td>
+                <td style="text-align: right; white-space: nowrap">
+                  <a class="btn btn-sm" href="RunDetail.dc.html">Chạy</a>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 13px">Chỉ workflow ở trạng thái Ready mới được chạy trong regression và test theo ticket. Ready cần 3 lần chạy liên tiếp đều đạt.</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all' }; }
+  renderVals() {
+    const f = this.state.f;
+    const chip = (on) => 'height:32px;padding:0 12px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid ' + (on ? 'var(--accent);background:var(--tint);color:var(--accent)' : 'var(--line-2);background:var(--surface);color:var(--ink-2)');
+    const filters = [['all', 'Tất cả 6'], ['ready', 'Ready 4'], ['draft', 'Draft 2']].map(([id, label]) => ({ label, on: String(f === id), style: chip(f === id), pick: () => this.setState({ f: id }) }));
+    const all = [
+      ['Duyệt lệnh thanh toán', 'duyet-lenh-thanh-toan.yaml', 'Maker, Checker, Approver', '3', 'ready', '3/3', 'Đang chạy', 'pill ok', '10:42', 'Minh Anh, hôm nay'],
+      ['Hủy lệnh thanh toán', 'huy-lenh-thanh-toan.yaml', 'Maker, Checker', '4', 'draft', '0/3', 'Lỗi', 'pill bad', '09:58', 'Minh Anh, hôm nay'],
+      ['Mở tài khoản doanh nghiệp', 'mo-tai-khoan-dn.yaml', 'Sales, Checker, Approver', '5', 'ready', '3/3', 'Đạt', 'pill ok', 'Hôm qua', 'Hoàng Nam, 2 ngày trước'],
+      ['Duyệt hạn mức tín dụng', 'duyet-han-muc.yaml', 'RM, Thẩm định, Phê duyệt', '6', 'ready', '3/3', 'Đạt', 'pill ok', 'Hôm qua', 'Thu Trang, 3 ngày trước'],
+      ['Cập nhật thông tin khách hàng', 'cap-nhat-kh.yaml', 'Maker, Checker', '3', 'ready', '2/3', 'Đạt', 'pill ok', '2 ngày trước', 'Hoàng Nam, tuần trước'],
+      ['Chuyển tiền theo lô', 'chuyen-tien-lo.yaml', 'Maker, Approver', '4', 'draft', 'Chưa chạy', 'Chưa chạy', 'pill neu', '', 'Thu Trang, hôm nay']
+    ].map(([name, file, actors, steps, st, stable, last, lastClass, lastAt, editor]) => ({ name, file, actors, steps, st, status: st === 'ready' ? 'Ready' : 'Draft', stClass: st === 'ready' ? 'pill ok' : 'pill warn', stable, last, lastClass, lastAt, editor }));
+    return { filters, rows: f === 'all' ? all : all.filter((r) => r.st === f) };
+  }
+}
+</script>
+</body>
+</html>

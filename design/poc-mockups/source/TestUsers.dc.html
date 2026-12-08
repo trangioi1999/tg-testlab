@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Test users và roles · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="users" hint-size="232px,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1>Test users và roles</h1>
+          <p class="muted" style="margin: 4px 0 0">User theo từng môi trường, role dùng trong workflow. Mật khẩu nằm trong <span class="mono">secrets.enc.yaml</span>, đã mã hóa.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" class="btn">Kiểm tra đăng nhập tất cả</button>
+          <button type="button" class="btn btn-p" onClick="{{ goImport }}">Import CSV hoặc Excel</button>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Phần" style="display: flex; gap: 4px; border-bottom: 1px solid var(--line)">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button type="button" role="tab" class="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ isUsers }}" hint-placeholder-val="{{ true }}">
+        <div class="panel" style="overflow-x: auto">
+          <table class="t">
+            <thead><tr><th scope="col">Username</th><th scope="col">Tên hiển thị</th><th scope="col">Đang làm role</th><th scope="col">SA mặc định</th><th scope="col">Thuộc tính</th><th scope="col">Mật khẩu</th><th scope="col">Đăng nhập</th><th scope="col"><span style="position: absolute; left: -9999px">Thao tác</span></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ users }}" as="u" hint-placeholder-count="7">
+                <tr>
+                  <td class="mono">{{ u.name }}</td>
+                  <td>{{ u.display }}</td>
+                  <td>{{ u.roles }}</td>
+                  <td>{{ u.sa }}</td>
+                  <td class="mono muted" style="font-size: 12px">{{ u.attr }}</td>
+                  <td class="mono">••••••</td>
+                  <td><span class="{{ u.cls }}">{{ u.health }}</span></td>
+                  <td style="white-space: nowrap; text-align: right"><button type="button" class="btn btn-sm">Mở app bằng user này</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRoles }}" hint-placeholder-val="{{ false }}">
+        <div class="panel" style="overflow-x: auto">
+          <table class="t">
+            <thead><tr><th scope="col">Role</th><th scope="col">Dev</th><th scope="col">Staging</th><th scope="col">UAT</th><th scope="col">Dùng trong</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+                <tr>
+                  <td style="font-weight: 600">{{ r.role }}</td>
+                  <td><select class="f mono" aria-label="User dev cho {{ r.role }}" style="height: 32px; font-size: 12.5px"><option>{{ r.dev }}</option></select></td>
+                  <td><select class="f mono" aria-label="User staging cho {{ r.role }}" style="height: 32px; font-size: 12.5px"><option>{{ r.stg }}</option></select></td>
+                  <td><select class="f mono" aria-label="User UAT cho {{ r.role }}" style="{{ r.uatStyle }}"><option>{{ r.uat }}</option></select></td>
+                  <td class="muted">{{ r.used }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin: 0; font-size: 13px">Workflow chỉ gọi role. Đổi môi trường thì TestLab lấy user tương ứng ở cột đó.</p>
+      </sc-if>
+
+      <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+        <section class="panel" aria-labelledby="imp-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h2 id="imp-h">Xem trước file users-uat.xlsx</h2>
+            <span class="muted" style="font-size: 13px">12 dòng: 9 hợp lệ, 1 trùng, 2 lỗi</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="t">
+              <thead><tr><th scope="col">Dòng</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Môi trường</th><th scope="col">Kết quả</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ imports }}" as="i" hint-placeholder-count="5">
+                  <tr><td class="num muted">{{ i.row }}</td><td class="mono">{{ i.user }}</td><td>{{ i.role }}</td><td>{{ i.env }}</td><td><span class="{{ i.cls }}">{{ i.res }}</span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap">
+            <button type="button" class="btn">Hủy</button>
+            <button type="button" class="btn btn-p">Thêm 9 user hợp lệ</button>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'users' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const tabs = [['users', 'Users trên UAT'], ['roles', 'Roles theo môi trường'], ['import', 'Import']].map(([id, label]) => ({ label, on: String(tab === id), pick: () => this.setState({ tab: id }) }));
+    const users = [
+      ['maker01', 'Nguyễn Văn An', 'maker', 'Công ty ABC', 'branch: HN01', 'OK', 'pill ok'],
+      ['maker02', 'Trần Thị Bình', 'maker', 'Công ty DEF', 'branch: HCM02', 'OK', 'pill ok'],
+      ['checker01', 'Lê Hoàng Cường', 'checker', 'Công ty ABC', 'branch: HN01', 'OK', 'pill ok'],
+      ['approver01', 'Phạm Thu Dung', 'approver', 'Mặc định', 'limit: 5 tỷ', 'OK', 'pill ok'],
+      ['approver02', 'Vũ Minh Đức', 'approver', 'Mặc định', 'limit: 20 tỷ', 'Tài khoản bị khóa', 'pill bad'],
+      ['sales01', 'Đỗ Quỳnh Giang', 'sales', 'Công ty ABC', 'branch: HN01', 'Thiếu SA Công ty ABC', 'pill warn'],
+      ['rm01', 'Bùi Quốc Hưng', 'rm', 'Công ty XYZ', 'segment: SME', 'Chưa kiểm tra', 'pill neu']
+    ].map(([name, display, roles, sa, attr, health, cls]) => ({ name, display, roles, sa, attr, health, cls }));
+    const sel = 'height:32px;font-size:12.5px';
+    const roles = [
+      ['maker', 'maker_dev', 'maker_stg', 'maker01', '4 workflow'],
+      ['checker', 'checker_dev', 'checker_stg', 'checker01', '4 workflow'],
+      ['approver', 'approver_dev', 'approver_stg', 'approver02', '3 workflow', true],
+      ['sales', 'sales_dev', 'sales_stg', 'sales01', '1 workflow'],
+      ['rm', 'rm_dev', 'Chưa gán', 'rm01', '1 workflow']
+    ].map(([role, dev, stg, uat, used, bad]) => ({ role, dev, stg, uat, used, uatStyle: sel + (bad ? ';border-color:var(--bad);color:var(--bad)' : '') }));
+    const imports = [
+      ['2', 'maker03', 'maker', 'UAT', 'Hợp lệ', 'pill ok'],
+      ['3', 'checker02', 'checker', 'UAT', 'Hợp lệ', 'pill ok'],
+      ['4', 'maker01', 'maker', 'UAT', 'Trùng, sẽ bỏ qua', 'pill warn'],
+      ['7', 'approver 03', 'approver', 'UAT', 'Username có khoảng trắng', 'pill bad'],
+      ['11', 'rm02', 'quan-ly', 'UAT', 'Role quan-ly chưa có', 'pill bad']
+    ].map(([row, user, role, env, res, cls]) => ({ row, user, role, env, res, cls }));
+    return { tabs, users, roles, imports, isUsers: tab === 'users', isRoles: tab === 'roles', isImport: tab === 'import', goImport: () => this.setState({ tab: 'import' }) };
+  }
+}
+</script>
+</body>
+</html>

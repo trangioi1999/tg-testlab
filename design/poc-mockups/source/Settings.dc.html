@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="settings" hint-size="232px,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" running="{{ false }}" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 1080px; width: 100%; box-sizing: border-box">
+      <div>
+        <h1>Cài đặt</h1>
+        <p class="muted" style="margin: 4px 0 0">Phần dùng chung lưu trong <span class="mono">data/</span> và được commit. Token và đường dẫn trên máy chỉ lưu ở máy này.</p>
+      </div>
+
+      <section class="panel" aria-labelledby="c-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+        <h2 id="c-h" style="margin-bottom: 6px">Kết nối của bạn</h2>
+        <sc-for list="{{ conns }}" as="c" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line)">
+            <span style="font-weight: 600">{{ c.name }}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="mono" style="font-size: 12.5px">{{ c.target }}</span><span class="muted" style="font-size: 12.5px">{{ c.detail }}</span></span>
+            <span style="display: flex; gap: 8px; align-items: center"><span class="{{ c.cls }}">{{ c.st }}</span><button type="button" class="btn btn-sm">{{ c.action }}</button></span>
+          </div>
+        </sc-for>
+      </section>
+
+      <section class="panel" aria-labelledby="e-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+          <h2 id="e-h">Môi trường</h2>
+          <button type="button" class="btn btn-sm">Thêm môi trường</button>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="t">
+            <thead><tr><th scope="col">Tên</th><th scope="col">App origin</th><th scope="col">Keycloak issuer</th><th scope="col">Client</th><th scope="col">Đăng nhập</th><th scope="col">Cho phép POST, PUT, DELETE</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ envs }}" as="e" hint-placeholder-count="3">
+                <tr>
+                  <td style="font-weight: 600">{{ e.name }}</td>
+                  <td class="mono">{{ e.origin }}</td>
+                  <td class="mono">{{ e.issuer }}</td>
+                  <td class="mono">bpa-web</td>
+                  <td>{{ e.mode }}</td>
+                  <td><label style="display: flex; align-items: center; gap: 8px; cursor: pointer"><input type="checkbox" checked="{{ e.mut }}" onChange="{{ e.toggle }}" style="width: 16px; height: 16px; accent-color: var(--accent-bright)">{{ e.mutText }}</label></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
+        <section class="panel" aria-labelledby="g-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 id="g-h">Đồng bộ Git</h2>
+          <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px">Tự kéo thay đổi của team<select class="f" style="height: 32px"><option>Mỗi 5 phút</option><option>Mỗi 15 phút</option><option>Chỉ khi bấm</option></select></label>
+          <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px">Đẩy lên GitLab sau khi lưu<select class="f" style="height: 32px"><option>Khi bấm Đồng bộ</option><option>Ngay khi lưu</option></select></label>
+          <span class="muted" style="font-size: 13px">Commit với tên Minh Anh, lấy từ git config của máy.</span>
+        </section>
+        <section class="panel" aria-labelledby="r-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+          <h2 id="r-h">Chạy test</h2>
+          <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px">Chế độ chuyển user mặc định<select class="f" style="height: 32px"><option>Một cửa sổ (giống người dùng)</option><option>Mỗi user một context</option></select></label>
+          <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px">Số worker song song<select class="f" style="height: 32px"><option>2</option><option>1</option><option>4</option></select></label>
+          <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px">Giữ kết quả chạy<select class="f" style="height: 32px"><option>30 ngày</option><option>7 ngày</option><option>90 ngày</option></select></label>
+          <span class="muted" style="font-size: 13px">Đang dùng 3,2 GB cho 41 lần chạy.</span>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mut: { 0: true } }; }
+  renderVals() {
+    const mut = this.state.mut;
+    const conns = [
+      ['GitLab', 'https://gitlab.company.vn', 'Đăng nhập là minh.anh, token hết hạn 30/03/2027', 'Kết nối được', 'pill ok', 'Đổi token'],
+      ['Jira', 'https://jira.company.vn (Server)', 'Personal access token, project BPA', 'Kết nối được', 'pill ok', 'Đổi token'],
+      ['AI', 'claude CLI trên máy', 'Dùng cho làm sạch code ghi lại và draft test case', 'Sẵn sàng', 'pill ok', 'Kiểm tra']
+    ].map(([name, target, detail, st, cls, action]) => ({ name, target, detail, st, cls, action }));
+    const envs = [['Dev', 'bpa-dev.company.vn', 'sso-dev.company.vn/realms/bpa-dev', 'Direct grant'], ['Staging', 'bpa-stg.company.vn', 'sso-stg.company.vn/realms/bpa', 'Direct grant'], ['UAT', 'bpa-uat.company.vn', 'sso-uat.company.vn/realms/bpa', 'Direct grant']].map(([name, origin, issuer, mode], i) => ({ name, origin, issuer, mode, mut: !!mut[i], mutText: mut[i] ? 'Cho phép' : 'Chỉ GET', toggle: () => this.setState({ mut: { ...mut, [i]: !mut[i] } }) }));
+    return { conns, envs };
+  }
+}
+</script>
+</body>
+</html>

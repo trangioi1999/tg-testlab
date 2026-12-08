@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Duyệt code AI · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1050px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="workflows" hint-size="232px,1050px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" running="{{ false }}" hint-size="100%,56px"></dc-import>
+    <main style="padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <nav aria-label="Breadcrumb" style="font-size: 13px"><a href="Workflows.dc.html">Workflows</a> <span class="muted">/ Hủy lệnh thanh toán / Duyệt code AI</span></nav>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <h1>Duyệt code AI làm sạch</h1>
+            <span class="pill ai">AI đề xuất</span>
+          </div>
+          <p class="muted" style="margin: 4px 0 0">Claude đọc bản ghi, source <span class="mono">payment-mfe</span> và OpenAPI của payment-service. Không có gì được áp dụng cho tới khi bạn bấm Duyệt.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" class="btn">Bỏ toàn bộ</button>
+          <button type="button" class="btn btn-p">Duyệt {{ acceptedCount }} thay đổi và lưu bước</button>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Bước" style="display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+          <button type="button" role="tab" class="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 16px; align-items: start">
+        <section aria-label="Các thay đổi" style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+          <sc-for list="{{ changes }}" as="c" hint-placeholder-count="4">
+            <article class="panel" style="overflow: hidden">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap">
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <h3>{{ c.title }}</h3>
+                  <span class="muted" style="font-size: 12.5px">{{ c.why }}</span>
+                </div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; cursor: pointer">
+                  <input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" style="width: 16px; height: 16px; accent-color: var(--accent-bright)">
+                  Nhận thay đổi này
+                </label>
+              </div>
+              <pre class="mono" style="margin: 0; background: var(--code-bg); color: var(--code-ink); font-size: 12.5px; line-height: 1.7; padding: 10px 0; overflow-x: auto"><sc-for list="{{ c.lines }}" as="l" hint-placeholder-count="3"><span style="{{ l.style }}">{{ l.text }}</span>
+</sc-for></pre>
+            </article>
+          </sc-for>
+        </section>
+
+        <aside style="display: flex; flex-direction: column; gap: 16px">
+          <section class="panel" aria-labelledby="sum-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="sum-h">Tóm tắt của AI</h2>
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2)">
+              <li>2 locator CSS dễ vỡ được thay bằng role và test id có sẵn trong template.</li>
+              <li>Mã lệnh <span class="mono">PO-58213</span> được thay bằng <span class="mono">shared.orderId</span> từ bước 1.</li>
+              <li>Thêm kiểm tra API hủy trả 201 và đúng schema <span class="mono">CancelRequest</span>.</li>
+            </ul>
+          </section>
+          <section class="panel" aria-labelledby="tid-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="tid-h">Nên thêm data-testid</h2>
+            <p class="muted" style="margin: 0; font-size: 13px">Gửi cho team FE, hoặc tạo ticket Jira.</p>
+            <sc-for list="{{ testids }}" as="d" hint-placeholder-count="2">
+              <div style="border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 2px">
+                <span class="mono" style="font-size: 12px">{{ d.file }}</span>
+                <span style="font-size: 13px">{{ d.what }}</span>
+              </div>
+            </sc-for>
+            <button type="button" class="btn btn-sm" style="align-self: flex-start; margin-top: 4px">Tạo ticket Jira</button>
+          </section>
+          <section class="panel" aria-labelledby="next-h" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+            <h2 id="next-h">Sau khi duyệt</h2>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-2)">Code được chuyển vào <span class="mono">tests/steps/payment.ts</span>, rồi TestLab chạy workflow 3 lần liên tiếp. Cả 3 đạt thì workflow được đánh dấu Ready.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 1, off: {} }; }
+  renderVals() {
+    const { tab, off } = this.state;
+    const tabs = ['1. Tạo lệnh', '2. Kiểm tra và yêu cầu hủy', '3. Xác nhận hủy', '4. Phê duyệt hủy'].map((label, i) => ({ label, on: String(i === tab), pick: () => this.setState({ tab: i }) }));
+    const add = 'display:block;padding:0 16px;background:var(--code-add)', del = 'display:block;padding:0 16px;background:var(--code-del)', ctx = 'display:block;padding:0 16px';
+    const L = (arr) => arr.map(([k, text]) => ({ text: (k === '+' ? '+ ' : k === '-' ? '- ' : '  ') + text, style: k === '+' ? add : k === '-' ? del : ctx }));
+    const raw = [
+      ['Chọn dòng theo mã lệnh thay vì vị trí', 'Locator theo thứ tự dòng sẽ sai khi bảng có dữ liệu khác', [['-', "await page.locator('div.mat-row:nth-child(1) > span').click();"], ['+', "await page.getByRole('row', { name: ctx.shared.orderId }).click();"]]],
+      ['Nút Yêu cầu hủy theo tên', 'Class CSS đổi khi đổi theme; template có sẵn data-testid', [['-', "await page.locator('button.btn-danger.ml-2').click();"], ['+', "await page.getByTestId('cancel-request-btn').click();"]]],
+      ['Tách dữ liệu cứng thành tham số', 'Mã lệnh và lý do hủy lấy từ bước trước và từ with:', [['-', "await page.getByLabel('Mã lệnh').fill('PO-58213');"], ['+', "await page.getByLabel('Mã lệnh').fill(ctx.shared.orderId);"], ['-', "await page.getByLabel('Lý do hủy').selectOption('Sai thông tin người nhận');"], ['+', "await page.getByLabel('Lý do hủy').selectOption(ctx.with.reason);"]]],
+      ['Kiểm tra API hủy', 'Đối chiếu với OpenAPI payment-service, operation createCancelRequest', [[' ', "await page.getByTestId('cancel-request-btn').click();"], ['+', "const res = await ctx.waitForApi('POST /payment-orders/{id}/cancel-request');"], ['+', 'expect(res.status()).toBe(201);'], ['+', "await expectSchema(res, 'CancelRequest');"]]]
+    ];
+    const changes = raw.map(([title, why, lines], i) => ({ title, why, lines: L(lines), on: !off[i], toggle: () => this.setState({ off: { ...off, [i]: !off[i] } }) }));
+    const testids = [['payment-mfe/src/app/orders/order-list.component.html', 'Dòng của bảng lệnh: data-testid theo mã lệnh'], ['payment-mfe/src/app/orders/cancel-dialog.component.html', 'Ô chọn Lý do hủy']].map(([file, what]) => ({ file, what }));
+    return { tabs, changes, testids, acceptedCount: changes.filter((c) => c.on).length };
+  }
+}
+</script>
+</body>
+</html>

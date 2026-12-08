@@ -1,0 +1,203 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T15:30:00Z"
+ },
+ "title": "TG TestLab – POC UI Mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Tổng quan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Setup.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Khởi tạo lần đầu",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TestUsers.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Test users và roles",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Cài đặt",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Workflows.dc.html": {
+   "x": 0,
+   "y": 1520,
+   "w": 1440,
+   "h": 900,
+   "title": "Danh sách workflow",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WorkflowDetail.dc.html": {
+   "x": 1520,
+   "y": 1520,
+   "w": 1440,
+   "h": 1200,
+   "title": "Chi tiết workflow",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LiveSession.dc.html": {
+   "x": 3040,
+   "y": 1520,
+   "w": 1440,
+   "h": 1000,
+   "title": "Live session, ghi lại",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AiReview.dc.html": {
+   "x": 4560,
+   "y": 1520,
+   "w": 1440,
+   "h": 1050,
+   "title": "Duyệt code AI",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ApiSpecs.dc.html": {
+   "x": 0,
+   "y": 3140,
+   "w": 1440,
+   "h": 1000,
+   "title": "API specs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TicketTesting.dc.html": {
+   "x": 1520,
+   "y": 3140,
+   "w": 1440,
+   "h": 1100,
+   "title": "Test theo ticket Jira",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Runs.dc.html": {
+   "x": 3040,
+   "y": 3140,
+   "w": 1440,
+   "h": 900,
+   "title": "Lần chạy",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "RunDetail.dc.html": {
+   "x": 4560,
+   "y": 3140,
+   "w": 1440,
+   "h": 1050,
+   "title": "Chi tiết lần chạy",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TestCases.dc.html": {
+   "x": 6080,
+   "y": 3140,
+   "w": 1440,
+   "h": 1000,
+   "title": "Test cases",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sidebar.dc.html": {
+   "x": 0,
+   "y": 4660,
+   "w": 232,
+   "h": 900,
+   "title": "Sidebar"
+  },
+  "Topbar.dc.html": {
+   "x": 312,
+   "y": 4660,
+   "w": 1208,
+   "h": 56,
+   "title": "Topbar"
+  },
+  "States.dc.html": {
+   "x": 1600,
+   "y": 4660,
+   "w": 1440,
+   "h": 900,
+   "title": "Trạng thái rỗng, đang tải, lỗi",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Setup.dc.html",
+  "TestUsers.dc.html",
+  "Settings.dc.html",
+  "Workflows.dc.html",
+  "WorkflowDetail.dc.html",
+  "LiveSession.dc.html",
+  "AiReview.dc.html",
+  "ApiSpecs.dc.html",
+  "TicketTesting.dc.html",
+  "Runs.dc.html",
+  "RunDetail.dc.html",
+  "TestCases.dc.html",
+  "Sidebar.dc.html",
+  "Topbar.dc.html",
+  "States.dc.html"
+ ],
+ "notes": {
+  "row0": {
+   "x": 0,
+   "y": -300,
+   "text": "Bắt đầu và thiết lập",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "row1": {
+   "x": 0,
+   "y": 1220,
+   "text": "Workflows",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "row2": {
+   "x": 0,
+   "y": 2840,
+   "text": "API, ticket và kết quả",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "row3": {
+   "x": 0,
+   "y": 4360,
+   "text": "Thành phần dùng chung và trạng thái",
+   "kind": "title1",
+   "maxW": 3040
+  }
+ },
+ "designSystems": []
+}

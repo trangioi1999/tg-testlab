@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Duyệt lệnh thanh toán · Workflow · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1100px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="workflows" hint-size="232px,1100px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" running="{{ false }}" pending="{{ 0 }}" hint-size="100%,56px"></dc-import>
+    <main style="padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <nav aria-label="Breadcrumb" style="font-size: 13px"><a href="Workflows.dc.html">Workflows</a> <span class="muted">/ Duyệt lệnh thanh toán</span></nav>
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <h1>Duyệt lệnh thanh toán</h1>
+            <span class="pill ok">Ready</span>
+            <span class="pill neu">payment</span>
+          </div>
+          <p class="muted" style="margin: 0; font-size: 13px">File <span class="mono">data/workflows/duyet-lenh-thanh-toan.yaml</span>, sửa bởi Minh Anh hôm nay lúc 09:30</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <a class="btn" href="TestCases.dc.html">Sinh test case</a>
+          <a class="btn" href="LiveSession.dc.html">Ghi lại hoặc làm tay</a>
+          <a class="btn btn-p" href="RunDetail.dc.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>
+            Chạy trên UAT
+          </a>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="lane-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <h2 id="lane-h">Luồng theo người thực hiện</h2>
+          <span class="muted" style="font-size: 13px">Tới mỗi bước, TestLab tự chuyển sang user của actor đó</span>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="display: grid; grid-template-columns: 150px repeat(3, minmax(220px, 1fr)); min-width: 820px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden">
+            <div style="background: var(--side); padding: 8px 12px; font-size: 12.5px; color: var(--muted)">Actor</div>
+            <sc-for list="{{ heads }}" as="h" hint-placeholder-count="3"><div style="background: var(--side); padding: 8px 12px; font-size: 12.5px; color: var(--muted); border-left: 1px solid var(--line)">Bước {{ h }}</div></sc-for>
+            <sc-for list="{{ lanes }}" as="l" hint-placeholder-count="3">
+              <div style="padding: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{ l.actor }}</span>
+                <span class="mono muted" style="font-size: 12px">{{ l.user }}</span>
+              </div>
+              <sc-for list="{{ l.cells }}" as="c" hint-placeholder-count="3">
+                <div style="padding: 10px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-height: 92px; box-sizing: border-box">
+                  <sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}">
+                    <div style="border: 1px solid var(--accent-bright); background: var(--tint); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                      <span style="font-weight: 600; font-size: 13.5px">{{ c.name }}</span>
+                      <span class="mono" style="font-size: 12px; color: var(--ink-2)">{{ c.run }}</span>
+                      <span style="font-size: 12px; color: var(--muted)">{{ c.note }}</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ c.switchIn }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size: 12px; color: var(--muted); padding: 6px 2px">Chuyển user ở đầu bước này</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; align-items: start">
+        <section class="panel" aria-labelledby="steps-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+          <h2 id="steps-h" style="margin-bottom: 8px">Bước, dữ liệu và phần hệ thống chạm tới</h2>
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+            <div style="border-top: 1px solid var(--line); padding: 12px 0; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+                <span style="font-weight: 600">{{ s.n }}. {{ s.name }}</span>
+                <span class="mono muted" style="font-size: 12px">{{ s.run }}</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 10px; font-size: 13px">
+                <span class="muted">Dữ liệu</span><span class="mono">{{ s.data }}</span>
+                <span class="muted">Màn hình</span><span class="mono">{{ s.route }}</span>
+                <span class="muted">Remote MFE</span><span class="mono">{{ s.remote }}</span>
+                <span class="muted">API gọi tới</span><span class="mono">{{ s.apis }}</span>
+                <span class="muted">Kiểm tra</span><span>{{ s.expect }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <section class="panel" aria-labelledby="act-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <h2 id="act-h">Actors trên UAT</h2>
+              <a href="TestUsers.dc.html" style="font-size: 13px; font-weight: 500">Sửa role</a>
+            </div>
+            <table class="t">
+              <thead><tr><th scope="col">Actor</th><th scope="col">User</th><th scope="col">Service Agreement</th><th scope="col">Đăng nhập</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ actors }}" as="a" hint-placeholder-count="3">
+                  <tr><td>{{ a.actor }}</td><td class="mono">{{ a.user }}</td><td>{{ a.sa }}</td><td><span class="pill ok">OK</span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </section>
+          <section class="panel" aria-labelledby="hist-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+            <h2 id="hist-h">Lịch sử chạy</h2>
+            <table class="t">
+              <thead><tr><th scope="col">Lần chạy</th><th scope="col">Môi trường</th><th scope="col">Kết quả</th><th scope="col">Lúc</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+                  <tr><td><a class="mono" href="RunDetail.dc.html">{{ h.id }}</a></td><td>{{ h.env }}</td><td><span class="{{ h.cls }}">{{ h.res }}</span></td><td class="muted num">{{ h.at }}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [
+      { name: 'Tạo lệnh thanh toán', run: 'payment.createOrder', note: 'Lưu mã lệnh vào shared.orderId' },
+      { name: 'Kiểm tra lệnh', run: 'payment.checkOrder', note: 'Mở lệnh theo shared.orderId' },
+      { name: 'Phê duyệt', run: 'payment.approveOrder', note: 'Mong đợi trạng thái Đã duyệt' }
+    ];
+    const L = [['Maker', 'maker01'], ['Checker', 'checker01'], ['Approver', 'approver01']];
+    const lanes = L.map(([actor, user], i) => ({
+      actor, user,
+      cells: S.map((s, j) => ({ has: i === j, switchIn: false, name: s.name, run: s.run, note: s.note }))
+    }));
+    const steps = [
+      ['1', 'Tạo lệnh thanh toán', 'payment.createOrder', 'amount: 15000000, beneficiary: Công ty XYZ', '/payment/orders/new', 'payment-mfe', 'POST /payment-orders', 'Thông báo Tạo lệnh thành công'],
+      ['2', 'Kiểm tra lệnh', 'payment.checkOrder', 'shared.orderId', '/payment/orders/:id', 'payment-mfe', 'GET /payment-orders/{id}, PUT /payment-orders/{id}/check', 'Trạng thái Chờ phê duyệt'],
+      ['3', 'Phê duyệt', 'payment.approveOrder', 'shared.orderId', '/approval/tasks/:id', 'approval-mfe', 'PUT /payment-orders/{id}/approve', 'Trạng thái Đã duyệt, API trả 200 đúng schema']
+    ].map(([n, name, run, data, route, remote, apis, expect]) => ({ n, name, run, data, route, remote, apis, expect }));
+    const actors = [['Maker', 'maker01', 'Công ty ABC'], ['Checker', 'checker01', 'Công ty ABC'], ['Approver', 'approver01', 'Mặc định của user']].map(([actor, user, sa]) => ({ actor, user, sa }));
+    const hist = [['RUN-1042', 'UAT', 'Đang chạy', 'pill ok', '10:42'], ['RUN-1031', 'UAT', 'Đạt', 'pill ok', 'Hôm qua'], ['RUN-1027', 'Staging', 'Đạt', 'pill ok', 'Hôm qua'], ['RUN-1019', 'UAT', 'Lỗi ở bước 3', 'pill bad', '2 ngày trước']].map(([id, env, res, cls, at]) => ({ id, env, res, cls, at }));
+    return { heads: ['1', '2', '3'], lanes, steps, actors, hist };
+  }
+}
+</script>
+</body>
+</html>

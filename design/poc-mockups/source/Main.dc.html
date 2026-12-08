@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tổng quan · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--side:#f1f3f2;--tint:#ecf3ef;--line:#e3e8e5;--line-2:#cfd8d3;--ink:#0f1a14;--ink-2:#334139;--muted:#56665d;--accent:#0b7b3e;--accent-bright:#008c44;--accent-hover:#08652f;--on-accent:#ffffff;--ai:#5b47c9;--ai-soft:#f1eefc;--ai-line:#d9d1f6;--ok:#0b7b3e;--ok-soft:#e6f3ea;--bad:#b42318;--bad-soft:#fdecea;--warn:#985406;--warn-soft:#fdf1dc;--code-bg:#0f1a14;--code-ink:#e3e8e5;--code-add:#123d25;--code-del:#4a1a16;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+h1,h2,h3{margin:0;color:var(--ink);overflow-wrap:break-word;min-width:0}h1{font-size:22px;font-weight:600;letter-spacing:-.01em}h2{font-size:15px;font-weight:600}h3{font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{border-color:var(--muted);color:var(--ink)}.btn-p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn-ai{background:var(--ai-soft);border-color:var(--ai-line);color:var(--ai)}.btn-ai:hover{border-color:var(--ai);color:var(--ai)}.btn-sm{height:30px;padding:0 10px;font-size:12.5px}
+:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}.bad{background:var(--bad-soft);color:var(--bad)}.warn{background:var(--warn-soft);color:var(--warn)}.neu{background:var(--side);color:var(--ink-2)}.ai{background:var(--ai-soft);color:var(--ai)}
+.mono{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}.t th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.t tr:last-child td{border-bottom:none}
+.tab{height:34px;padding:0 12px;border:none;border-bottom:2px solid transparent;background:none;font:500 13.5px var(--sans);color:var(--muted);cursor:pointer}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent-bright)}
+input.f,select.f{height:36px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:13.5px var(--sans);color:var(--ink);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: var(--bg)">
+  <div style="flex: 1 1 232px; max-width: 100%; display: flex"><dc-import name="Sidebar" active="overview" hint-size="232px,1000px"></dc-import></div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1280px; width: 100%; box-sizing: border-box">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1>Tổng quan</h1>
+          <p class="muted" style="margin: 4px 0 0">Dự án BPA trên UAT. Những việc cần làm hôm nay và kết quả chạy gần nhất.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <a class="btn" href="ApiSpecs.dc.html">Chạy smoke API</a>
+          <a class="btn btn-p" href="LiveSession.dc.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle></svg>
+            Ghi workflow mới
+          </a>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="live-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <h2 id="live-h">Đang chạy: Duyệt lệnh thanh toán</h2>
+            <span class="pill ok">Bước 2 trên 3</span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <span class="muted num" style="font-size: 13px">Bắt đầu 10:42, đã chạy 1 phút 18 giây</span>
+            <a class="btn btn-sm" href="RunDetail.dc.html">Xem chi tiết</a>
+          </div>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{ lane }}" as="s" hint-placeholder-count="3">
+            <li style="{{ s.box }}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                <span style="font-size: 12px; color: var(--muted)">Bước {{ s.n }}</span>
+                <span class="{{ s.pillClass }}">{{ s.state }}</span>
+              </div>
+              <div style="font-weight: 600">{{ s.name }}</div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2)">
+                <span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: var(--side); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ s.init }}</span>
+                <span>{{ s.user }}</span>
+                <span class="muted">({{ s.role }})</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: start">
+        <section class="panel" aria-labelledby="todo-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+          <h2 id="todo-h" style="margin-bottom: 6px">Cần xử lý</h2>
+          <sc-for list="{{ todos }}" as="t" hint-placeholder-count="4">
+            <a href="{{ t.href }}" style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink)">
+              <span class="{{ t.pillClass }}" style="margin-top: 1px">{{ t.kind }}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="font-weight: 500">{{ t.title }}</span>
+                <span class="muted" style="font-size: 13px">{{ t.detail }}</span>
+              </span>
+            </a>
+          </sc-for>
+        </section>
+
+        <section class="panel" aria-labelledby="ci-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 id="ci-h">Smoke API sau deploy</h2>
+            <span class="muted" style="font-size: 13px">Chạy trong GitLab CI</span>
+          </div>
+          <table class="t">
+            <thead><tr><th scope="col">Service</th><th scope="col">Bản deploy</th><th scope="col">Kết quả</th><th scope="col">Lúc</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ ci }}" as="c" hint-placeholder-count="4">
+                <tr><td class="mono">{{ c.svc }}</td><td class="mono muted">{{ c.tag }}</td><td><span class="{{ c.pillClass }}">{{ c.res }}</span></td><td class="muted num">{{ c.at }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="runs-h" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 id="runs-h">Lần chạy gần đây trên máy này</h2>
+          <a href="Runs.dc.html" style="font-size: 13px; font-weight: 500">Tất cả lần chạy</a>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="t">
+            <thead><tr><th scope="col">Lần chạy</th><th scope="col">Loại</th><th scope="col">Nội dung</th><th scope="col">Đạt</th><th scope="col">Lỗi</th><th scope="col">Thời lượng</th><th scope="col">Người chạy</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ runs }}" as="r" hint-placeholder-count="5">
+                <tr>
+                  <td><a class="mono" href="RunDetail.dc.html">{{ r.id }}</a></td>
+                  <td><span class="pill neu">{{ r.type }}</span></td>
+                  <td>{{ r.what }}</td>
+                  <td class="num">{{ r.pass }}</td>
+                  <td class="num" style="{{ r.failStyle }}">{{ r.fail }}</td>
+                  <td class="num muted">{{ r.dur }}</td>
+                  <td class="muted">{{ r.by }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const box = (st) => 'display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;border:1px solid ' + (st === 'run' ? 'var(--accent-bright);background:var(--tint)' : 'var(--line);background:var(--surface)');
+    const lane = [
+      ['1', 'Tạo lệnh thanh toán', 'maker01', 'Maker', 'Đạt', 'pill ok', 'done'],
+      ['2', 'Kiểm tra lệnh', 'checker01', 'Checker', 'Đang chạy', 'pill ok', 'run'],
+      ['3', 'Phê duyệt', 'approver01', 'Approver', 'Chờ', 'pill neu', 'wait']
+    ].map(([n, name, user, role, state, pillClass, st]) => ({ n, name, user, role, state, pillClass, init: user.slice(0, 2).toUpperCase(), box: box(st) }));
+    const todos = [
+      ['AI đề xuất', 'pill ai', 'Duyệt code AI làm sạch cho 2 bước', 'Workflow Hủy lệnh thanh toán vừa ghi xong, chưa chạy lại được.', 'AiReview.dc.html'],
+      ['Đăng nhập lỗi', 'pill bad', 'approver02 trên UAT không đăng nhập được', 'Keycloak trả về: tài khoản bị khóa. 1 workflow dùng user này.', 'TestUsers.dc.html'],
+      ['Spec thay đổi', 'pill warn', 'payment-service có 3 endpoint thay đổi', 'Kéo về lúc 09:15 từ develop. Chưa sinh lại smoke test.', 'ApiSpecs.dc.html'],
+      ['Ticket', 'pill neu', 'BPA-1284 có MR mới đã merge', 'MR !482 sửa approval-mfe. Ảnh hưởng 2 workflow.', 'TicketTesting.dc.html']
+    ].map(([kind, pillClass, title, detail, href]) => ({ kind, pillClass, title, detail, href }));
+    const ci = [
+      ['payment-service', 'payment-v2.14.0', '41 đạt, 2 lỗi', 'pill bad', '09:12'],
+      ['approval-service', 'approval-v1.9.3', '28 đạt', 'pill ok', '08:47'],
+      ['customer-service', 'customer-v3.2.1', '35 đạt, 4 bỏ qua', 'pill warn', 'Hôm qua'],
+      ['notify-service', 'notify-v1.1.0', '12 đạt', 'pill ok', 'Hôm qua']
+    ].map(([svc, tag, res, pillClass, at]) => ({ svc, tag, res, pillClass, at }));
+    const runs = [
+      ['RUN-1042', 'Workflow', 'Duyệt lệnh thanh toán', '1', '0', '1 phút 18 giây', 'Minh Anh'],
+      ['RUN-1041', 'Ticket', 'BPA-1284: 2 workflow, 9 API', '10', '1', '6 phút 40 giây', 'Minh Anh'],
+      ['RUN-1040', 'API', 'Smoke payment-service', '41', '2', '52 giây', 'CI'],
+      ['RUN-1039', 'Workflow', 'Mở tài khoản doanh nghiệp', '1', '0', '3 phút 05 giây', 'Hoàng Nam'],
+      ['RUN-1038', 'Workflow', 'Hủy lệnh thanh toán', '0', '1', '2 phút 11 giây', 'Minh Anh']
+    ].map(([id, type, what, pass, fail, dur, by]) => ({ id, type, what, pass, fail, dur, by, failStyle: fail !== '0' ? 'color:var(--bad);font-weight:600' : 'color:var(--muted)' }));
+    return { lane, todos, ci, runs };
+  }
+}
+</script>
+</body>
+</html>
