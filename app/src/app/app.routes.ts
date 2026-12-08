@@ -5,6 +5,8 @@ import { NotFoundComponent } from './features/not-found';
 import { SetupComponent } from './features/setup/setup';
 import { SettingsComponent } from './features/settings/settings';
 import { UsersComponent } from './features/users/users';
+import { WorkflowsListComponent } from './features/workflows/list/workflows-list';
+import { WorkflowDetailComponent } from './features/workflows/detail/workflow-detail';
 
 export const routes: Routes = [
   { path: 'setup', component: SetupComponent },
@@ -13,8 +15,8 @@ export const routes: Routes = [
     component: ShellComponent,
     children: [
       { path: '', pathMatch: 'full', component: PlaceholderComponent, data: { title: 'Tổng quan' } },
-      { path: 'workflows', component: PlaceholderComponent, data: { title: 'Workflows' } },
-      { path: 'workflows/:id', component: PlaceholderComponent, data: { title: 'Chi tiết workflow' } },
+      { path: 'workflows', component: WorkflowsListComponent },
+      { path: 'workflows/:id', component: WorkflowDetailComponent },
       { path: 'workflows/:id/live', component: PlaceholderComponent, data: { title: 'Phiên ghi trực tiếp' } },
       { path: 'workflows/:id/review', component: PlaceholderComponent, data: { title: 'Duyệt code AI' } },
       { path: 'tickets', component: PlaceholderComponent, data: { title: 'Test theo ticket' } },
