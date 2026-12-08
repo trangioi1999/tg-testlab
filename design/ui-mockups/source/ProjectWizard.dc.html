@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create project · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="projects" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748B"><a href="Projects.dc.html">Projects</a> / New project</nav>
+        <h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Create project</h1>
+      </div>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start">
+        <ol style="flex: 0 1 240px; list-style: none; margin: 0; padding: 8px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: flex; flex-direction: column; gap: 2px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <li>
+              <button type="button" onClick="{{ s.go }}" aria-current="{{ s.current }}" style="{{ s.rowStyle }}">
+                <span style="{{ s.badgeStyle }}">{{ s.badge }}</span>
+                <span style="display: flex; flex-direction: column; align-items: flex-start">
+                  <span>{{ s.label }}</span>
+                  <span style="font-size: 11.5px; color: #64748B; font-weight: 400">{{ s.hint }}</span>
+                </span>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+
+        <section style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+          <sc-if value="{{ isBasics }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+              <h2 style="margin: 0; font-size: 17px">Basics</h2>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Project name
+                <input type="text" value="Checkout Web" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Slug
+                <input type="text" value="checkout-web" style="height: 38px; border: 1px solid #DC2626; border-radius: 8px; padding: 0 12px; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 13px">
+                <span style="color: #B91C1C; font-weight: 500; font-size: 12px">Slug already in use. Try checkout-web-v2.</span></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Description
+                <input type="text" value="Customer checkout micro-frontend (host + 3 remotes)" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isSource }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+              <h2 style="margin: 0; font-size: 17px">Source connection</h2>
+              <div role="radiogroup" aria-label="Source type" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+                <div style="border: 2px solid #4F6BFF; background: #F7F8FF; border-radius: 10px; padding: 12px"><div style="font-weight: 600">Git repository</div><div style="color: #64748B; font-size: 12px; margin-top: 2px">Clone and analyze a branch</div></div>
+                <div style="border: 1px solid #CBD3E1; border-radius: 10px; padding: 12px"><div style="font-weight: 600">Local path</div><div style="color: #64748B; font-size: 12px; margin-top: 2px">Folder on the TestLab server</div></div>
+                <div style="border: 1px solid #CBD3E1; border-radius: 10px; padding: 12px"><div style="font-weight: 600">OpenAPI only</div><div style="color: #64748B; font-size: 12px; margin-top: 2px">Spec URL, no source code</div></div>
+              </div>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Repository URL
+                <input type="url" value="https://git.example.com/shop/checkout-web.git" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400"></label>
+              <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap">
+                <label style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Branch
+                  <input type="text" value="main" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+                <button type="button" style="height: 38px; padding: 0 14px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Test connection</button>
+                <span style="display: flex; align-items: center; gap: 6px; color: #15803D; font-size: 13px; font-weight: 600; height: 38px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Connected · 184 ms</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDetect }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+                <div>
+                  <h2 style="margin: 0; font-size: 17px">Technology detection</h2>
+                  <p style="margin: 4px 0 0; color: #64748B; font-size: 13px">Static analysis of manifests and config files. No AI involved. Edit anything that looks wrong.</p>
+                </div>
+                <button type="button" style="height: 34px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Re-run detection</button>
+              </div>
+              <div style="display: flex; gap: 20px; flex-wrap: wrap">
+                <ul style="flex: 1 1 260px; list-style: none; margin: 0; padding: 14px 16px; background: #F5F7FB; border-radius: 10px; display: flex; flex-direction: column; gap: 9px; font-size: 13px">
+                  <sc-for list="{{ scan }}" as="x" hint-placeholder-count="5">
+                    <li style="display: flex; align-items: center; gap: 8px; color: #334155">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+                      <span style="flex: 1">{{ x.label }}</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #64748B">{{ x.time }}</span>
+                    </li>
+                  </sc-for>
+                </ul>
+                <div style="flex: 2 1 420px; min-width: 0; border: 1px solid #E3E8F0; border-radius: 10px; overflow: hidden">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+                    <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px">
+                      <th style="padding: 8px 14px; font-weight: 600">Detected</th><th style="padding: 8px 10px; font-weight: 600">Kind</th><th style="padding: 8px 10px; font-weight: 600">Evidence</th><th style="padding: 8px 14px; font-weight: 600">Confidence</th></tr></thead>
+                    <tbody>
+                      <sc-for list="{{ detected }}" as="d" hint-placeholder-count="5">
+                        <tr style="border-top: 1px solid #EEF1F5">
+                          <td style="padding: 9px 14px; font-weight: 600">{{ d.name }}</td>
+                          <td style="padding: 9px 10px; color: #475569">{{ d.kind }}</td>
+                          <td style="padding: 9px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #64748B">{{ d.evidence }}</td>
+                          <td style="padding: 9px 14px">
+                            <div style="display: flex; align-items: center; gap: 8px">
+                              <div style="flex: 1; height: 6px; background: #EEF1F5; border-radius: 3px; overflow: hidden"><div style="{{ d.bar }}"></div></div>
+                              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #475569; width: 34px">{{ d.pct }}</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                  <button type="button" style="width: 100%; height: 38px; border: none; border-top: 1px dashed #CBD3E1; background: #FFFFFF; color: #3F58E6; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">+ Add technology manually</button>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isEnv }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <h2 style="margin: 0; font-size: 17px">Environments</h2>
+              <sc-for list="{{ envs }}" as="e" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 14px; border: 1px solid #E3E8F0; border-radius: 10px; padding: 12px 14px; flex-wrap: wrap">
+                  <span style="font-weight: 600; width: 80px">{{ e.name }}</span>
+                  <span style="flex: 1; min-width: 200px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #475569">{{ e.url }}</span>
+                  <span style="font-size: 12px; color: #475569; background: #EEF1F5; border-radius: 6px; padding: 2px 8px">{{ e.isolation }}</span>
+                  <span style="font-size: 12px; color: #64748B">{{ e.vars }}</span>
+                  <span style="{{ e.defStyle }}">{{ e.def }}</span>
+                </div>
+              </sc-for>
+              <button type="button" style="align-self: flex-start; height: 34px; padding: 0 12px; border: 1px dashed #CBD3E1; border-radius: 8px; background: #FFFFFF; color: #3F58E6; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">+ Add environment</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+              <h2 style="margin: 0; font-size: 17px">Review</h2>
+              <dl style="margin: 0; display: grid; grid-template-columns: 160px 1fr; row-gap: 10px; font-size: 13px">
+                <dt style="color: #64748B">Name</dt><dd style="margin: 0; font-weight: 600">Checkout Web</dd>
+                <dt style="color: #64748B">Slug</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">checkout-web-v2</dd>
+                <dt style="color: #64748B">Source</dt><dd style="margin: 0">git · main · connected</dd>
+                <dt style="color: #64748B">Technology</dt><dd style="margin: 0">Angular 18, Nx 21, Native Federation, TypeScript 5.6, OpenAPI 3.0</dd>
+                <dt style="color: #64748B">Environments</dt><dd style="margin: 0">dev (default), staging, uat</dd>
+              </dl>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; justify-content: space-between; border-top: 1px solid #EEF1F5; padding-top: 16px; margin-top: 4px">
+            <button type="button" onClick="{{ back }}" style="height: 38px; padding: 0 16px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Back</button>
+            <button type="button" onClick="{{ next }}" style="height: 38px; padding: 0 18px; border: none; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ nextLabel }}</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 2 }; }
+  renderVals() {
+    const step = this.state.step;
+    const defs = [['Basics', 'Name, slug, tags'], ['Source connection', 'Git, local or OpenAPI'], ['Technology detection', 'Frameworks & architecture'], ['Environments', 'URLs, variables, isolation'], ['Review', 'Confirm and create']];
+    const steps = defs.map(([label, hint], i) => {
+      const done = i < step, cur = i === step;
+      return {
+        label, hint, badge: done ? '✓' : String(i + 1), current: cur ? 'step' : 'false',
+        go: () => this.setState({ step: i }),
+        rowStyle: 'width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:none;border-radius:8px;font:inherit;font-size:13px;text-align:left;cursor:pointer;' +
+          (cur ? 'background:#EDF0FF;color:#0F172A;font-weight:600;' : 'background:transparent;color:#334155;font-weight:500;'),
+        badgeStyle: 'width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;' +
+          (done ? 'background:#16A34A;color:#FFFFFF;' : cur ? 'background:#4F6BFF;color:#FFFFFF;' : 'background:#EEF1F5;color:#475569;')
+      };
+    });
+    const scan = [['Reading package.json', '12 ms'], ['Reading nx.json, project.json', '31 ms'], ['Scanning federation.config.js', '44 ms'], ['Looking for OpenAPI specs', '86 ms'], ['Checking backend manifests', '9 ms']].map(([label, time]) => ({ label, time }));
+    const det = [['Angular 18.2', 'framework', 'package.json', 0.99], ['Nx 21', 'build', 'nx.json', 0.98], ['Native Federation', 'architecture', 'federation.config.js', 0.92], ['TypeScript 5.6', 'language', 'tsconfig.base.json', 0.99], ['OpenAPI 3.0', 'api-spec', 'docs/api/orders.yaml', 0.74]];
+    const detected = det.map(([name, kind, evidence, c]) => ({
+      name, kind, evidence, pct: Math.round(c * 100) + '%',
+      bar: 'height:100%;width:' + (c * 100) + '%;background:' + (c >= 0.85 ? '#16A34A' : '#D97706') + ';'
+    }));
+    const envs = [['dev', 'https://checkout.dev.example.com', 'ephemeral', '4 variables', true], ['staging', 'https://checkout.staging.example.com', 'isolated-schema', '6 variables · 2 secret', false], ['uat', 'https://checkout.uat.example.com', 'shared', '6 variables · 2 secret', false]]
+      .map(([name, url, isolation, vars, d]) => ({ name, url, isolation, vars, def: d ? 'Default' : 'Set default', defStyle: d ? 'font-size:12px;font-weight:600;color:#2B43C9;background:#EDF0FF;border-radius:999px;padding:2px 9px;' : 'font-size:12px;color:#3F58E6;font-weight:600;' }));
+    return {
+      steps, scan, detected, envs,
+      isBasics: step === 0, isSource: step === 1, isDetect: step === 2, isEnv: step === 3, isReview: step === 4,
+      nextLabel: step === 4 ? 'Create project' : 'Next',
+      back: () => this.setState({ step: Math.max(0, step - 1) }),
+      next: () => this.setState({ step: Math.min(4, step + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

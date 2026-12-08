@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test Scenario Generator · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="scenarios" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Test Scenario Generator</h1>
+        <p style="margin: 4px 0 0; color: #475569">Pick a target, choose a strategy, then review what AI suggests. Only accepted scenarios become test cases.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #16A34A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">✓</span><h2 style="margin: 0; font-size: 14px">1 · Target</h2></div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="display: flex; align-items: center; gap: 8px; border: 1px solid #E3E8F0; border-radius: 8px; padding: 7px 10px; font-size: 12.5px"><span style="font-size: 10.5px; font-weight: 700; color: #2B43C9; background: #EDF0FF; border-radius: 4px; padding: 1px 5px">FORM</span><span style="font-family: 'JetBrains Mono', monospace">CheckoutFormComponent</span></span>
+            <span style="display: flex; align-items: center; gap: 8px; border: 1px solid #E3E8F0; border-radius: 8px; padding: 7px 10px; font-size: 12.5px"><span style="font-size: 10.5px; font-weight: 700; color: #475569; background: #EEF1F5; border-radius: 4px; padding: 1px 5px">RULE</span>Coupon cannot combine with VIP discount</span>
+          </div>
+          <button type="button" style="align-self: flex-start; height: 30px; padding: 0 10px; border: 1px dashed #CBD3E1; border-radius: 7px; background: #FFFFFF; color: #3F58E6; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">+ Add target</button>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #16A34A; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">✓</span><h2 style="margin: 0; font-size: 14px">2 · Strategy</h2></div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4">
+              <button type="button" aria-pressed="{{ k.pressed }}" onClick="{{ k.toggle }}" style="{{ k.style }}">{{ k.label }} · {{ k.count }}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 12.5px; color: #475569">Depth: <b>Standard</b> · Provider: <b>Claude Sonnet</b> (routing rule)</div>
+        </section>
+        <section style="background: #FFFFFF; border: 2px solid #4F6BFF; border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #4F6BFF; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><h2 style="margin: 0; font-size: 14px">3 · Review</h2></div>
+          <div style="font-size: 13px; color: #475569">{{ reviewLine }}</div>
+          <div style="height: 8px; background: #EEF1F5; border-radius: 4px; overflow: hidden"><div style="{{ progress }}"></div></div>
+          <div style="font-size: 12px; color: #64748B">Generated in 14s · 18.2k tokens · seed context: 2 targets</div>
+        </section>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #EEF1F5; flex-wrap: wrap">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #7C5CFF; border-radius: 4px; padding: 1px 6px">AI</span>
+            <span style="font-size: 14px; font-weight: 600">Suggested scenarios</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button type="button" onClick="{{ acceptAll }}" style="height: 32px; padding: 0 12px; border: 1px solid #16A34A; border-radius: 7px; background: #FFFFFF; color: #15803D; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Accept all shown</button>
+            <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Regenerate</button>
+            <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Export · MD / CSV / JSON</button>
+            <a href="TestCaseManager.dc.html" style="display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 7px; background: #4F6BFF; color: #FFFFFF; font-size: 12.5px; font-weight: 600">Create {{ accepted }} test cases</a>
+          </div>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px">
+            <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px"><th style="padding: 9px 18px; font-weight: 600; width: 96px">Type</th><th style="padding: 9px 12px; font-weight: 600">Scenario</th><th style="padding: 9px 12px; font-weight: 600">Data needed</th><th style="padding: 9px 12px; font-weight: 600; width: 60px">Priority</th><th style="padding: 9px 18px; font-weight: 600; width: 190px">Decision</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                <tr style="{{ r.rowStyle }}">
+                  <td style="padding: 10px 18px"><span style="{{ r.typeStyle }}">{{ r.type }}</span></td>
+                  <td style="padding: 10px 12px"><div style="font-weight: 500">{{ r.title }}</div><div style="color: #64748B; font-size: 12px; margin-top: 2px">{{ r.steps }}</div></td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #475569">{{ r.data }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ r.priority }}</td>
+                  <td style="padding: 10px 18px">
+                    <sc-if value="{{ r.pending }}" hint-placeholder-val="{{ true }}">
+                      <span style="display: flex; gap: 6px">
+                        <button type="button" onClick="{{ r.accept }}" style="height: 28px; padding: 0 10px; border: 1px solid #16A34A; border-radius: 6px; background: #FFFFFF; color: #15803D; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Accept</button>
+                        <button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #CBD3E1; border-radius: 6px; background: #FFFFFF; color: #475569; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Edit</button>
+                        <button type="button" onClick="{{ r.reject }}" style="height: 28px; padding: 0 10px; border: 1px solid #CBD3E1; border-radius: 6px; background: #FFFFFF; color: #475569; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Reject</button>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ r.decided }}" hint-placeholder-val="{{ false }}">
+                      <button type="button" onClick="{{ r.undo }}" style="{{ r.decisionStyle }}">{{ r.decision }} · undo</button>
+                    </sc-if>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { off: {}, d: {} }; }
+  renderVals() {
+    const { off, d } = this.state;
+    const all = [
+      ['Positive', 'Guest pays with valid Visa test card', 'fill form → pay → see confirmation', 'customer.valid, card.visa', 'P0'],
+      ['Negative', 'Card failing Luhn shows inline error', 'enter 4242…4241 → blur → error under field', 'card.luhnInvalid', 'P1'],
+      ['Negative', 'Submit with empty required fields', 'submit → 5 errors shown, focus moves to first', '—', 'P1'],
+      ['Boundary', 'Expiry equal to current month is accepted', 'expiry = 12/26 → pay succeeds', 'card.expiresThisMonth', 'P0'],
+      ['Boundary', 'Expiry one month in the past is rejected', 'expiry = 11/26 → "Card expired"', 'card.expiredLastMonth', 'P0'],
+      ['Boundary', 'Full name at 80 and 81 characters', '80 accepted · 81 blocked with message', 'name.len80, name.len81', 'P2'],
+      ['Business rule', 'Coupon with VIP discount is refused', 'VIP customer applies SAVE10 → reason shown', 'customer.vip, coupon.save10', 'P1'],
+      ['Business rule', 'Coupon still applies after VIP status expires', 'expired VIP + SAVE10 → discount applied', 'customer.vipExpired', 'P2']
+    ];
+    const tone = { Positive: ['#15803D', '#EAF7EF'], Negative: ['#B91C1C', '#FDECEC'], Boundary: ['#B45309', '#FDF4E6'], 'Business rule': ['#475569', '#EEF1F5'] };
+    const kinds = Object.keys(tone).map((label) => {
+      const on = !off[label];
+      return { label, count: String(all.filter((a) => a[0] === label).length), pressed: on ? 'true' : 'false',
+        toggle: () => this.setState({ off: { ...off, [label]: on } }),
+        style: 'height:30px;padding:0 10px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;' + (on ? 'background:#EDF0FF;border:1px solid #4F6BFF;color:#2B43C9;font-weight:600;' : 'background:#FFFFFF;border:1px solid #CBD3E1;color:#64748B;font-weight:500;text-decoration:line-through;') };
+    });
+    const set = (i, v) => { const n = { ...d }; if (v) n[i] = v; else delete n[i]; this.setState({ d: n }); };
+    const shown = all.map((a, i) => ({ a, i })).filter(({ a }) => !off[a[0]]);
+    const rows = shown.map(({ a, i }) => ({
+      type: a[0], title: a[1], steps: a[2], data: a[3], priority: a[4], pending: !d[i], decided: !!d[i], decision: d[i] === 'a' ? 'Accepted' : 'Rejected',
+      typeStyle: 'font-size:11px;font-weight:600;border-radius:4px;padding:2px 7px;white-space:nowrap;color:' + tone[a[0]][0] + ';background:' + tone[a[0]][1] + ';',
+      rowStyle: 'border-top:1px solid #EEF1F5;' + (d[i] === 'r' ? 'opacity:.55;' : d[i] === 'a' ? 'background:#F7FCF9;' : 'background:#FCFBFF;'),
+      decisionStyle: 'height:28px;padding:0 10px;border:none;border-radius:6px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;' + (d[i] === 'a' ? 'background:#EAF7EF;color:#15803D;' : 'background:#EEF1F5;color:#475569;'),
+      accept: () => set(i, 'a'), reject: () => set(i, 'r'), undo: () => set(i, null)
+    }));
+    const accepted = Object.values(d).filter((v) => v === 'a').length;
+    const decided = Object.keys(d).length;
+    return {
+      kinds, rows, accepted: String(accepted),
+      reviewLine: decided + ' of ' + all.length + ' reviewed · ' + accepted + ' accepted',
+      progress: 'height:100%;background:#16A34A;width:' + (decided / all.length * 100) + '%;',
+      acceptAll: () => { const n = { ...d }; shown.forEach(({ i }) => { if (!n[i]) n[i] = 'a'; }); this.setState({ d: n }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

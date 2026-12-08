@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TG TestLab · UI mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7FB;color:#0F172A;font:14px/1.5 Inter,system-ui,sans-serif}
+header{background:#0B1220;color:#FFFFFF;padding:28px 40px}
+header h1{margin:0;font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+header h1 i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4F6BFF,#7C5CFF);display:inline-block}
+header p{margin:6px 0 0;color:#A8B3C7;max-width:820px}
+main{padding:24px 40px 56px;max-width:1440px}
+h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E3E8F0;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#4F6BFF;box-shadow:0 6px 20px rgba(79,107,255,.15)}
+.card img{width:100%;aspect-ratio:1440/1000;object-fit:cover;object-position:top;background:#E9EDF5;border-bottom:1px solid #E3E8F0}
+.label{font-weight:600;padding:10px 14px 0}
+.desc{color:#475569;font-size:13px;padding:2px 14px 0}
+.file{color:#64748B;font:12px 'JetBrains Mono',ui-monospace,monospace;padding:6px 14px 12px}
+</style>
+</head>
+<body>
+<header>
+  <h1><i></i>TG TestLab · UI mockups</h1>
+  <p>22 màn hình, dữ liệu mẫu. Bấm vào một màn để mở bản chạy được: menu bên trái chuyển màn, các nút lọc, tab, công tắc đều bấm được. Thiết kế chi tiết: docs/superpowers/specs/2026-12-08-tg-testlab-ui-ux-design.md</p>
+</header>
+<main>
+    <section>
+      <h2>Workspace</h2>
+      <div class="grid">
+        <a class="card" href="screens/Main.html">
+          <img src="screenshots/Main.png" alt="Overview" loading="lazy">
+          <span class="label">Overview</span>
+          <span class="desc">KPI, hoạt động gần đây, lần chạy đang chạy</span>
+          <span class="file">screens/Main.html</span>
+        </a>
+        <a class="card" href="screens/Projects.html">
+          <img src="screenshots/Projects.png" alt="Projects" loading="lazy">
+          <span class="label">Projects</span>
+          <span class="desc">Danh sách dự án, lọc framework, trạng thái rỗng</span>
+          <span class="file">screens/Projects.html</span>
+        </a>
+        <a class="card" href="screens/ProjectWizard.html">
+          <img src="screenshots/ProjectWizard.png" alt="New project wizard" loading="lazy">
+          <span class="label">New project wizard</span>
+          <span class="desc">Tạo dự án 5 bước</span>
+          <span class="file">screens/ProjectWizard.html</span>
+        </a>
+        <a class="card" href="screens/ProjectDetail.html">
+          <img src="screenshots/ProjectDetail.png" alt="Project detail" loading="lazy">
+          <span class="label">Project detail</span>
+          <span class="desc">Chi tiết dự án, 4 tab</span>
+          <span class="file">screens/ProjectDetail.html</span>
+        </a>
+        <a class="card" href="screens/SourceExplorer.html">
+          <img src="screenshots/SourceExplorer.png" alt="Source Explorer" loading="lazy">
+          <span class="label">Source Explorer</span>
+          <span class="desc">Duyệt mã nguồn, cấu trúc, phụ thuộc</span>
+          <span class="file">screens/SourceExplorer.html</span>
+        </a>
+        <a class="card" href="screens/APIExplorer.html">
+          <img src="screenshots/APIExplorer.png" alt="API Explorer" loading="lazy">
+          <span class="label">API Explorer</span>
+          <span class="desc">Danh sách operation, schema, ví dụ</span>
+          <span class="file">screens/APIExplorer.html</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>AI Intelligence</h2>
+      <div class="grid">
+        <a class="card" href="screens/AIWorkspace.html">
+          <img src="screenshots/AIWorkspace.png" alt="AI Workspace" loading="lazy">
+          <span class="label">AI Workspace</span>
+          <span class="desc">Chat với Claude / Kiro, duyệt đề xuất</span>
+          <span class="file">screens/AIWorkspace.html</span>
+        </a>
+        <a class="card" href="screens/ScenarioGenerator.html">
+          <img src="screenshots/ScenarioGenerator.png" alt="Scenario Generator" loading="lazy">
+          <span class="label">Scenario Generator</span>
+          <span class="desc">Sinh kịch bản theo loại, quyết định</span>
+          <span class="file">screens/ScenarioGenerator.html</span>
+        </a>
+        <a class="card" href="screens/TestCaseManager.html">
+          <img src="screenshots/TestCaseManager.png" alt="Test Case Manager" loading="lazy">
+          <span class="label">Test Case Manager</span>
+          <span class="desc">Quản lý test case, bước, lịch sử</span>
+          <span class="file">screens/TestCaseManager.html</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Test Data</h2>
+      <div class="grid">
+        <a class="card" href="screens/DataStudio.html">
+          <img src="screenshots/DataStudio.png" alt="Data Studio" loading="lazy">
+          <span class="label">Data Studio</span>
+          <span class="desc">Bảng dữ liệu, che dữ liệu nhạy cảm</span>
+          <span class="file">screens/DataStudio.html</span>
+        </a>
+        <a class="card" href="screens/DataGenerator.html">
+          <img src="screenshots/DataGenerator.png" alt="Data Generator" loading="lazy">
+          <span class="label">Data Generator</span>
+          <span class="desc">Sinh dữ liệu theo chế độ, ẩn bản ghi lỗi</span>
+          <span class="file">screens/DataGenerator.html</span>
+        </a>
+        <a class="card" href="screens/DataValidation.html">
+          <img src="screenshots/DataValidation.png" alt="Data Validation" loading="lazy">
+          <span class="label">Data Validation</span>
+          <span class="desc">Kết quả kiểm tra theo nhóm luật</span>
+          <span class="file">screens/DataValidation.html</span>
+        </a>
+        <a class="card" href="screens/DataRepository.html">
+          <img src="screenshots/DataRepository.png" alt="Data Repository" loading="lazy">
+          <span class="label">Data Repository</span>
+          <span class="desc">Dataset và phiên bản</span>
+          <span class="file">screens/DataRepository.html</span>
+        </a>
+        <a class="card" href="screens/DataLifecycle.html">
+          <img src="screenshots/DataLifecycle.png" alt="Data Lifecycle" loading="lazy">
+          <span class="label">Data Lifecycle</span>
+          <span class="desc">Seed / Reset / Clone / Cleanup theo môi trường</span>
+          <span class="file">screens/DataLifecycle.html</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Automation</h2>
+      <div class="grid">
+        <a class="card" href="screens/BrowserTesting.html">
+          <img src="screenshots/BrowserTesting.png" alt="Browser Testing" loading="lazy">
+          <span class="label">Browser Testing</span>
+          <span class="desc">Khám phá bằng AI (Playwright MCP), chạy spec</span>
+          <span class="file">screens/BrowserTesting.html</span>
+        </a>
+        <a class="card" href="screens/APITesting.html">
+          <img src="screenshots/APITesting.png" alt="API Testing" loading="lazy">
+          <span class="label">API Testing</span>
+          <span class="desc">Bộ test API, thử request</span>
+          <span class="file">screens/APITesting.html</span>
+        </a>
+        <a class="card" href="screens/TestRuns.html">
+          <img src="screenshots/TestRuns.png" alt="Test Execution" loading="lazy">
+          <span class="label">Test Execution</span>
+          <span class="desc">Các lần chạy, lọc trạng thái</span>
+          <span class="file">screens/TestRuns.html</span>
+        </a>
+        <a class="card" href="screens/TestRun.html">
+          <img src="screenshots/TestRun.png" alt="Test run detail" loading="lazy">
+          <span class="label">Test run detail</span>
+          <span class="desc">Chi tiết một lần chạy, phân tích lỗi bằng AI</span>
+          <span class="file">screens/TestRun.html</span>
+        </a>
+        <a class="card" href="screens/Reports.html">
+          <img src="screenshots/Reports.png" alt="Reports" loading="lazy">
+          <span class="label">Reports</span>
+          <span class="desc">Tỉ lệ pass, coverage, test flaky, test chậm</span>
+          <span class="file">screens/Reports.html</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Settings</h2>
+      <div class="grid">
+        <a class="card" href="screens/AIProviders.html">
+          <img src="screenshots/AIProviders.png" alt="AI Providers" loading="lazy">
+          <span class="label">AI Providers</span>
+          <span class="desc">Claude, Kiro, LLM nội bộ, luật định tuyến</span>
+          <span class="file">screens/AIProviders.html</span>
+        </a>
+        <a class="card" href="screens/Integrations.html">
+          <img src="screenshots/Integrations.png" alt="Integrations" loading="lazy">
+          <span class="label">Integrations</span>
+          <span class="desc">Git host, CI, issue tracker, MCP server</span>
+          <span class="file">screens/Integrations.html</span>
+        </a>
+        <a class="card" href="screens/Configuration.html">
+          <img src="screenshots/Configuration.png" alt="Configuration" loading="lazy">
+          <span class="label">Configuration</span>
+          <span class="desc">Cấu hình chung, lưu trữ, luật che dữ liệu</span>
+          <span class="file">screens/Configuration.html</span>
+        </a>
+      </div>
+    </section>
+</main>
+</body>
+</html>

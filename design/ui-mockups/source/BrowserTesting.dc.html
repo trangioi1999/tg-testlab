@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser Testing · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="browser" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Browser Testing</h1>
+          <p style="margin: 4px 0 0; color: #475569">Explore with an AI agent through Playwright MCP, then run approved specs with Playwright Test.</p>
+        </div>
+        <div role="group" aria-label="Mode" style="display: flex; background: #E9EDF5; border-radius: 9px; padding: 3px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+            <button type="button" aria-pressed="{{ m.pressed }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section aria-label="Suites" style="flex: 0 1 270px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 10px; min-height: 760px">
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #64748B; padding: 6px 8px">SUITES</div>
+          <sc-for list="{{ specs }}" as="s" hint-placeholder-count="9">
+            <div style="{{ s.style }}">
+              <span style="{{ s.dotStyle }}"></span>
+              <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.name }}</span>
+              <span style="{{ s.tagStyle }}">{{ s.tag }}</span>
+            </div>
+          </sc-for>
+        </section>
+
+        <sc-if value="{{ isExplore }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Goal for the agent
+                <input type="text" value="As a guest, add one item, check out with an expired test card and confirm the error" style="height: 40px; border: 1px solid #D9CFFF; border-radius: 8px; padding: 0 12px; font-weight: 400; font-size: 13.5px"></label>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #475569; flex-wrap: wrap">
+                <span>staging · chromium · Playwright MCP v0.0.75</span><span>·</span><span>dataset <span style="font-family: 'JetBrains Mono', monospace">negative-cards v2</span></span>
+                <span style="margin-left: auto; display: flex; align-items: center; gap: 6px; color: #15803D; font-weight: 600">● Finished · 9 steps · 41s</span>
+              </div>
+            </section>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+                <h2 style="margin: 0 0 4px; font-size: 14px">Agent steps</h2>
+                <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <span style="width: 54px; height: 34px; flex: 0 0 54px; border-radius: 5px; border: 1px solid #E3E8F0; background: repeating-linear-gradient(135deg, #F5F7FB 0 6px, #EEF1F5 6px 12px)"></span>
+                    <div style="flex: 1; min-width: 0"><div style="font-size: 12.5px">{{ s.text }}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748B">{{ s.tool }}</div></div>
+                  </div>
+                </sc-for>
+              </section>
+              <section style="flex: 1.4 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E4DCFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #FBFAFF; border-bottom: 1px solid #ECE6FF; gap: 8px; flex-wrap: wrap">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #7C5CFF; border-radius: 4px; padding: 1px 6px">AI</span>Generated spec · draft</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">expired-card.spec.ts</span>
+                </div>
+                <pre style="margin: 0; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; color: #1E293B; background: #FDFDFF; overflow-x: auto; flex: 1">import { test, expect } from '@playwright/test';
+import { dataset } from '@tg/testlab';
+
+test('expired card shows "Card expired"', async ({ page }) => {
+  const card = await dataset('negative-cards', 2)
+    .pick('card.expiredLastMonth');
+  await page.goto('/products/basic-tee');
+  await page.getByRole('button', { name: 'Add to cart' }).click();
+  await page.getByRole('link', { name: 'Checkout' }).click();
+  await page.getByLabel('Card number').fill(card.number);
+  await page.getByLabel('Expiry').fill(card.expiry);
+  await page.getByRole('button', { name: 'Pay' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Card expired');
+});</pre>
+                <div style="display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid #ECE6FF; flex-wrap: wrap">
+                  <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Run once</button>
+                  <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Edit</button>
+                  <button type="button" style="height: 32px; padding: 0 12px; border: none; border-radius: 7px; background: #4F6BFF; color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Approve into suite</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isRun }}" hint-placeholder-val="{{ false }}">
+          <section style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+            <h2 style="margin: 0; font-size: 16px">Run specs with Playwright Test</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Suite<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>Checkout regression · 48 specs</option></select></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Environment<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>staging</option></select></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Dataset binding<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>checkout-customers v3 (validated)</option></select></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Workers<input type="number" value="4" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+            </div>
+            <fieldset style="border: none; padding: 0; margin: 0; display: flex; gap: 16px; font-size: 13px">
+              <legend style="font-weight: 600; margin-bottom: 8px; padding: 0">Browsers</legend>
+              <label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" checked style="accent-color: #4F6BFF; width: 16px; height: 16px">Chromium</label>
+              <label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" style="accent-color: #4F6BFF; width: 16px; height: 16px">Firefox</label>
+              <label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" style="accent-color: #4F6BFF; width: 16px; height: 16px">WebKit</label>
+            </fieldset>
+            <div style="padding: 10px 12px; background: #F5F7FB; border-radius: 8px; font-size: 12.5px; color: #475569">Seeds the dataset to staging before the run and cleans tagged rows after it. 2 draft specs are excluded until approved.</div>
+            <a href="TestRun.dc.html" style="align-self: flex-start; display: flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font-weight: 600; font-size: 13px">Start run</a>
+          </section>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'explore' }; }
+  renderVals() {
+    const mode = this.state.mode;
+    const seg = (on) => 'height:32px;padding:0 14px;border:none;border-radius:7px;font:inherit;font-size:13px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.1);' : 'background:transparent;color:#475569;font-weight:500;');
+    const modes = [['explore', 'Explore with AI'], ['run', 'Run specs']].map(([id, label]) => ({ label, pressed: id === mode ? 'true' : 'false', style: seg(id === mode), pick: () => this.setState({ mode: id }) }));
+    const S = { passed: '#16A34A', failed: '#DC2626', flaky: '#D97706', draft: '#7C5CFF' };
+    const specs = [['checkout.spec.ts', 'passed'], ['payment.spec.ts', 'failed'], ['coupon.spec.ts', 'failed'], ['address.spec.ts', 'passed'], ['cart.spec.ts', 'passed'], ['express-checkout.spec.ts', 'flaky'], ['account.spec.ts', 'passed'], ['expired-card.spec.ts', 'draft', true], ['vip-coupon.spec.ts', 'draft']]
+      .map(([name, st, on]) => ({ name, tag: st === 'draft' ? 'AI draft' : '', dotStyle: 'width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:' + S[st] + ';',
+        tagStyle: st === 'draft' ? 'font-size:10.5px;font-weight:600;color:#6B46F0;background:#F3EFFF;border-radius:4px;padding:1px 5px;' : 'display:none;',
+        style: 'display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:7px;font-family:"JetBrains Mono",monospace;font-size:12px;' + (on ? 'background:#F3EFFF;' : '') }));
+    const steps = [['Open product page', 'browser_navigate /products/basic-tee'], ['Add to cart', 'browser_click "Add to cart"'], ['Go to checkout', 'browser_click "Checkout"'], ['Snapshot the form, 7 fields found', 'browser_snapshot'], ['Fill card from dataset', 'browser_type card.expiredLastMonth'], ['Submit payment', 'browser_click "Pay"'], ['Read error message', 'browser_snapshot → alert "Card expired"']]
+      .map(([text, tool]) => ({ text, tool }));
+    return { modes, specs, steps, isExplore: mode === 'explore', isRun: mode === 'run' };
+  }
+}
+</script>
+</body>
+</html>

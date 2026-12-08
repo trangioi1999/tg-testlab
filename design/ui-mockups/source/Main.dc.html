@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1300px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="overview" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Overview</h1>
+          <p style="margin: 4px 0 0; color: #475569; font-size: 14px">Workspace health and what needs attention today.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <div role="group" aria-label="Scope" style="display: flex; background: #E9EDF5; border-radius: 8px; padding: 3px">
+            <button type="button" onClick="{{ setAll }}" style="{{ allStyle }}">All projects</button>
+            <button type="button" onClick="{{ setProject }}" style="{{ projectStyle }}">Checkout Web</button>
+          </div>
+          <a href="ProjectWizard.dc.html" style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; color: #0F172A; font-weight: 600; font-size: 13px">+ New project</a>
+          <a href="TestRun.dc.html" style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font-weight: 600; font-size: 13px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>Run suite</a>
+        </div>
+      </div>
+
+      <section aria-label="Workspace health" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.06); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="{{ s.cellStyle }}">
+            <div style="color: #475569; font-size: 13px; font-weight: 500">{{ s.label }}</div>
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px; flex-wrap: wrap">
+              <span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em">{{ s.value }}</span>
+              <span style="{{ s.deltaStyle }}">{{ s.delta }}</span>
+            </div>
+            <div style="color: #64748B; font-size: 12px; margin-top: 4px">{{ s.hint }}</div>
+          </div>
+        </sc-for>
+      </section>
+
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch">
+        <section style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div>
+              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Test results · last 30 days</h2>
+              <p style="margin: 2px 0 0; color: #64748B; font-size: 12px">Finished runs per day. Cancelled and running runs excluded.</p>
+            </div>
+            <div style="display: flex; gap: 14px; font-size: 12px; color: #475569">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #4F6BFF"></span>Passed</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E8590C"></span>Failed</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <div style="display: flex; flex-direction: column; justify-content: space-between; height: 200px; color: #8391A7; font-size: 11px; font-family: 'JetBrains Mono', monospace; text-align: right">
+              <span>12</span><span>8</span><span>4</span><span>0</span>
+            </div>
+            <div style="flex: 1; height: 200px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid #E3E8F0; background: repeating-linear-gradient(to top, transparent 0, transparent 66px, #F0F3F9 66px, #F0F3F9 67px)">
+              <sc-for list="{{ bars }}" as="b" hint-placeholder-count="30">
+                <div title="{{ b.title }}" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; height: 100%">
+                  <div style="{{ b.failStyle }}"></div>
+                  <div style="{{ b.passStyle }}"></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-left: 26px; color: #8391A7; font-size: 11px">
+            <span>Nov 9</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span><span>Dec 8</span>
+          </div>
+        </section>
+
+        <section aria-label="AI Assistant" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="width: 26px; height: 26px; border-radius: 7px; background: #F3EFFF; color: #6B46F0; display: flex; align-items: center; justify-content: center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+            </span>
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">AI Assistant</h2>
+            <span style="margin-left: auto; font-size: 11px; color: #6B46F0; background: #F3EFFF; border-radius: 999px; padding: 2px 8px; font-weight: 600">Claude · Sonnet</span>
+          </div>
+          <p style="margin: 0; color: #475569; font-size: 13px; line-height: 1.5">Suggested from your latest runs and source changes.</p>
+          <sc-for list="{{ suggestions }}" as="g" hint-placeholder-count="3">
+            <a href="{{ g.href }}" style="display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: #F8F6FF; border: 1px solid #ECE6FF; color: #0F172A">
+              <span style="font-weight: 600; font-size: 13px">{{ g.title }}</span>
+              <span style="color: #475569; font-size: 12px; line-height: 1.45">{{ g.detail }}</span>
+            </a>
+          </sc-for>
+          <label style="margin-top: auto; display: flex; align-items: center; gap: 8px; border: 1px solid #CBD3E1; border-radius: 10px; padding: 0 6px 0 12px; height: 40px">
+            <input type="text" aria-label="Ask the assistant" placeholder="Ask anything about your tests…" style="flex: 1; border: none; outline: none; font: inherit; font-size: 13px; background: transparent; min-width: 0">
+            <a href="AIWorkspace.dc.html" aria-label="Send to AI Workspace" style="width: 30px; height: 30px; border-radius: 7px; background: #7C5CFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </label>
+        </section>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Recent test runs</h2>
+          <a href="TestRun.dc.html" style="font-size: 13px; font-weight: 600">View all →</a>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px">
+            <thead>
+              <tr style="background: #F5F7FB; color: #475569; text-align: left">
+                <th style="padding: 9px 20px; font-weight: 600; font-size: 12px">Status</th>
+                <th style="padding: 9px 12px; font-weight: 600; font-size: 12px">Run</th>
+                <th style="padding: 9px 12px; font-weight: 600; font-size: 12px">Project · Suite</th>
+                <th style="padding: 9px 12px; font-weight: 600; font-size: 12px">Env</th>
+                <th style="padding: 9px 12px; font-weight: 600; font-size: 12px">Result</th>
+                <th style="padding: 9px 12px; font-weight: 600; font-size: 12px">Duration</th>
+                <th style="padding: 9px 20px; font-weight: 600; font-size: 12px; text-align: right">Started</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ runs }}" as="r" hint-placeholder-count="6">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px 20px"><span style="{{ r.pillStyle }}"><span style="{{ r.dotStyle }}"></span>{{ r.status }}</span></td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569"><a href="TestRun.dc.html">{{ r.key }}</a></td>
+                  <td style="padding: 10px 12px"><span style="font-weight: 600">{{ r.project }}</span> <span style="color: #64748B">· {{ r.suite }}</span></td>
+                  <td style="padding: 10px 12px; color: #475569">{{ r.env }}</td>
+                  <td style="padding: 10px 12px; color: #475569">{{ r.result }}</td>
+                  <td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">{{ r.duration }}</td>
+                  <td style="padding: 10px 20px; color: #64748B; text-align: right">{{ r.started }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 600">Recent projects</h2>
+            <a href="Projects.dc.html" style="font-size: 13px; font-weight: 600">All</a>
+          </div>
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+            <a href="Projects.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #0F172A">
+              <span style="flex: 1; min-width: 0">
+                <span style="display: block; font-weight: 600; font-size: 13px">{{ p.name }}</span>
+                <span style="display: block; color: #64748B; font-size: 12px">{{ p.tech }}</span>
+              </span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">{{ p.rate }}</span>
+            </a>
+          </sc-for>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600">Quick actions</h2>
+          <sc-for list="{{ actions }}" as="q" hint-placeholder-count="4">
+            <a href="{{ q.href }}" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid #E3E8F0; border-radius: 9px; color: #0F172A; font-size: 13px; font-weight: 500">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F6BFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ q.icon }}"></path></svg>
+              {{ q.label }}
+            </a>
+          </sc-for>
+        </section>
+        <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600">System status</h2>
+          <sc-for list="{{ systems }}" as="y" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0">
+              <span style="flex: 1; font-size: 13px; font-weight: 500">{{ y.name }}</span>
+              <span style="color: #64748B; font-size: 12px">{{ y.detail }}</span>
+              <span style="{{ y.pillStyle }}">{{ y.status }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { scope: 'all' }; }
+  renderVals() {
+    const all = this.state.scope === 'all';
+    const seg = 'height:30px;padding:0 12px;border:none;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;';
+    const on = seg + 'background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.1);';
+    const off = seg + 'background:transparent;color:#475569;font-weight:500;';
+    const up = 'font-size:12px;font-weight:600;color:#15803D;background:#EAF7EF;border-radius:999px;padding:2px 8px;';
+    const flat = 'font-size:12px;font-weight:500;color:#64748B;';
+    const cell = (i) => 'padding:18px 20px;' + (i > 0 ? 'border-left:1px solid #EEF1F5;' : '');
+    const raw = all ? [
+      ['Projects', '5', '', 'Angular, React, Vue, Spring, .NET'],
+      ['Test cases', '412', '', '318 automated · 34 AI drafts to review'],
+      ['Runs · 30 days', '186', '+12', 'vs 174 in previous 30 days'],
+      ['Success rate · 30 days', '91.4%', '+2.1 pts', '170 passed · 16 failed']
+    ] : [
+      ['Environments', '3', '', 'dev · staging · uat'],
+      ['Test cases', '118', '', '104 automated · 6 AI drafts to review'],
+      ['Runs · 30 days', '64', '+5', 'vs 59 in previous 30 days'],
+      ['Success rate · 30 days', '96.9%', '+0.8 pts', '62 passed · 2 failed']
+    ];
+    const stats = raw.map((r, i) => ({ label: r[0], value: r[1], delta: r[2], hint: r[3], cellStyle: cell(i), deltaStyle: r[2] ? up : flat }));
+    const bars = [];
+    for (let i = 0; i < 30; i++) {
+      const pass = all ? 4 + ((i * 7) % 5) : 1 + ((i * 3) % 3);
+      const fail = all ? ((i % 6 === 2) ? 2 : (i % 9 === 4 ? 1 : 0)) : (i === 21 || i === 27 ? 1 : 0);
+      bars.push({
+        title: 'Day ' + (i + 1) + ': ' + pass + ' passed, ' + fail + ' failed',
+        passStyle: 'height:' + (pass / 12 * 100) + '%;background:#4F6BFF;border-radius:2px 2px 0 0;',
+        failStyle: 'height:' + (fail / 12 * 100) + '%;background:#E8590C;border-radius:2px 2px 0 0;'
+      });
+    }
+    const pill = {
+      Passed: ['#EAF7EF', '#15803D', '#16A34A'], Failed: ['#FDECEC', '#B91C1C', '#DC2626'],
+      Running: ['#EDF0FF', '#3F58E6', '#4F6BFF'], Cancelled: ['#EEF1F5', '#475569', '#64748B']
+    };
+    const pillStyle = (s) => 'display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:' + pill[s][0] + ';color:' + pill[s][1] + ';';
+    const dotStyle = (s) => 'width:6px;height:6px;border-radius:50%;background:' + pill[s][2] + ';';
+    const runRows = [
+      ['Running', 'RUN-2296', 'Checkout Web', 'smoke', 'staging', '31 / 48 done', '1m 40s', 'just now'],
+      ['Running', 'RUN-2295', 'Payment API', 'contract', 'uat', '12 / 90 done', '0m 52s', '1 min ago'],
+      ['Failed', 'RUN-2291', 'Checkout Web', 'regression', 'staging', '46 passed · 2 failed', '3m 12s', '12 min ago'],
+      ['Passed', 'RUN-2290', 'Customer Portal', 'smoke', 'dev', '32 passed', '1m 58s', '40 min ago'],
+      ['Passed', 'RUN-2288', 'Order Service', 'api', 'dev', '57 passed', '2m 05s', '1 h ago'],
+      ['Cancelled', 'RUN-2287', 'Admin Console', 'e2e', 'staging', '9 passed · stopped', '0m 44s', '2 h ago']
+    ];
+    const runs = runRows.filter((r) => all || r[2] === 'Checkout Web').map((r) => ({
+      status: r[0], key: r[1], project: r[2], suite: r[3], env: r[4], result: r[5], duration: r[6], started: r[7],
+      pillStyle: pillStyle(r[0]), dotStyle: dotStyle(r[0])
+    }));
+    const suggestions = [
+      { title: 'Analyze 2 failures in RUN-2291', detail: 'Both fail on the card-expired message in checkout › payment.', href: 'TestRun.dc.html' },
+      { title: 'Generate scenarios for 4 changed forms', detail: 'checkout-form, address-form and 2 more changed since last analysis.', href: 'SourceExplorer.dc.html' },
+      { title: 'Review 34 AI draft test cases', detail: 'Drafts are excluded from runs until reviewed.', href: 'AIWorkspace.dc.html' }
+    ];
+    const projects = [
+      { name: 'Checkout Web', tech: 'Angular 18 · Nx · Native Federation', rate: '96.9%' },
+      { name: 'Payment API', tech: 'Spring Boot 3 · OpenAPI 3.0', rate: '84.2%' },
+      { name: 'Customer Portal', tech: 'React 19 · Module Federation', rate: '92.0%' },
+      { name: 'Order Service', tech: '.NET 8 · OpenAPI 3.1', rate: '94.1%' },
+      { name: 'Admin Console', tech: 'Vue 3 · Vite', rate: '88.6%' }
+    ];
+    const actions = [
+      { label: 'Import OpenAPI spec', href: '#', icon: 'M12 3v12M7 10l5 5 5-5M4 21h16' },
+      { label: 'Generate test data', href: 'DataGenerator.dc.html', icon: 'M15 4V2M15 10V8M11 6h2M17 6h2M3 21l12-12' },
+      { label: 'Explore source', href: 'SourceExplorer.dc.html', icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6' },
+      { label: 'Create project', href: 'ProjectWizard.dc.html', icon: 'M12 5v14M5 12h14' }
+    ];
+    const hs = {
+      Operational: 'background:#EAF7EF;color:#15803D;', Degraded: 'background:#FDF4E6;color:#B45309;'
+    };
+    const sys = [
+      ['Claude API', '312 ms', 'Operational'], ['Kiro CLI', 'slow auth', 'Degraded'],
+      ['Playwright Runner', '2 / 4 busy', 'Operational'], ['Playwright MCP', 'v0.0.75', 'Operational'], ['Test Data Engine', 'ok', 'Operational']
+    ];
+    const systems = sys.map((s) => ({ name: s[0], detail: s[1], status: s[2], pillStyle: 'font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;' + hs[s[2]] }));
+    return {
+      stats, bars, runs, suggestions, projects, actions, systems,
+      allStyle: all ? on : off, projectStyle: all ? off : on,
+      setAll: () => this.setState({ scope: 'all' }), setProject: () => this.setState({ scope: 'project' })
+    };
+  }
+}
+</script>
+</body>
+</html>

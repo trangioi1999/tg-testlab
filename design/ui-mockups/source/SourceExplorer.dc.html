@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source Explorer · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="source" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Source Explorer</h1>
+          <p style="margin: 4px 0 0; color: #475569">checkout-web · main @ <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">a1b2c3d</span> · analyzed 18 min ago</p>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <span style="font-size: 12px; font-weight: 500; color: #334155; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 6px; padding: 4px 9px">Angular 18.2</span>
+          <span style="font-size: 12px; font-weight: 500; color: #334155; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 6px; padding: 4px 9px">Nx · 14 projects</span>
+          <span style="font-size: 12px; font-weight: 500; color: #334155; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 6px; padding: 4px 9px">Native Federation · host + 3 remotes</span>
+          <span style="font-size: 12px; font-weight: 600; color: #B45309; background: #FDF4E6; border-radius: 6px; padding: 4px 9px">7 files changed</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section aria-label="Source tree" style="flex: 0 1 270px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: flex; flex-direction: column; min-height: 760px">
+          <div style="padding: 12px; border-bottom: 1px solid #EEF1F5; display: flex; gap: 6px; flex-wrap: wrap">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+              <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 1px; font-size: 13px">
+            <sc-for list="{{ tree }}" as="n" hint-placeholder-count="14">
+              <li style="{{ n.style }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ n.iconColor }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 14px"><path d="{{ n.icon }}"></path></svg>
+                <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ n.label }}</span>
+                <span style="{{ n.tagStyle }}">{{ n.tag }}</span>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section aria-label="File" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-bottom: 1px solid #EEF1F5; flex-wrap: wrap">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #334155; padding: 12px 0">apps/checkout/src/app/payment/checkout-form.component.ts</span>
+            <div role="tablist" style="display: flex; gap: 2px">
+              <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+                <button type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ showCode }}" hint-placeholder-val="{{ true }}">
+            <div style="overflow-x: auto; padding: 12px 0; background: #FBFCFE; flex: 1">
+              <sc-for list="{{ code }}" as="l" hint-placeholder-count="26">
+                <div style="{{ l.rowStyle }}">
+                  <span style="width: 44px; flex: 0 0 44px; text-align: right; padding-right: 14px; color: #A0AEC0; user-select: none">{{ l.n }}</span>
+                  <span style="white-space: pre; color: #1E293B">{{ l.text }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showStructure }}" hint-placeholder-val="{{ false }}">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+              <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px"><th style="padding: 9px 16px; font-weight: 600">Element</th><th style="padding: 9px 12px; font-weight: 600">Kind</th><th style="padding: 9px 12px; font-weight: 600">Location</th><th style="padding: 9px 16px; font-weight: 600">Scenarios</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ structure }}" as="s" hint-placeholder-count="6">
+                  <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 10px 16px; font-weight: 600">{{ s.name }}</td><td style="padding: 10px 12px; color: #475569">{{ s.kind }}</td><td style="padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #64748B">{{ s.loc }}</td><td style="padding: 10px 16px; color: #475569">{{ s.sc }}</td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </sc-if>
+          <sc-if value="{{ showDeps }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; font-size: 13px">
+              <div><h3 style="margin: 0 0 8px; font-size: 13px; color: #475569">Imports (5)</h3><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; color: #334155">@angular/forms<br>payment.service.ts<br>card-validators.ts<br>@shop/ui-kit · remote<br>order.model.ts</div></div>
+              <div><h3 style="margin: 0 0 8px; font-size: 13px; color: #475569">Used by (3)</h3><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; color: #334155">checkout.page.ts<br>express-checkout.component.ts<br>checkout.routes.ts</div></div>
+            </div>
+          </sc-if>
+        </section>
+
+        <aside aria-label="Inspector" style="flex: 0 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div>
+            <div style="font-size: 12px; color: #64748B; font-weight: 500">Angular component · Reactive form</div>
+            <h2 style="margin: 4px 0 0; font-size: 16px">CheckoutFormComponent</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+            <div style="background: #F5F7FB; border-radius: 8px; padding: 8px"><div style="font-weight: 700; font-size: 16px">7</div><div style="font-size: 11.5px; color: #64748B">fields</div></div>
+            <div style="background: #F5F7FB; border-radius: 8px; padding: 8px"><div style="font-weight: 700; font-size: 16px">12</div><div style="font-size: 11.5px; color: #64748B">validators</div></div>
+            <div style="background: #F5F7FB; border-radius: 8px; padding: 8px"><div style="font-weight: 700; font-size: 16px">0</div><div style="font-size: 11.5px; color: #64748B">scenarios</div></div>
+          </div>
+          <h3 style="margin: 4px 0 0; font-size: 13px; color: #475569">Form fields</h3>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ fields }}" as="f" hint-placeholder-count="7">
+              <li style="border: 1px solid #EEF1F5; border-radius: 8px; padding: 8px 10px">
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 500">{{ f.name }}</span><span style="font-size: 11.5px; color: #64748B">{{ f.type }}</span></div>
+                <div style="font-size: 12px; color: #475569; margin-top: 3px">{{ f.rules }}</div>
+                <sc-if value="{{ f.flag }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11.5px; color: #B45309; font-weight: 600; margin-top: 3px">Custom validator · needs business rule</div></sc-if>
+              </li>
+            </sc-for>
+          </ul>
+          <a href="AIWorkspace.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9px; background: #7C5CFF; color: #FFFFFF; font-weight: 600; font-size: 13px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+            Generate scenarios for this form</a>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'All', tab: 'Code' }; }
+  renderVals() {
+    const { filter, tab } = this.state;
+    const D = 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z';
+    const F = 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6';
+    const nodes = [
+      [0, 'apps', 'dir'], [1, 'checkout · host', 'dir'], [2, 'payment', 'dir'],
+      [3, 'checkout-form.component.ts', 'form', true, true], [3, 'card-validators.ts', 'file', true], [3, 'payment.service.ts', 'service'],
+      [2, 'address', 'dir'], [3, 'address-form.component.ts', 'form', true], [1, 'cart · remote', 'dir'], [2, 'coupon-form.component.ts', 'form'],
+      [1, 'account · remote', 'dir'], [0, 'libs', 'dir'], [1, 'models', 'dir'], [2, 'order.model.ts', 'model', true], [2, 'customer.model.ts', 'model']
+    ];
+    const tagOf = { form: ['Form', '#2B43C9', '#EDF0FF'], model: ['Model', '#475569', '#EEF1F5'], service: ['Service', '#475569', '#EEF1F5'] };
+    const tree = nodes.filter((n) => filter === 'All' || n[2] === 'dir' || (filter === 'Forms' && n[2] === 'form') || (filter === 'Models' && n[2] === 'model') || (filter === 'Changed' && n[3]))
+      .map(([depth, label, kind, changed, selected]) => {
+        const tg = tagOf[kind];
+        return {
+          label: label + (changed ? '  •' : ''),
+          icon: kind === 'dir' ? D : F,
+          iconColor: kind === 'dir' ? '#8391A7' : (changed ? '#D97706' : '#64748B'),
+          tag: tg ? tg[0] : '',
+          tagStyle: tg ? 'font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 5px;color:' + tg[1] + ';background:' + tg[2] + ';' : 'display:none;',
+          style: 'display:flex;align-items:center;gap:7px;height:28px;border-radius:6px;padding:0 8px 0 ' + (8 + depth * 14) + 'px;' +
+            (selected ? 'background:#EDF0FF;color:#0F172A;font-weight:600;' : 'color:' + (kind === 'dir' ? '#334155' : '#475569') + ';')
+        };
+      });
+    const chip = (on) => 'height:28px;padding:0 10px;border-radius:999px;font:inherit;font-size:12px;cursor:pointer;' + (on ? 'background:#EDF0FF;border:1px solid #4F6BFF;color:#2B43C9;font-weight:600;' : 'background:#FFFFFF;border:1px solid #CBD3E1;color:#475569;font-weight:500;');
+    const filters = ['All', 'Forms', 'Models', 'Changed'].map((label) => ({ label, pressed: label === filter ? 'true' : 'false', style: chip(label === filter), pick: () => this.setState({ filter: label }) }));
+    const tabs = ['Code', 'Structure', 'Dependencies'].map((label) => ({ label, selected: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+      style: 'height:44px;padding:0 12px;border:none;background:transparent;font:inherit;font-size:13px;cursor:pointer;' + (label === tab ? 'color:#0F172A;font-weight:600;box-shadow:inset 0 -2px 0 #4F6BFF;' : 'color:#64748B;font-weight:500;') }));
+    const src = [
+      "import { Component, inject } from '@angular/core';",
+      "import { FormBuilder, Validators } from '@angular/forms';",
+      "import { luhn, notExpired } from './card-validators';",
+      "",
+      "@Component({ selector: 'shop-checkout-form', templateUrl: './checkout-form.html' })",
+      "export class CheckoutFormComponent {",
+      "  private fb = inject(FormBuilder);",
+      "",
+      "  form = this.fb.group({",
+      "    email:      ['', [Validators.required, Validators.email]],",
+      "    fullName:   ['', [Validators.required, Validators.maxLength(80)]],",
+      "    phone:      ['', [Validators.pattern(/^\\+?\\d{9,15}$/)]],",
+      "    cardNumber: ['', [Validators.required, luhn]],",
+      "    expiry:     ['', [Validators.required, notExpired]],",
+      "    cvc:        ['', [Validators.required, Validators.pattern(/^\\d{3,4}$/)]],",
+      "    coupon:     [''],",
+      "  });",
+      "",
+      "  submit() {",
+      "    if (this.form.invalid) { this.form.markAllAsTouched(); return; }",
+      "    // payment.service.pay(...)",
+      "  }",
+      "}"
+    ];
+    const hl = [10, 11, 12, 13, 14, 15, 16];
+    const code = src.map((text, i) => ({ n: String(i + 1), text: text || ' ',
+      rowStyle: 'display:flex;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:21px;' + (hl.includes(i + 1) ? 'background:#F1F4FF;' : '') }));
+    const fields = [
+      ['email', 'string', 'required · email', false], ['fullName', 'string', 'required · max 80', false],
+      ['phone', 'string', 'pattern +?digits 9–15', false], ['cardNumber', 'string', 'required · luhn()', true],
+      ['expiry', 'string', 'required · notExpired()', true], ['cvc', 'string', 'required · 3–4 digits', false], ['coupon', 'string', 'optional', false]
+    ].map(([name, type, rules, flag]) => ({ name, type, rules, flag }));
+    const structure = [['CheckoutFormComponent', 'Component · form', 'payment/checkout-form.component.ts', '0'], ['AddressFormComponent', 'Component · form', 'address/address-form.component.ts', '6'], ['CouponFormComponent', 'Component · form', 'cart/coupon-form.component.ts', '4'], ['PaymentService', 'Service', 'payment/payment.service.ts', '—'], ['Order', 'Interface', 'libs/models/order.model.ts', '—'], ['Customer', 'Interface', 'libs/models/customer.model.ts', '—']]
+      .map(([name, kind, loc, sc]) => ({ name, kind, loc, sc }));
+    return { filters, tree, tabs, code, fields, structure, showCode: tab === 'Code', showStructure: tab === 'Structure', showDeps: tab === 'Dependencies' };
+  }
+}
+</script>
+</body>
+</html>

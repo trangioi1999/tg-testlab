@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API Testing · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="apitest" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Payment API" env="uat" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">API Testing</h1>
+          <p style="margin: 4px 0 0; color: #475569">103 API tests over 21 of 34 operations · contract checked against payment-api.yaml v2.7.0</p>
+        </div>
+        <a href="TestRun.dc.html" style="display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font-weight: 600; font-size: 13px">Run all API tests</a>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section style="flex: 0 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 10px; min-height: 760px">
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #64748B; padding: 6px 8px">POST /payments/{id}/refunds</div>
+          <sc-for list="{{ tests }}" as="t" hint-placeholder-count="5">
+            <div style="{{ t.style }}"><span style="{{ t.dot }}"></span><span style="flex: 1">{{ t.name }}</span></div>
+          </sc-for>
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #64748B; padding: 14px 8px 6px">POST /payments</div>
+          <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; font-size: 12.5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A"></span>creates payment · 201</div>
+          <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; font-size: 12.5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A"></span>idempotency replay · 200</div>
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #64748B; padding: 14px 8px 6px">POST /payments/{id}/capture</div>
+          <div style="padding: 8px; font-size: 12.5px; color: #B45309">No tests yet · <a href="APIExplorer.dc.html">generate from schema</a></div>
+        </section>
+
+        <section style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; color: #2B43C9; background: #EDF0FF; border-radius: 4px; padding: 3px 8px">POST</span>
+              <span style="flex: 1; min-width: 240px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 8px 10px">{{ urlText }}</span>
+              <button type="button" onClick="{{ tryIt }}" style="height: 36px; padding: 0 16px; border: none; border-radius: 8px; background: #0F172A; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{ tryLabel }}</button>
+            </div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <div style="flex: 1 1 260px; min-width: 0">
+                <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px">Body · bound to dataset refund-requests v5</div>
+                <pre style="margin: 0; background: #FBFCFE; border: 1px solid #EEF1F5; border-radius: 8px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65">{
+  "amount": <span style="color: #2B43C9">data.amount</span>,      <span style="color: #8391A7">// 100000.01</span>
+  "currency": "VND",
+  "idempotencyKey": <span style="color: #2B43C9">uuid()</span>
+}</pre>
+              </div>
+              <div style="flex: 1 1 220px; min-width: 0">
+                <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px">Headers & chain</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; color: #334155">Idempotency-Key: <span style="color: #2B43C9">uuid()</span><br>X-Merchant-Id: M004211<br><span style="color: #64748B">payment.id ← POST /payments → $.id</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+            <div style="padding: 12px 16px; border-bottom: 1px solid #EEF1F5; font-size: 14px; font-weight: 600">Assertions</div>
+            <sc-for list="{{ asserts }}" as="a" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-top: 1px solid #F3F5F9; font-size: 13px">
+                <span style="{{ a.iconStyle }}">{{ a.icon }}</span>
+                <span style="flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">{{ a.text }}</span>
+                <span style="font-size: 12px; color: #64748B">{{ a.actual }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ ran }}" hint-placeholder-val="{{ true }}">
+            <div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #EEF1F5; font-size: 13px">
+                <b>Response</b><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #B45309; background: #FDF4E6; border-radius: 4px; padding: 2px 7px">422</span><span style="color: #64748B">184 ms · 312 B</span>
+              </div>
+              <pre style="margin: 0; padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; background: #FBFCFE">{
+  "type": "https://errors.example.com/amount-too-large",
+  "title": "Amount exceeds captured amount",
+  "status": 422,
+  "detail": "Refund 100000.01 VND exceeds captured 85000 VND"
+}</pre>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ran: true }; }
+  renderVals() {
+    const ran = this.state.ran;
+    const tests = [['full refund · 201', '#16A34A'], ['partial refund · 201', '#16A34A'], ['amount above max · 422', '#16A34A', true], ['already refunded · 409', '#16A34A'], ['unknown payment · 404', '#DC2626']]
+      .map(([name, c, on]) => ({ name, dot: 'width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:' + c + ';',
+        style: 'display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:7px;font-size:12.5px;' + (on ? 'background:#EDF0FF;font-weight:600;' : '') }));
+    const asserts = [['status == 422', '422'], ['body matches schema Problem', 'valid'], ['$.title contains "exceeds"', 'match'], ['responseTime < 500 ms', '184 ms']]
+      .map(([text, actual]) => ({ text, actual: ran ? actual : '', icon: ran ? '✓' : '○',
+        iconStyle: 'width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;' + (ran ? 'color:#15803D;background:#EAF7EF;' : 'color:#8391A7;background:#EEF1F5;') }));
+    return { tests, asserts, ran, urlText: '{' + '{baseUrl}}/payments/{' + '{payment.id}}/refunds', tryLabel: ran ? 'Send again' : 'Try it', tryIt: () => this.setState({ ran: !ran }) };
+  }
+}
+</script>
+</body>
+</html>

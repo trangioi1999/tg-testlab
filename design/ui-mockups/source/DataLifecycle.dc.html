@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data Lifecycle · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+input{font:inherit}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="lifecycle" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Data Lifecycle</h1>
+        <p style="margin: 4px 0 0; color: #475569">Seed, reset, clone and clean test data per environment. Destructive actions always show a dry run first.</p>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section aria-label="Environments" style="flex: 0 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{ envs }}" as="e" hint-placeholder-count="3">
+            <button type="button" onClick="{{ e.pick }}" aria-pressed="{{ e.pressed }}" style="{{ e.style }}">
+              <span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="font-weight: 700; font-size: 14px">{{ e.name }}</span><span style="font-size: 11.5px; background: #EEF1F5; border-radius: 4px; padding: 1px 6px; color: #475569">{{ e.iso }}</span></span>
+              <span style="font-size: 12.5px; color: #475569">{{ e.data }}</span>
+              <span style="font-size: 12px; color: #64748B">{{ e.last }}</span>
+            </button>
+          </sc-for>
+        </section>
+
+        <section style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: flex; flex-direction: column">
+          <div role="tablist" style="display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid #EEF1F5">
+            <sc-for list="{{ actions }}" as="a" hint-placeholder-count="4">
+              <button type="button" role="tab" aria-selected="{{ a.selected }}" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button>
+            </sc-for>
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+            <p style="margin: 0; color: #475569; font-size: 13px">{{ desc }}</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{ fieldA }}<span style="height: 38px; display: flex; align-items: center; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">{{ valueA }}</span></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Target<span style="height: 38px; display: flex; align-items: center; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400">{{ target }}</span></label>
+            </div>
+            <div style="border: 1px solid #F6DDB3; background: #FFFBF3; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 13px; font-weight: 600; color: #92400E">Dry run · nothing changed yet</div>
+              <sc-for list="{{ preview }}" as="p" hint-placeholder-count="3">
+                <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">{{ p.table }}</span><span style="color: #475569">{{ p.effect }}</span></div>
+              </sc-for>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Type <span style="font-family: 'JetBrains Mono', monospace">{{ envName }}</span> to confirm
+              <input type="text" placeholder="{{ envName }}" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400; max-width: 280px"></label>
+            <div style="display: flex; gap: 8px">
+              <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Re-run dry run</button>
+              <button type="button" disabled style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: {{ goBg }}; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; opacity: .55">{{ goLabel }}</button>
+            </div>
+          </div>
+        </section>
+
+        <aside style="flex: 0 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 16px 18px">
+          <h2 style="margin: 0 0 12px; font-size: 15px">History · {{ envName }}</h2>
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="5">
+            <div style="display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #EEF1F5">
+              <span style="{{ h.tagStyle }}">{{ h.op }}</span>
+              <div style="flex: 1; min-width: 0"><div style="font-size: 12.5px">{{ h.text }}</div><div style="font-size: 11.5px; color: #64748B; margin-top: 2px">{{ h.meta }}</div></div>
+            </div>
+          </sc-for>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { env: 1, action: 'Seed' }; }
+  renderVals() {
+    const { env, action } = this.state;
+    const E = [['dev', 'ephemeral', 'Recreated per run · 0 rows kept', 'Last reset 3 h ago'], ['staging', 'isolated-schema', 'schema tl_staging · 1,284 test rows', 'Seeded for RUN-2291 · 12 min ago'], ['uat', 'shared', 'shared DB · 312 tagged test rows', 'Cleanup 2 d ago']];
+    const envs = E.map(([name, iso, data, last], i) => ({ name, iso, data, last, pressed: i === env ? 'true' : 'false', pick: () => this.setState({ env: i }),
+      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:12px;font:inherit;text-align:left;cursor:pointer;background:#FFFFFF;' + (i === env ? 'border:2px solid #4F6BFF;' : 'border:1px solid #E3E8F0;margin:1px;') }));
+    const envName = E[env][0];
+    const cfg = {
+      Seed: ['Insert a dataset version into the environment. Rows are tagged with the run so cleanup can find them.', 'Dataset', 'checkout-customers v3', [['customers', '+240 rows'], ['payment_methods', '+240 rows'], ['carts', '+120 rows']], 'Seed 600 rows', '#4F6BFF'],
+      Reset: ['Restore the environment to its last snapshot. Everything created since then is removed.', 'Snapshot', 'snap-2026-12-07-2300', [['customers', '−1,044 rows'], ['orders', '−318 rows'], ['payments', '−296 rows']], 'Reset environment', '#DC2626'],
+      Clone: ['Copy test data from another environment. Sensitive fields are masked on the way.', 'Source', 'uat · masked', [['customers', '+312 rows · masked'], ['orders', '+90 rows']], 'Clone 402 rows', '#4F6BFF'],
+      Cleanup: ['Remove test rows by tag, run or age. Rows without a TestLab tag are never touched.', 'Rule', 'tag:testlab AND age > 7d', [['customers', '−188 rows'], ['orders', '−64 rows'], ['untagged rows', 'untouched']], 'Delete 252 rows', '#DC2626']
+    }[action];
+    const actions = ['Seed', 'Reset', 'Clone', 'Cleanup'].map((label) => ({ label, selected: label === action ? 'true' : 'false', pick: () => this.setState({ action: label }),
+      style: 'height:44px;padding:0 14px;border:none;background:transparent;font:inherit;font-size:13.5px;cursor:pointer;' + (label === action ? 'color:#0F172A;font-weight:600;box-shadow:inset 0 -2px 0 #4F6BFF;' : 'color:#64748B;font-weight:500;') }));
+    const T = { SEED: ['#2B43C9', '#EDF0FF'], RESET: ['#B91C1C', '#FDECEC'], CLONE: ['#475569', '#EEF1F5'], CLEAN: ['#B45309', '#FDF4E6'] };
+    const history = [['SEED', 'checkout-customers v3 · 600 rows', 'GT · for RUN-2291 · 12 min ago'], ['CLEAN', 'tag:run-2280 · 412 rows', 'scheduler · 6 h ago'], ['SEED', 'negative-cards v2 · 42 rows', 'CI · RUN-2276 · 9 h ago'], ['RESET', 'to snap-2026-12-06', 'GT · 1 d ago'], ['CLONE', 'from uat · masked · 402 rows', 'GT · 3 d ago']]
+      .map(([op, text, meta]) => ({ op, text, meta, tagStyle: 'font-size:10.5px;font-weight:700;border-radius:4px;padding:2px 6px;height:fit-content;width:44px;text-align:center;color:' + T[op][0] + ';background:' + T[op][1] + ';' }));
+    return {
+      envs, actions, history, envName, desc: cfg[0], fieldA: cfg[1], valueA: cfg[2],
+      preview: cfg[3].map(([table, effect]) => ({ table, effect })), goLabel: cfg[4], goBg: cfg[5],
+      target: envName + ' · ' + E[env][1]
+    };
+  }
+}
+</script>
+</body>
+</html>

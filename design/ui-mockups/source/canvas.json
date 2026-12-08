@@ -1,0 +1,311 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T11:11:23Z"
+  },
+  "title": "TG TestLab – UI Mockups",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Overview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Projects.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Projects",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ProjectWizard.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Create project – wizard",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SourceExplorer.dc.html": {
+      "x": 0,
+      "y": 1700,
+      "w": 1440,
+      "h": 1000,
+      "title": "Source Explorer",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AIWorkspace.dc.html": {
+      "x": 1520,
+      "y": 1700,
+      "w": 1440,
+      "h": 1000,
+      "title": "AI Workspace",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TestRun.dc.html": {
+      "x": 3040,
+      "y": 1700,
+      "w": 1440,
+      "h": 1000,
+      "title": "Test Execution – run detail",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DataGenerator.dc.html": {
+      "x": 4560,
+      "y": 1700,
+      "w": 1440,
+      "h": 1000,
+      "title": "Data Generator",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Sidebar.dc.html": {
+      "x": 0,
+      "y": 3100,
+      "w": 248,
+      "h": 1000,
+      "title": "Component · Sidebar",
+      "is_interactive": true
+    },
+    "Topbar.dc.html": {
+      "x": 328,
+      "y": 3100,
+      "w": 1192,
+      "h": 56,
+      "title": "Component · Topbar"
+    },
+    "ProjectDetail.dc.html": {
+      "x": 0,
+      "y": 4600,
+      "w": 1440,
+      "h": 1000,
+      "title": "Project detail",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "APIExplorer.dc.html": {
+      "x": 1520,
+      "y": 4600,
+      "w": 1440,
+      "h": 1000,
+      "title": "API Explorer",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ScenarioGenerator.dc.html": {
+      "x": 3040,
+      "y": 4600,
+      "w": 1440,
+      "h": 1000,
+      "title": "Test Scenario Generator",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TestCaseManager.dc.html": {
+      "x": 4560,
+      "y": 4600,
+      "w": 1440,
+      "h": 1000,
+      "title": "Test Case Manager",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DataStudio.dc.html": {
+      "x": 0,
+      "y": 6020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Data Studio",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DataValidation.dc.html": {
+      "x": 1520,
+      "y": 6020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Data Validation",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DataRepository.dc.html": {
+      "x": 3040,
+      "y": 6020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Data Repository",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DataLifecycle.dc.html": {
+      "x": 4560,
+      "y": 6020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Data Lifecycle",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "BrowserTesting.dc.html": {
+      "x": 0,
+      "y": 7440,
+      "w": 1440,
+      "h": 1000,
+      "title": "Browser Testing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "APITesting.dc.html": {
+      "x": 1520,
+      "y": 7440,
+      "w": 1440,
+      "h": 1000,
+      "title": "API Testing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "TestRuns.dc.html": {
+      "x": 3040,
+      "y": 7440,
+      "w": 1440,
+      "h": 1000,
+      "title": "Test Execution – runs",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Reports.dc.html": {
+      "x": 4560,
+      "y": 7440,
+      "w": 1440,
+      "h": 1000,
+      "title": "Reports",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AIProviders.dc.html": {
+      "x": 0,
+      "y": 8860,
+      "w": 1440,
+      "h": 1000,
+      "title": "Settings · AI Providers",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Integrations.dc.html": {
+      "x": 1520,
+      "y": 8860,
+      "w": 1440,
+      "h": 1000,
+      "title": "Settings · Integrations",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Configuration.dc.html": {
+      "x": 3040,
+      "y": 8860,
+      "w": 1440,
+      "h": 1000,
+      "title": "Settings · Configuration",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Projects.dc.html",
+    "ProjectWizard.dc.html",
+    "SourceExplorer.dc.html",
+    "AIWorkspace.dc.html",
+    "TestRun.dc.html",
+    "DataGenerator.dc.html",
+    "Sidebar.dc.html",
+    "Topbar.dc.html",
+    "ProjectDetail.dc.html",
+    "APIExplorer.dc.html",
+    "ScenarioGenerator.dc.html",
+    "TestCaseManager.dc.html",
+    "DataStudio.dc.html",
+    "DataValidation.dc.html",
+    "DataRepository.dc.html",
+    "DataLifecycle.dc.html",
+    "BrowserTesting.dc.html",
+    "APITesting.dc.html",
+    "TestRuns.dc.html",
+    "Reports.dc.html",
+    "AIProviders.dc.html",
+    "Integrations.dc.html",
+    "Configuration.dc.html"
+  ],
+  "notes": {
+    "row1": {
+      "x": 0,
+      "y": -300,
+      "text": "Phase 1 · Shell, Overview, Projects",
+      "kind": "title1",
+      "maxW": 4480
+    },
+    "row2": {
+      "x": 0,
+      "y": 1400,
+      "text": "Intelligence, Data & Automation",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "row3": {
+      "x": 0,
+      "y": 2800,
+      "text": "Shared components",
+      "kind": "title1",
+      "maxW": 1520
+    },
+    "legend": {
+      "x": 1600,
+      "y": 3100,
+      "w": 420,
+      "text": "Color language\n• Blue #4F6BFF = primary action, active state\n• Purple #7C5CFF = AI only (AI-suggested content, Ask AI, providers)\n• Gradient only on logo + Ask AI\n• Status always icon + text, never color alone"
+    },
+    "row4": {
+      "x": 0,
+      "y": 4300,
+      "text": "Workspace & AI Intelligence · detail",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "row5": {
+      "x": 0,
+      "y": 5720,
+      "text": "Test Data Engine",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "row6": {
+      "x": 0,
+      "y": 7140,
+      "text": "Automation Engine",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "row7": {
+      "x": 0,
+      "y": 8560,
+      "text": "Settings",
+      "kind": "title1",
+      "maxW": 6000
+    }
+  },
+  "designSystems": []
+}

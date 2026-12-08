@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Configuration · Settings · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="config" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748B">Settings</nav>
+        <h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Configuration</h1>
+        <p style="margin: 4px 0 0; color: #475569">Workspace defaults. Projects can override test settings in their own configuration.</p>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+        <nav aria-label="Sections" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 8px">
+          <a href="#general" style="padding: 8px 10px; border-radius: 7px; background: #EDF0FF; color: #0F172A; font-weight: 600; font-size: 13px">General</a>
+          <a href="#runner" style="padding: 8px 10px; border-radius: 7px; color: #475569; font-size: 13px">Runner &amp; retention</a>
+          <a href="#masking" style="padding: 8px 10px; border-radius: 7px; color: #475569; font-size: 13px">Data masking</a>
+          <a href="#danger" style="padding: 8px 10px; border-radius: 7px; color: #B91C1C; font-size: 13px">Danger zone</a>
+        </nav>
+        <div style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section id="general" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <h2 style="grid-column: 1 / -1; margin: 0; font-size: 15px">General</h2>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Workspace name<input type="text" value="TG TestLab" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Timezone<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>Asia/Ho_Chi_Minh (UTC+7)</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Interface language<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>English</option><option>Tiếng Việt</option></select></label>
+          </section>
+          <section id="runner" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <h2 style="grid-column: 1 / -1; margin: 0; font-size: 15px">Runner &amp; retention</h2>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Max parallel runs<input type="number" value="4" style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 12px; font-weight: 400"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Keep run history<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>180 days</option></select></label>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Keep traces &amp; screenshots<select style="height: 38px; border: 1px solid #CBD3E1; border-radius: 8px; padding: 0 10px; font-weight: 400; background: #FFFFFF"><option>30 days · failed runs only</option></select></label>
+          </section>
+          <section id="masking" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+            <div style="padding: 16px 20px 10px"><h2 style="margin: 0; font-size: 15px">Data masking rules</h2><p style="margin: 4px 0 0; color: #64748B; font-size: 12.5px">Applied when data is exported, cloned between environments or shown with "Show masked".</p></div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+              <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px"><th style="padding: 8px 20px; font-weight: 600">Field type</th><th style="padding: 8px 10px; font-weight: 600">Detected by</th><th style="padding: 8px 10px; font-weight: 600">Masking</th><th style="padding: 8px 10px; font-weight: 600">Example</th><th style="padding: 8px 20px; font-weight: 600; text-align: right">Enabled</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ rules }}" as="r" hint-placeholder-count="5">
+                  <tr style="border-top: 1px solid #EEF1F5">
+                    <td style="padding: 9px 20px; font-weight: 500">{{ r.type }}</td>
+                    <td style="padding: 9px 10px; color: #475569; font-size: 12.5px">{{ r.detect }}</td>
+                    <td style="padding: 9px 10px; color: #475569">{{ r.mask }}</td>
+                    <td style="padding: 9px 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ r.example }}</td>
+                    <td style="padding: 9px 20px; text-align: right">
+                      <button type="button" role="switch" aria-checked="{{ r.checked }}" aria-label="{{ r.label }}" onClick="{{ r.toggle }}" style="{{ r.track }}"><span style="{{ r.knob }}"></span></button>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </section>
+          <section id="danger" style="background: #FFFFFF; border: 1px solid #F8D4D4; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+            <div><h2 style="margin: 0; font-size: 15px; color: #B91C1C">Reset demo data</h2><p style="margin: 4px 0 0; color: #475569; font-size: 13px">Restores the 5 sample projects and removes everything you created. Asks you to type the workspace name.</p></div>
+            <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #DC2626; border-radius: 8px; background: #FFFFFF; color: #B91C1C; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Reset demo data</button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { off: { address: true } }; }
+  renderVals() {
+    const off = this.state.off;
+    const R = [['email', 'Email', 'format: email · name contains "email"', 'keep first letter + domain', 'l•••@example.vn'], ['phone', 'Phone', 'pattern of 9–15 digits', 'keep last 3', '•••••••••567'], ['card', 'Card number', 'Luhn-valid 13–19 digits', 'keep first 4 and last 4', '4242 •••• 4242'], ['name', 'Person name', 'field name: name, fullName', 'replace with fake name', 'Nguyễn Văn A'], ['address', 'Street address', 'field name: address, street', 'replace with fake address', '12 Đường Số 3']];
+    const rules = R.map(([id, type, detect, mask, example]) => {
+      const on = !off[id];
+      return { type, detect, mask, example, checked: on ? 'true' : 'false', label: 'Mask ' + type,
+        toggle: () => this.setState({ off: { ...off, [id]: on } }),
+        track: 'width:36px;height:20px;border-radius:999px;border:none;padding:2px;cursor:pointer;display:inline-flex;' + (on ? 'background:#4F6BFF;justify-content:flex-end;' : 'background:#CBD3E1;justify-content:flex-start;'),
+        knob: 'width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(15,23,42,.2);' };
+    });
+    return { rules };
+  }
+}
+</script>
+</body>
+</html>

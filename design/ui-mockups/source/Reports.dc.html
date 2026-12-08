@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="reports" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Reports</h1>
+          <p style="margin: 4px 0 0; color: #475569">All projects · all environments · computed from finished runs</p>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+          <div role="group" aria-label="Period" style="display: flex; background: #E9EDF5; border-radius: 8px; padding: 3px">
+            <sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}" style="{{ p.style }}">{{ p.label }}</button>
+            </sc-for>
+          </div>
+          <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Export PDF</button>
+        </div>
+      </div>
+      <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="{{ k.cell }}"><div style="color: #475569; font-size: 13px">{{ k.label }}</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">{{ k.value }}</div><div style="color: #64748B; font-size: 12px">{{ k.hint }}</div></div>
+        </sc-for>
+      </section>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap">
+        <section style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px">
+          <h2 style="margin: 0 0 4px; font-size: 15px">Success rate by project</h2>
+          <p style="margin: 0 0 14px; color: #64748B; font-size: 12px">passed / (passed + failed) · bar shows the period, tick shows previous period</p>
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+              <span style="width: 130px; font-size: 13px; font-weight: 500">{{ p.name }}</span>
+              <div style="flex: 1; height: 12px; background: #EEF1F5; border-radius: 6px; position: relative"><div style="{{ p.bar }}"></div><div style="{{ p.tick }}"></div></div>
+              <span style="width: 54px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ p.rate }}</span>
+              <span style="{{ p.deltaStyle }}">{{ p.delta }}</span>
+            </div>
+          </sc-for>
+        </section>
+        <section style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 18px 20px">
+          <h2 style="margin: 0 0 14px; font-size: 15px">Coverage</h2>
+          <sc-for list="{{ coverage }}" as="c" hint-placeholder-count="3">
+            <div style="padding: 8px 0">
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px"><span>{{ c.label }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">{{ c.value }}</span></div>
+              <div style="height: 8px; background: #EEF1F5; border-radius: 4px"><div style="{{ c.bar }}"></div></div>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap">
+        <section style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+          <div style="padding: 14px 18px; font-size: 15px; font-weight: 600">Flaky tests</div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+            <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px"><th style="padding: 8px 18px; font-weight: 600">Test</th><th style="padding: 8px 10px; font-weight: 600">Last 10 runs</th><th style="padding: 8px 18px; font-weight: 600; text-align: right">Flip rate</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ flaky }}" as="f" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 9px 18px"><div style="font-weight: 500">{{ f.name }}</div><div style="font-size: 11.5px; color: #64748B">{{ f.project }}</div></td>
+                  <td style="padding: 9px 10px"><div style="display: flex; gap: 3px"><sc-for list="{{ f.hist }}" as="h" hint-placeholder-count="10"><span style="{{ h }}"></span></sc-for></div></td>
+                  <td style="padding: 9px 18px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ f.rate }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+        <section style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+          <div style="padding: 14px 18px; font-size: 15px; font-weight: 600">Slowest tests · p95</div>
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+            <tbody>
+              <sc-for list="{{ slow }}" as="s" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 9px 18px">{{ s.name }}</td><td style="padding: 9px 18px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ s.p95 }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { period: '30d' }; }
+  renderVals() {
+    const period = this.state.period;
+    const periods = ['7d', '30d', '90d'].map((label) => ({ label, pressed: label === period ? 'true' : 'false', pick: () => this.setState({ period: label }),
+      style: 'height:30px;padding:0 12px;border:none;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;' + (label === period ? 'background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.1);' : 'background:transparent;color:#475569;font-weight:500;') }));
+    const K = { '7d': [['Runs', '44', '40 finished · 2 cancelled'], ['Success rate', '90.0%', '36 passed · 4 failed'], ['Flaky tests', '5', 'flip rate ≥ 20%'], ['Duration p50 / p95', '2m 04s / 4m 40s', 'per run']],
+      '30d': [['Runs', '186', '186 finished · 7 cancelled'], ['Success rate', '91.4%', '170 passed · 16 failed'], ['Flaky tests', '8', 'flip rate ≥ 20%'], ['Duration p50 / p95', '2m 01s / 4m 52s', 'per run']],
+      '90d': [['Runs', '548', '548 finished · 19 cancelled'], ['Success rate', '89.6%', '491 passed · 57 failed'], ['Flaky tests', '11', 'flip rate ≥ 20%'], ['Duration p50 / p95', '2m 09s / 5m 10s', 'per run']] }[period];
+    const kpis = K.map(([label, value, hint], i) => ({ label, value, hint, cell: 'padding:16px 20px;' + (i ? 'border-left:1px solid #EEF1F5;' : '') }));
+    const shift = { '7d': -1.5, '30d': 0, '90d': -2 }[period];
+    const projects = [['Checkout Web', 96.9, 96.1], ['Order Service', 94.1, 93.0], ['Customer Portal', 92.0, 90.4], ['Admin Console', 88.6, 89.9], ['Payment API', 84.2, 80.5]].map(([name, r, prev]) => {
+      const rate = Math.min(100, r + shift); const d = rate - (prev + shift);
+      return { name, rate: rate.toFixed(1) + '%', delta: (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1),
+        deltaStyle: 'width:44px;text-align:right;font-size:12px;font-weight:600;color:' + (d >= 0 ? '#15803D' : '#B91C1C') + ';',
+        bar: 'position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#4F6BFF;width:' + rate + '%;',
+        tick: 'position:absolute;top:-3px;bottom:-3px;width:2px;background:#0F172A;left:' + (prev + shift) + '%;' };
+    });
+    const coverage = [['Test cases automated', 318, 412], ['API operations with tests', 71, 112], ['Forms with scenarios', 58, 79]]
+      .map(([label, a, b]) => ({ label, value: a + ' / ' + b + ' · ' + Math.round(a / b * 100) + '%', bar: 'height:100%;border-radius:4px;background:#4F6BFF;width:' + (a / b * 100) + '%;' }));
+    const dot = (c) => 'width:10px;height:10px;border-radius:2px;background:' + (c === 'p' ? '#4F6BFF' : '#E8590C') + ';';
+    const flaky = [['guest checkout with saved address', 'Checkout Web', 'ppfpfppfpp', '30%'], ['refund webhook is delivered', 'Payment API', 'pfpfppffpp', '50%'], ['session timeout redirects to login', 'Customer Portal', 'ppppfpppfp', '30%'], ['bulk export finishes under 60s', 'Order Service', 'pppfppppfp', '30%']]
+      .map(([name, project, h, rate]) => ({ name, project, rate, hist: h.split('').map(dot) }));
+    const slow = [['bulk export finishes under 60s', '48.2s'], ['refund full flow end-to-end', '22.7s'], ['express checkout with 3 remotes', '14.9s'], ['admin role matrix', '12.1s'], ['portal sign-up with email verify', '10.4s']].map(([name, p95]) => ({ name, p95 }));
+    return { periods, kpis, projects, coverage, flaky, slow };
+  }
+}
+</script>
+</body>
+</html>

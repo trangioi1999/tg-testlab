@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test Execution · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="execution" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Test Execution</h1>
+          <p style="margin: 4px 0 0; color: #475569">All runs across projects. Running runs update live.</p>
+        </div>
+        <a href="BrowserTesting.dc.html" style="display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font-weight: 600; font-size: 13px">+ New run</a>
+      </div>
+      <section aria-label="Running now" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{ live }}" as="l" hint-placeholder-count="2">
+          <div style="background: #FFFFFF; border: 1px solid #DCE2FF; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EDF0FF; color: #3F58E6"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F6BFF; box-shadow: 0 0 0 3px #C9D2FF"></span>Running</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">{{ l.key }}</span>
+              <span style="font-weight: 600">{{ l.name }}</span>
+              <span style="margin-left: auto; font-size: 12px; color: #64748B">{{ l.meta }}</span>
+            </div>
+            <div style="height: 8px; background: #EEF1F5; border-radius: 4px; overflow: hidden; display: flex"><div style="{{ l.passBar }}"></div><div style="{{ l.failBar }}"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12.5px; color: #475569"><span>{{ l.progress }}</span><button type="button" style="border: none; background: none; padding: 0; font: inherit; font-size: 12.5px; color: #B91C1C; font-weight: 600; cursor: pointer">Cancel</button></div>
+          </div>
+        </sc-for>
+      </section>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
+        </sc-for>
+        <span style="margin-left: auto; font-size: 12.5px; color: #64748B">Trigger: all · Last 7 days</span>
+      </div>
+      <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px">
+            <thead><tr style="background: #F5F7FB; color: #475569; text-align: left; font-size: 12px"><th style="padding: 9px 18px; font-weight: 600">Status</th><th style="padding: 9px 10px; font-weight: 600">Run</th><th style="padding: 9px 10px; font-weight: 600">Project · Suite</th><th style="padding: 9px 10px; font-weight: 600">Env</th><th style="padding: 9px 10px; font-weight: 600">Trigger</th><th style="padding: 9px 10px; font-weight: 600">Result</th><th style="padding: 9px 10px; font-weight: 600">Dataset</th><th style="padding: 9px 10px; font-weight: 600">Duration</th><th style="padding: 9px 18px; font-weight: 600; text-align: right">Started</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+                <tr style="border-top: 1px solid #EEF1F5">
+                  <td style="padding: 10px 18px"><span style="{{ r.pill }}">{{ r.status }}</span></td>
+                  <td style="padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><a href="TestRun.dc.html">{{ r.key }}</a></td>
+                  <td style="padding: 10px"><b style="font-weight: 600">{{ r.project }}</b> <span style="color: #64748B">· {{ r.suite }}</span></td>
+                  <td style="padding: 10px; color: #475569">{{ r.env }}</td>
+                  <td style="padding: 10px; color: #475569">{{ r.trigger }}</td>
+                  <td style="padding: 10px; color: #475569">{{ r.result }}</td>
+                  <td style="padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #475569">{{ r.dataset }}</td>
+                  <td style="padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #475569">{{ r.dur }}</td>
+                  <td style="padding: 10px 18px; color: #64748B; text-align: right">{{ r.ago }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 40px; text-align: center; color: #64748B; font-size: 13px">No runs with this status in the last 7 days.</div>
+        </sc-if>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'All' }; }
+  renderVals() {
+    const f = this.state.f;
+    const live = [['RUN-2296', 'Checkout Web · smoke', 'staging · chromium · started just now', 31, 0, 48], ['RUN-2295', 'Payment API · contract', 'uat · started 1 min ago', 11, 1, 90]]
+      .map(([key, name, meta, p, x, t]) => ({ key, name, meta, progress: (p + x) + ' / ' + t + ' done · ' + x + ' failed', passBar: 'height:100%;background:#4F6BFF;width:' + (p / t * 100) + '%;', failBar: 'height:100%;background:#E8590C;width:' + (x / t * 100) + '%;' }));
+    const P = { Passed: ['#15803D', '#EAF7EF'], Failed: ['#B91C1C', '#FDECEC'], Cancelled: ['#475569', '#EEF1F5'], Queued: ['#475569', '#FFFFFF'] };
+    const all = [
+      ['Queued', 'RUN-2297', 'Order Service', 'api', 'dev', 'CI', 'waiting for runner', 'orders-bulk v1', '—', 'just now'],
+      ['Failed', 'RUN-2291', 'Checkout Web', 'regression', 'staging', 'manual', '46 passed · 2 failed · 1 flaky', 'checkout-customers v3', '3m 12s', '12 min ago'],
+      ['Passed', 'RUN-2290', 'Customer Portal', 'smoke', 'dev', 'CI', '32 passed', 'portal-users v4', '1m 58s', '40 min ago'],
+      ['Passed', 'RUN-2288', 'Order Service', 'api', 'dev', 'schedule', '57 passed', 'orders-bulk v1', '2m 05s', '1 h ago'],
+      ['Cancelled', 'RUN-2287', 'Admin Console', 'e2e', 'staging', 'manual', '9 passed · stopped', 'admin-roles v1', '0m 44s', '2 h ago'],
+      ['Failed', 'RUN-2284', 'Payment API', 'contract', 'uat', 'CI', '86 passed · 4 failed', 'refund-requests v5', '4m 40s', '5 h ago'],
+      ['Passed', 'RUN-2280', 'Checkout Web', 'smoke', 'staging', 'schedule', '48 passed', 'checkout-customers v3', '2m 01s', '6 h ago'],
+      ['Passed', 'RUN-2276', 'Checkout Web', 'negative', 'dev', 'CI', '42 passed', 'negative-cards v2', '1m 22s', '9 h ago']
+    ];
+    const filters = ['All', 'Failed', 'Passed', 'Cancelled', 'Queued'].map((label) => ({ label, pressed: label === f ? 'true' : 'false', pick: () => this.setState({ f: label }),
+      style: 'height:32px;padding:0 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;' + (label === f ? 'background:#EDF0FF;border:1px solid #4F6BFF;color:#2B43C9;font-weight:600;' : 'background:#FFFFFF;border:1px solid #CBD3E1;color:#475569;font-weight:500;') }));
+    const rows = all.filter((r) => f === 'All' || r[0] === f).map((r) => ({ status: r[0], key: r[1], project: r[2], suite: r[3], env: r[4], trigger: r[5], result: r[6], dataset: r[7], dur: r[8], ago: r[9],
+      pill: 'display:inline-flex;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;color:' + P[r[0]][0] + ';background:' + P[r[0]][1] + ';' + (r[0] === 'Queued' ? 'border:1px dashed #CBD3E1;' : '') }));
+    return { live, filters, rows, empty: rows.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

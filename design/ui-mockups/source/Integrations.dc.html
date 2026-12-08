@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Integrations · Settings · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="integrations" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748B">Settings</nav>
+        <h1 style="margin: 6px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Integrations</h1>
+        <p style="margin: 4px 0 0; color: #475569">Connect source hosts, CI, issue trackers, notifications and MCP servers.</p>
+      </div>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <section style="display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #64748B">{{ g.title }}</h2>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+            <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="3">
+              <div style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span style="width: 32px; height: 32px; border-radius: 8px; background: #F0F3F9; color: #334155; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ i.mono }}</span>
+                  <span style="flex: 1; font-weight: 600">{{ i.name }}</span>
+                  <span style="{{ i.statusStyle }}">{{ i.status }}</span>
+                </div>
+                <div style="font-size: 12.5px; color: #475569; min-height: 36px; line-height: 1.45">{{ i.detail }}</div>
+                <button type="button" onClick="{{ i.toggle }}" style="{{ i.btnStyle }}">{{ i.btn }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { gh: true, gl: false, bb: false, gha: true, glci: false, jk: false, jira: true, slack: true, teams: false, pmcp: true, tlmcp: true, custom: false } }; }
+  renderVals() {
+    const on = this.state.on;
+    const G = [
+      ['SOURCE HOSTS', [['gh', 'GH', 'GitHub', 'Read-only app on 4 repositories', 'Install to read repositories'], ['gl', 'GL', 'GitLab', 'Self-managed or gitlab.com', 'Token with read_repository'], ['bb', 'BB', 'Bitbucket', 'Cloud or Data Center', 'App password, read only']]],
+      ['CI / CD', [['gha', 'GA', 'GitHub Actions', 'Webhook triggers 3 suites on pull requests', 'Trigger runs from workflows'], ['glci', 'GC', 'GitLab CI', 'Pipeline trigger token', 'Trigger runs from pipelines'], ['jk', 'JK', 'Jenkins', 'Generic webhook plugin', 'Trigger runs from jobs']]],
+      ['ISSUES & NOTIFICATIONS', [['jira', 'JI', 'Jira', 'Failures create bugs in project SHOP', 'Report failures as issues'], ['slack', 'SL', 'Slack', 'Posts failed runs to #qa-alerts', 'Post run results'], ['teams', 'MT', 'Microsoft Teams', 'Incoming webhook', 'Post run results']]],
+      ['MCP SERVERS', [['pmcp', 'PW', 'Playwright MCP', 'npx @playwright/mcp@latest · v0.0.75 · 2 sessions', 'Browser exploration for agents'], ['tlmcp', 'TL', 'TestLab tools', 'Built-in · read_form_schema, list_test_cases, dataset…', 'Exposes TestLab to agents'], ['custom', '+', 'Custom MCP server', 'stdio command or HTTP URL', 'Add your own tools']]]
+    ];
+    const groups = G.map(([title, items]) => ({ title, items: items.map(([id, mono, name, connectedDetail, idleDetail]) => {
+      const c = !!on[id];
+      return { mono, name, status: c ? 'Connected' : 'Not connected', detail: c ? connectedDetail : idleDetail, btn: c ? 'Configure' : 'Connect',
+        toggle: () => this.setState({ on: { ...on, [id]: !c } }),
+        statusStyle: 'font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;' + (c ? 'color:#15803D;background:#EAF7EF;' : 'color:#475569;background:#EEF1F5;'),
+        btnStyle: 'align-self:flex-start;height:30px;padding:0 12px;border-radius:7px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;' + (c ? 'border:1px solid #CBD3E1;background:#FFFFFF;color:#0F172A;' : 'border:none;background:#4F6BFF;color:#FFFFFF;') };
+    }) }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

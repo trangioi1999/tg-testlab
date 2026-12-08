@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RUN-2291 · Test Execution · TG TestLab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F58E6;text-decoration:none}a:hover{color:#2B43C9}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #0F172A; font-size: 14px">
+  <div style="flex: 1 1 248px; max-width: 100%; background: #0B1220">
+    <dc-import name="Sidebar" active="execution" hint-size="248px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" project="Checkout Web" env="staging" hint-size="100%,56px"></dc-import>
+    <main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+        <div>
+          <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748B"><a href="#">Test Execution</a> / RUN-2291</nav>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Checkout regression</h1>
+            <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #FDECEC; color: #B91C1C"><span style="width: 6px; height: 6px; border-radius: 50%; background: #DC2626"></span>Failed</span>
+          </div>
+          <p style="margin: 6px 0 0; color: #475569; font-size: 13px">staging · chromium · 4 workers · manual by GT · started 12 min ago · <span style="font-family: 'JetBrains Mono', monospace">3m 12s</span></p>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #CBD3E1; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Download report</button>
+          <button type="button" style="height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: #4F6BFF; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Re-run failed (2)</button>
+        </div>
+      </div>
+
+      <section aria-label="Summary" style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+        <div style="display: flex; gap: 24px; font-size: 13px">
+          <span><b style="font-size: 18px">46</b> <span style="color: #15803D; font-weight: 600">passed</span></span>
+          <span><b style="font-size: 18px">2</b> <span style="color: #B91C1C; font-weight: 600">failed</span></span>
+          <span><b style="font-size: 18px">1</b> <span style="color: #B45309; font-weight: 600">flaky</span></span>
+          <span><b style="font-size: 18px">0</b> <span style="color: #475569; font-weight: 600">skipped</span></span>
+        </div>
+        <div style="flex: 1 1 240px; height: 8px; border-radius: 4px; overflow: hidden; display: flex; background: #EEF1F5">
+          <div style="width: 93.9%; background: #4F6BFF"></div><div style="width: 2%; background: #F59E0B"></div><div style="width: 4.1%; background: #E8590C"></div>
+        </div>
+        <div style="font-size: 12.5px; color: #475569">Dataset <a href="DataGenerator.dc.html" style="font-family: 'JetBrains Mono', monospace">checkout-customers v3</a> · seeded to staging</div>
+      </section>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section aria-label="Tests" style="flex: 0 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+          <div style="padding: 12px 14px; border-bottom: 1px solid #EEF1F5; font-size: 13px; font-weight: 600">Tests (49)</div>
+          <ul style="list-style: none; margin: 0; padding: 6px">
+            <sc-for list="{{ tests }}" as="t" hint-placeholder-count="10">
+              <li>
+                <button type="button" onClick="{{ t.pick }}" aria-current="{{ t.current }}" style="{{ t.style }}">
+                  <span style="{{ t.iconStyle }}">{{ t.icon }}</span>
+                  <span style="flex: 1; min-width: 0; text-align: left">
+                    <span style="display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ t.title }}</span>
+                    <span style="display: block; font-size: 11.5px; color: #64748B">{{ t.file }}</span>
+                  </span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #64748B">{{ t.time }}</span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section aria-label="Test detail" style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+          <div style="padding: 14px 18px 0">
+            <div style="font-size: 12px; color: #64748B">{{ sel.file }}</div>
+            <h2 style="margin: 2px 0 0; font-size: 16px">{{ sel.title }}</h2>
+          </div>
+          <div role="tablist" style="display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid #EEF1F5; margin-top: 8px; overflow-x: auto">
+            <sc-for list="{{ tabs }}" as="b" hint-placeholder-count="6">
+              <button type="button" role="tab" aria-selected="{{ b.selected }}" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+          <div style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <sc-if value="{{ isPassed }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; gap: 8px; color: #15803D; font-weight: 600; font-size: 13px">✓ Passed in {{ sel.time }} on first attempt</div>
+            </sc-if>
+            <sc-if value="{{ showError }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <pre style="margin: 0; background: #FFF7F7; border: 1px solid #F8D4D4; border-radius: 10px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #7F1D1D; white-space: pre-wrap">{{ sel.error }}</pre>
+                <div style="font-size: 12.5px; color: #475569">Failed at step 4 of 6 · retried 1× · <a href="#">open Playwright trace</a></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showShot }}" hint-placeholder-val="{{ false }}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+                <div style="aspect-ratio: 16 / 10; border: 1px solid #E3E8F0; border-radius: 10px; background: repeating-linear-gradient(45deg, #F5F7FB 0 10px, #EEF1F5 10px 20px); display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 12.5px">Expected · baseline</div>
+                <div style="aspect-ratio: 16 / 10; border: 1px solid #F8D4D4; border-radius: 10px; background: repeating-linear-gradient(45deg, #FFF7F7 0 10px, #FDECEC 10px 20px); display: flex; align-items: center; justify-content: center; color: #B91C1C; font-size: 12.5px">Actual · on failure</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showData }}" hint-placeholder-val="{{ false }}">
+              <table style="width: 100%; border-collapse: collapse; font-size: 13px">
+                <tbody>
+                  <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 8px 0; color: #64748B; width: 160px">Dataset</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">checkout-customers v3 · record #17</td></tr>
+                  <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 8px 0; color: #64748B">cardNumber</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">4000 •••• •••• 0069</td></tr>
+                  <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 8px 0; color: #64748B">expiry</td><td style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">11/26</td></tr>
+                  <tr style="border-top: 1px solid #EEF1F5"><td style="padding: 8px 0; color: #64748B">Validation</td><td style="color: #15803D; font-weight: 600">Validated · 14 rules passed</td></tr>
+                </tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ showLogs }}" hint-placeholder-val="{{ false }}">
+              <pre style="margin: 0; background: #0F172A; color: #CBD5E1; border-radius: 10px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap">[11:48:02] goto /checkout
+[11:48:03] fill #cardNumber 4000…0069
+[11:48:03] fill #expiry 11/26
+[11:48:04] click button[type=submit]
+[11:48:04] POST /api/orders/8812/pay → 402
+[11:48:09] expect text "Card expired" timed out after 5000ms</pre>
+            </sc-if>
+            <sc-if value="{{ showAi }}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #E4DCFF; background: #FBFAFF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #7C5CFF; border-radius: 4px; padding: 1px 6px">AI</span>Failure analysis · 2 failures, 1 cause</div>
+                <p style="margin: 0; font-size: 13.5px; line-height: 1.55"><b>Likely cause: UI copy changed, not a payment bug.</b> The API returned 402 with code CARD_EXPIRED as expected, but the page now shows "Payment failed". The message mapping in <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">payment-errors.ts</span> changed in commit <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">a1b2c3d</span>.</p>
+                <div style="font-size: 12.5px; color: #475569">Confidence: medium · based on network log, DOM snapshot and source diff</div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">View source diff</button>
+                  <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #CBD3E1; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Report as bug</button>
+                  <button type="button" style="height: 32px; padding: 0 12px; border: none; border-radius: 7px; background: #7C5CFF; color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">Propose spec update for review</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, tab: 'Error' }; }
+  renderVals() {
+    const { sel, tab } = this.state;
+    const data = [
+      ['failed', 'pay with expired card shows "Card expired"', 'payment.spec.ts', '6.1s', 'Error: expect(locator).toHaveText(expected)\n\nLocator:  getByRole(\'alert\')\nExpected: "Card expired"\nReceived: "Payment failed"\n\n  at payment.spec.ts:42:31'],
+      ['failed', 'apply expired coupon shows reason', 'coupon.spec.ts', '2.0s', 'Error: expect(locator).toHaveText(expected)\n\nLocator:  getByTestId(\'coupon-error\')\nExpected: "Coupon expired on 30 Nov"\nReceived: "Payment failed"\n\n  at coupon.spec.ts:18:27'],
+      ['flaky', 'guest checkout with saved address', 'checkout.spec.ts', '4.8s', ''],
+      ['passed', 'guest checkout with new address', 'checkout.spec.ts', '3.3s', ''],
+      ['passed', 'pay with valid Visa test card', 'payment.spec.ts', '3.9s', ''],
+      ['passed', 'Luhn-invalid card shows inline error', 'payment.spec.ts', '1.2s', ''],
+      ['passed', 'CVC with 2 digits blocks submit', 'payment.spec.ts', '1.1s', ''],
+      ['passed', 'address form requires postcode', 'address.spec.ts', '1.4s', ''],
+      ['passed', 'remove last cart item shows empty cart', 'cart.spec.ts', '2.2s', '']
+    ];
+    const ic = { failed: ['✕', '#B91C1C', '#FDECEC'], flaky: ['!', '#B45309', '#FDF4E6'], passed: ['✓', '#15803D', '#EAF7EF'] };
+    const tests = data.map(([status, title, file, time], i) => ({
+      title, file, time, icon: ic[status][0], current: i === sel ? 'true' : 'false',
+      pick: () => this.setState({ sel: i, tab: data[i][0] === 'failed' ? 'Error' : 'Logs' }),
+      iconStyle: 'width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:' + ic[status][1] + ';background:' + ic[status][2] + ';',
+      style: 'width:100%;display:flex;align-items:center;gap:10px;padding:8px;border:none;border-radius:8px;font:inherit;cursor:pointer;' + (i === sel ? 'background:#EDF0FF;' : 'background:transparent;')
+    }));
+    const s = data[sel];
+    const failed = s[0] === 'failed';
+    const tabNames = failed ? ['Error', 'Screenshots', 'Logs', 'Data', 'AI analysis'] : ['Logs', 'Data'];
+    const cur = tabNames.includes(tab) ? tab : tabNames[0];
+    const tabs = tabNames.map((label) => ({ label, selected: label === cur ? 'true' : 'false', pick: () => this.setState({ tab: label }),
+      style: 'height:40px;padding:0 12px;border:none;background:transparent;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;' +
+        (label === cur ? (label === 'AI analysis' ? 'color:#6B46F0;' : 'color:#0F172A;') + 'font-weight:600;box-shadow:inset 0 -2px 0 ' + (label === 'AI analysis' ? '#7C5CFF' : '#4F6BFF') + ';' : 'color:#64748B;font-weight:500;') }));
+    return {
+      tests, tabs, sel: { title: s[1], file: s[2], time: s[3], error: s[4] },
+      isPassed: s[0] !== 'failed', showError: failed && cur === 'Error', showShot: cur === 'Screenshots',
+      showLogs: cur === 'Logs', showData: cur === 'Data', showAi: cur === 'AI analysis'
+    };
+  }
+}
+</script>
+</body>
+</html>

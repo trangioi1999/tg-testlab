@@ -1,0 +1,14 @@
+{
+  "name": "tg-testlab-ui-mockups",
+  "version": "1.0.0",
+  "description": "Standalone HTML export of the TG TestLab UI mockups",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "screenshots": "node tools/screenshots.mjs"
+  },
+  "dependencies": {
+    "htmlparser2": "^9.1.0"
+  },
+  "private": true,
+  "type": "module"
+}
