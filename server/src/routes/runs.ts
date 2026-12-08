@@ -26,10 +26,13 @@ export function runRoutes(queue: RunQueue, store: RunStore, who: () => Promise<s
     app.post(ROUTES.startRun.path, async (req) => {
       const body = StartRun.parse(req.body) as StartRunRequest;
       if (body.kind !== 'api' && body.kind !== 'ticket' && !body.workflowIds?.length) throw new StoreError('VALIDATION', 'Chọn ít nhất một workflow');
+      await deps.store.get('environment', body.env).catch(() => { throw new StoreError('NOT_FOUND', `Không có môi trường ${body.env}`); });
       let title: string | undefined;
       if (body.kind === 'workflow') {
         const all = await deps.store.list<Workflow>('workflow');
-        title = body.workflowIds!.map((id) => all.items.find((w) => w.data.id === id)?.data.name ?? id).join(', ');
+        const missing = body.workflowIds!.filter((id) => !all.items.some((w) => w.data.id === id));
+        if (missing.length) throw new StoreError('NOT_FOUND', `Không có workflow ${missing.join(', ')}`);
+        title = body.workflowIds!.map((id) => all.items.find((w) => w.data.id === id)!.data.name).join(', ');
       }
       if (body.kind === 'ticket') title = `${body.ticket ?? 'Ticket'}: ${body.workflowIds?.length ?? 0} workflow, ${body.services?.length ?? 0} service`;
       const s = queue.enqueue(body, await who(), title);

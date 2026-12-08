@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import type { TicketAnalysis } from '@tg/shared';
 import { API_CLIENT, ConflictError } from '../../api/api-client.token';
 import { AppStateService } from '../../shell/app-state.service';
@@ -374,7 +374,8 @@ export class TicketTestingComponent implements OnInit {
   readonly appState = inject(AppStateService);
   private readonly router = inject(Router);
 
-  readonly ticketKey = signal('BPA-1284');
+  /** From ?key= (links from Jira or a run), else empty until the user types one. */
+  readonly ticketKey = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('key') ?? '');
   readonly loading = signal(true);
   readonly loadError = signal<string | null>(null);
   readonly analysis = signal<TicketAnalysis | null>(null);
@@ -387,8 +388,8 @@ export class TicketTestingComponent implements OnInit {
   readonly draftsSaved = signal(false);
   readonly savingDrafts = signal(false);
 
-  readonly envId = computed(() => this.appState.selectedEnv() || 'uat');
-  readonly envLabel = computed(() => this.envId().toUpperCase());
+  readonly envId = computed(() => this.appState.selectedEnv());
+  readonly envLabel = computed(() => this.appState.environments().find((e) => e.id === this.envId())?.name ?? (this.envId().toUpperCase() || '…'));
 
   readonly selectedCount = computed(() => {
     const data = this.analysis();
@@ -398,6 +399,7 @@ export class TicketTestingComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    void this.appState.load();
     void this.analyze();
   }
 
@@ -450,7 +452,7 @@ export class TicketTestingComponent implements OnInit {
     try {
       const { runId } = await this.api.startRun({
         kind: 'ticket',
-        env: this.envId(),
+        env: await this.appState.env(),
         ticket: data.ticket.key,
         workflowIds: workflowIds.length ? workflowIds : undefined,
         services: services.length ? services : undefined,

@@ -9,7 +9,8 @@
     "test": "vitest run",
     "dev": "tsx watch src/main.ts",
     "start": "tsx src/main.ts",
-    "testlab": "tsx src/cli.ts"
+    "testlab": "tsx src/cli.ts",
+    "demo": "tsx src/testing/demo.ts"
   },
   "dependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",

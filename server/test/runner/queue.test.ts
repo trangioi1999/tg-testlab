@@ -50,7 +50,9 @@ describe('RunQueue', () => {
     const e1 = await collect(q.events(first.id));
     expect(e1.at(-1)).toMatchObject({ type: 'ended', summary: { status: 'failed' } });
     expect(e1.some((e) => e.type === 'log' && e.line.includes('code 1'))).toBe(true);
-    expect((await store.get(first.id)).tree.map((n) => n.id)).toEqual(['a']);
+    const saved = (await store.get(first.id)).tree;
+    expect(saved.map((n) => n.id)).toEqual(['a', 'run-error']);
+    expect(saved[1]!.error!.message).toBe('Lần chạy lỗi: child exited with code 1');
     expect((await collect(q.events(second.id))).at(-1)).toMatchObject({ summary: { status: 'passed' } });
   });
 

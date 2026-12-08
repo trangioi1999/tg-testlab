@@ -8,7 +8,7 @@ import { analyzeTicket, failuresOf, runComment } from '../tickets/analyze.js';
 
 const Key = z.object({ key: z.string().regex(/^[A-Z][A-Z0-9_]+-\d+$/, 'Mã ticket không hợp lệ') });
 
-export function ticketRoutes(runs: RunStore) {
+export function ticketRoutes(runs: RunStore, claudeBin?: string) {
   return async (app: FastifyInstance, deps: AppDeps): Promise<void> => {
     const clients = async () => {
       const jira = deps.jira ? await deps.jira() : null;
@@ -21,7 +21,7 @@ export function ticketRoutes(runs: RunStore) {
     app.get(ROUTES.analyzeTicket.path, async (req) => {
       const { key } = Key.parse(req.params);
       const { jira, gitlab } = await clients();
-      const ai = deps.aiAvailable && (await deps.aiAvailable().catch(() => false)) ? { timeoutMs: 120_000 } : undefined;
+      const ai = deps.aiAvailable && (await deps.aiAvailable().catch(() => false)) ? { timeoutMs: 120_000, ...(claudeBin ? { bin: claudeBin } : {}) } : undefined;
       return analyzeTicket(key, {
         rootDir: deps.rootDir, jira, gitlab,
         project: (await deps.store.get<Project>('project', 'project')).data,

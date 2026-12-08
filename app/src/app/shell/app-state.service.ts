@@ -9,17 +9,26 @@ export class AppStateService {
   readonly status = signal<Status | null>(null);
   readonly project = signal<Project | null>(null);
   readonly environments = signal<Environment[]>([]);
-  readonly selectedEnv = signal<string>('uat');
+  /** '' until the environment list has loaded; the choice is remembered on this machine. */
+  readonly selectedEnv = signal<string>(localStorage.getItem('tl.env') ?? '');
   readonly workflowsCount = signal<number>(0);
   readonly runningRun = signal<RunSummary | null>(null);
   readonly syncing = signal<boolean>(false);
   readonly currentUser = signal<string>(FIXTURES.currentUser);
   readonly initialized = signal<boolean>(false);
 
-  async load(): Promise<void> {
-    if (this.initialized()) return;
+  private loaded?: Promise<void>;
+
+  load(): Promise<void> {
     this.initialized.set(true);
-    await this.refresh();
+    this.loaded ??= this.refresh();
+    return this.loaded;
+  }
+
+  /** The selected environment id, after the environment list is known ('' if the project has none). */
+  async env(): Promise<string> {
+    await this.load();
+    return this.selectedEnv();
   }
 
   async refresh(): Promise<void> {
@@ -41,7 +50,8 @@ export class AppStateService {
       const envs = envsRes.value.items.map((i) => i.data);
       this.environments.set(envs);
       if (envs.length > 0 && !envs.some((e) => e.id === this.selectedEnv())) {
-        this.selectedEnv.set(envs[0]!.id);
+        // Nothing remembered: the team tests on UAT by default, else the first environment.
+        this.selectedEnv.set((envs.find((e) => e.id === 'uat') ?? envs[0]!).id);
       }
     }
     if (wfsRes.status === 'fulfilled') {
@@ -54,6 +64,7 @@ export class AppStateService {
 
   setEnv(envId: string): void {
     this.selectedEnv.set(envId);
+    localStorage.setItem('tl.env', envId);
   }
 
   async syncGit(): Promise<void> {

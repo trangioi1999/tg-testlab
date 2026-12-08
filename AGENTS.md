@@ -22,7 +22,7 @@ Mockups: `design/poc-mockups/` (open `screens/<Screen>.html` in a browser; PNGs 
 Build the UI against `@tg/shared`:
 - `ApiClient` interface and `ROUTES` in `shared/src/api.ts`, event types in `shared/src/events.ts`, schemas/types in `shared/src/schemas/`.
 - `FIXTURES` in `shared/src/fixtures.ts`: data that matches every mockup. Your `FixtureApiClient` serves it (with ~300 ms latency, and the `liveScript` replayed as a fake `EventSource`).
-- The server does not exist yet. The app must run fully on fixtures: `npm run dev -w app` (use `environment.api = 'fixture'`).
+- The app runs on fixtures with `npm run dev:fixture -w app` (configuration `fixture`), and against the local server with `npm run dev -w app` (`environment.api = 'http'`, proxy to 127.0.0.1:4321).
 
 ### Rules
 - Angular latest stable, standalone components, signals, new control flow (`@if`, `@for`), `OnPush`. Angular CDK allowed. No other UI kit, no Tailwind needed: plain CSS with tokens.

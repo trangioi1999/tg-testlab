@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { Page } from 'playwright';
 import type { FastifyInstance } from 'fastify';
 import { ROUTES, SSE_PATHS, type Environment, type LiveCommand, type Workflow } from '@tg/shared';
 import { z } from 'zod';
@@ -27,6 +29,23 @@ async function apiTemplates(deps: AppDeps): Promise<string[]> {
   return out;
 }
 
+type StepFn = (page: Page, ctx: { shared: Record<string, unknown>; with: Record<string, unknown>; waitForApi: (spec: string, timeoutMs?: number) => Promise<unknown> }) => Promise<void>;
+
+/** Run a registered step (tests/steps) inside the live browser: same code as a Playwright run. */
+function stepRunner(rootDir: string, env: Environment) {
+  const shared: Record<string, unknown> = {};
+  const url = (p: string) => pathToFileURL(join(rootDir, p)).href;
+  return async (run: string, page: Page, withData: Record<string, unknown>) => {
+    const { getStep } = await import(url('tests/fixtures/registry.ts')) as { getStep: (r: string) => StepFn };
+    await import(`${url('tests/steps/index.ts')}?t=${Date.now()}`); // picks up steps approved since the last call
+    const { apiMatcher } = await import(url('tests/fixtures/lab.ts')) as { apiMatcher: (base: string, spec: string) => (r: unknown) => boolean };
+    await getStep(run)(page, {
+      shared, with: withData,
+      waitForApi: (spec, timeoutMs = 15_000) => page.waitForResponse(apiMatcher(env.apiBaseUrl, spec) as never, { timeout: timeoutMs }),
+    });
+  };
+}
+
 export function liveRoutes(opts: { headless?: boolean } = {}) {
   return async (app: FastifyInstance, deps: AppDeps): Promise<void> => {
     const sessions = new Map<string, LiveSession>();
@@ -40,6 +59,7 @@ export function liveRoutes(opts: { headless?: boolean } = {}) {
       const id = randomUUID();
       const live = new LiveSession({
         id, workflow: wf, env, draftsDir, headless: opts.headless ?? false,
+        runStep: stepRunner(deps.rootDir, env),
         apiTemplates: await apiTemplates(deps),
         credentials: credentialsResolver(wf, env, deps.store, deps.secrets),
         saveWorkflow: async (w) => {

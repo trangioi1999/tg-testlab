@@ -430,7 +430,7 @@ export class LiveSessionComponent implements OnInit, OnDestroy {
       this.workflow.set(wfRev.data);
       this.currentStepIndex.set(wfRev.data.steps.length > 1 ? 1 : 0);
 
-      const env = this.appState.selectedEnv() || 'uat';
+      const env = await this.appState.env();
       const { sessionId } = await this.api.startLive(wfRev.data.id, env);
       this.sessionId.set(sessionId);
       this.connectSse(sessionId);

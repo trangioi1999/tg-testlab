@@ -26,6 +26,9 @@ describe('TicketTestingComponent', () => {
     await render(TicketTestingComponent, {
       providers: [provideRouter([]), { provide: API_CLIENT, useValue: client }],
     });
+    const keyInput = screen.getByLabelText('Mã ticket');
+    fireEvent.input(keyInput, { target: { value: 'BPA-1284' } });
+    fireEvent.submit(keyInput.closest('form')!);
 
     const runBtn = await screen.findByRole('button', { name: 'Chạy 3 mục trên UAT' });
     expect(runBtn).toBeTruthy();
@@ -45,6 +48,9 @@ describe('TicketTestingComponent', () => {
     await render(TicketTestingComponent, {
       providers: [provideRouter([]), { provide: API_CLIENT, useValue: client }],
     });
+    const keyInput = screen.getByLabelText('Mã ticket');
+    fireEvent.input(keyInput, { target: { value: 'BPA-1284' } });
+    fireEvent.submit(keyInput.closest('form')!);
 
     const aiSection = await screen.findByTestId('ai-drafts-panel');
     expect(aiSection.classList.contains('ai-panel')).toBe(true);

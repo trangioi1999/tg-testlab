@@ -59,7 +59,7 @@ import { ActorLaneComponent } from '../lane/actor-lane';
             <a class="btn" routerLink="/test-cases">Sinh test case</a>
             <a class="btn" [routerLink]="['/workflows', rev.data.id, 'live']">Ghi lại hoặc làm tay</a>
             <a class="btn btn-ai" [routerLink]="['/workflows', rev.data.id, 'review']">Duyệt code AI</a>
-            <button type="button" class="btn btn-p" [disabled]="startingRun()" (click)="runOnEnv()">
+            <button type="button" class="btn btn-p" [disabled]="startingRun() || !envId()" (click)="runOnEnv()">
               Chạy trên {{ envLabel() }}
             </button>
           </div>
@@ -335,8 +335,8 @@ export class WorkflowDetailComponent implements OnInit {
     remote: Revisioned<Workflow>;
   } | null>(null);
 
-  readonly envId = computed(() => this.appState.selectedEnv() || 'uat');
-  readonly envLabel = computed(() => this.envId().toUpperCase());
+  readonly envId = computed(() => this.appState.selectedEnv());
+  readonly envLabel = computed(() => this.appState.environments().find((e) => e.id === this.envId())?.name ?? (this.envId().toUpperCase() || '…'));
 
   readonly roleUsersForEnv = computed(() => {
     const rolesMap = this.roles()?.roles ?? {};

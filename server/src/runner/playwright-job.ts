@@ -37,8 +37,9 @@ export function playwrightArgs(req: StartRunRequest): string[] {
 /** Executor that runs `playwright test` in tests/ with the TestLab reporter (events over IPC). */
 export function playwrightExecutor(opts: PlaywrightJobOptions): Executor {
   const testsDir = join(opts.rootDir, 'tests');
-  const cli = createRequire(join(realpathSync(testsDir), 'package.json')).resolve('@playwright/test/cli');
+  let cli: string | undefined;
   return async (summary, runDir, emit, signal) => {
+    cli ??= createRequire(join(realpathSync(testsDir), 'package.json')).resolve('@playwright/test/cli');
     const req = opts.request(summary.id);
     if (!req) throw new Error(`Không có yêu cầu cho ${summary.id}`);
     const env = (await opts.store.get<Environment>('environment', req.env)).data;

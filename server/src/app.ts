@@ -33,6 +33,8 @@ export interface AppDeps {
   checkUser?: (env: string, username: string) => Promise<UserHealth>;
   /** Extra route plugins added by later tasks (runner, live, openapi, tickets). */
   plugins?: ((app: FastifyInstance, deps: AppDeps) => Promise<void>)[];
+  /** Built Angular app; default: app/dist/app/browser next to this server package (not the data repo). */
+  appDist?: string;
 }
 
 const LOCAL = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
@@ -55,12 +57,14 @@ export async function createApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(settingsRoutes, { deps });
   for (const p of deps.plugins ?? []) await p(app, deps);
 
-  const dist = join(deps.rootDir, 'app/dist/app/browser');
-  const hasApp = existsSync(join(dist, 'index.html'));
-  if (hasApp) await app.register(fastifyStatic, { root: dist, wildcard: false });
+  const dist = deps.appDist ?? join(import.meta.dirname, '../../app/dist/app/browser');
+  // wildcard: files are looked up per request, so a rebuilt app (new hashed names) is served without a restart.
+  if (existsSync(dist)) await app.register(fastifyStatic, { root: dist, wildcard: true });
 
   app.setNotFoundHandler(async (req, reply) => {
-    if (req.url.startsWith('/api/') || !hasApp || req.method !== 'GET') {
+    const path = req.url.split('?')[0]!;
+    // Unknown API routes, non-GET and missing assets (/x.js) get a JSON 404; other paths are app routes.
+    if (path.startsWith('/api/') || req.method !== 'GET' || /\.[a-z0-9]+$/i.test(path) || !existsSync(join(dist, 'index.html'))) {
       return reply.status(404).send({ code: 'NOT_FOUND', message: `Không có đường dẫn ${req.method} ${req.url.split('?')[0]}` });
     }
     return reply.type('text/html').send(await readFile(join(dist, 'index.html')));

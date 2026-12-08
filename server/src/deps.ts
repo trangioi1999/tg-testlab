@@ -36,6 +36,7 @@ export async function buildRuntime(rootDir: string, env: NodeJS.ProcessEnv = pro
   const project = async () => (await store.get<Project>('project', 'project').catch(() => null))?.data ?? null;
 
   let aiCache: boolean | undefined;
+  const claudeBin = env['TESTLAB_CLAUDE_BIN'] || 'claude';
   const secrets = new SecretsFile(join(rootDir, 'secrets.enc.yaml'), key);
   const who = async () => (await run('git', ['config', 'user.name'], { cwd: rootDir }).then((r) => r.stdout.trim(), () => '')) || process.env['USER'] || 'Tôi';
 
@@ -51,7 +52,7 @@ export async function buildRuntime(rootDir: string, env: NodeJS.ProcessEnv = pro
   await queue.init();
 
   const deps: AppDeps = {
-    plugins: [runRoutes(queue, runStore, who), openapiRoutes, liveRoutes(), aiRoutes(), ticketRoutes(runStore)],
+    plugins: [runRoutes(queue, runStore, who), openapiRoutes, liveRoutes({ headless: env['TESTLAB_LIVE_HEADLESS'] === '1' }), aiRoutes({ timeoutMs: 180_000, bin: claudeBin }), ticketRoutes(runStore, claudeBin)],
     rootDir,
     store,
     git: new GitSync(rootDir),
@@ -68,7 +69,7 @@ export async function buildRuntime(rootDir: string, env: NodeJS.ProcessEnv = pro
       return p && token ? new JiraClient({ deployment: p.jira.deployment, baseUrl: p.jira.baseUrl, token }) : null;
     },
     aiAvailable: async () => {
-      if (aiCache === undefined) aiCache = await run('claude', ['--version'], { timeout: 5000 }).then(() => true, () => false);
+      if (aiCache === undefined) aiCache = await run(claudeBin, ['--version'], { timeout: 5000 }).then(() => true, () => false);
       return aiCache;
     },
   };

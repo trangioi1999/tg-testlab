@@ -23,7 +23,7 @@ export function extractJson(text: string): unknown {
  */
 export function runClaude(prompt: string, opts: ClaudeOptions): Promise<unknown> {
   return new Promise((resolve, reject) => {
-    const child = execFile(opts.bin ?? process.env['TESTLAB_CLAUDE_BIN'] ?? 'claude', ['-p', prompt, '--output-format', 'json'],
+    const child = execFile(opts.bin ?? 'claude', ['-p', prompt, '--output-format', 'json'],
       { cwd: opts.cwd, timeout: opts.timeoutMs, maxBuffer: 20 * 1024 * 1024 },
       (err, stdout) => {
         if (err) {

@@ -135,9 +135,13 @@ describe('server app', () => {
     await mkdir(dist, { recursive: true });
     await writeFile(join(dist, 'index.html'), '<!doctype html><title>TG TestLab</title>');
     const { createApp } = await import('../src/app.js');
-    h = { ...h2, app: await createApp(h2.deps) };
+    h = { ...h2, app: await createApp({ ...h2.deps, appDist: dist }) };
     const page = await h.app.inject({ method: 'GET', url: '/workflows/abc' });
     expect(page.statusCode).toBe(200);
     expect(page.body).toContain('TG TestLab');
+    await writeFile(join(dist, 'main-NEW.js'), 'console.log(1)');
+    const js = await h.app.inject({ method: 'GET', url: '/main-NEW.js' });
+    expect(js.headers['content-type']).toContain('javascript');
+    expect((await h.app.inject({ method: 'GET', url: '/main-OLD.js' })).statusCode).toBe(404);
   });
 });

@@ -1,3 +1,3 @@
 export const environment = {
-  api: 'fixture' as 'http' | 'fixture',
+  api: 'http' as 'http' | 'fixture',
 };

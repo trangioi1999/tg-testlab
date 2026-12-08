@@ -328,7 +328,7 @@ export class WorkflowsListComponent implements OnInit {
     try {
       const { runId } = await this.api.startRun({
         kind: 'workflow',
-        env: this.appState.selectedEnv() || 'uat',
+        env: await this.appState.env(),
         workflowIds: [id],
       });
       await this.router.navigate(['/runs', runId]);

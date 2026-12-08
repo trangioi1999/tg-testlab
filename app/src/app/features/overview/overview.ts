@@ -337,7 +337,7 @@ export class OverviewComponent implements OnInit {
   readonly openApi = signal<OpenApiOverview | null>(null);
   readonly runs = signal<RunSummary[]>([]);
 
-  readonly envLabel = computed(() => (this.appState.selectedEnv() || 'uat').toUpperCase());
+  readonly envLabel = computed(() => this.appState.environments().find((e) => e.id === this.appState.selectedEnv())?.name ?? (this.appState.selectedEnv().toUpperCase() || '…'));
   readonly defaultLiveId = computed(() => this.workflows()[1]?.id ?? this.workflows()[0]?.id ?? 'new');
   readonly runningRun = computed(() => this.runs().find((r) => r.status === 'running') ?? null);
   readonly runningWorkflow = computed(() => {

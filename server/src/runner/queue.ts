@@ -124,7 +124,9 @@ export class RunQueue {
         if (err instanceof CancelError) return this.finish(r, 'cancelled');
         const msg = err instanceof TimeoutError ? `Quá thời gian (${Math.round(err.ms / 60_000) || '<1'} phút), đã dừng lần chạy.` : `Lần chạy lỗi: ${(err as Error).message ?? String(err)}`;
         this.emit(r, { type: 'log', line: msg });
-        this.finish(r, 'failed');
+        // Persist the reason as a node, so the run page shows it (logs are not saved).
+        this.emit(r, { type: 'node', node: { id: 'run-error', label: 'Lần chạy', kind: 'workflow', status: 'failed', durationMs: 0, error: { message: msg }, artifacts: {}, children: [] } });
+        return this.finish(r, 'failed');
       })
       .finally(async () => {
         clearTimeout(timer);

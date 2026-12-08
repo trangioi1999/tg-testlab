@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, effect, untracked } from '@angular/core';
 import type {
   ImportPreview,
   Revisioned,
@@ -142,9 +142,9 @@ type UsersTab = 'users' | 'roles' | 'import';
                 <thead>
                   <tr>
                     <th scope="col">Role</th>
-                    <th scope="col">Dev</th>
-                    <th scope="col">Staging</th>
-                    <th scope="col">UAT</th>
+                    @for (env of appState.environments(); track env.id) {
+                      <th scope="col">{{ env.name }}</th>
+                    }
                     <th scope="col">Dùng trong</th>
                   </tr>
                 </thead>
@@ -152,51 +152,27 @@ type UsersTab = 'users' | 'roles' | 'import';
                   @for (roleName of roleNames(); track roleName) {
                     <tr>
                       <td class="role-name">{{ roleName }}</td>
-                      <td>
-                        <select
-                          class="f mono role-select"
-                          [attr.aria-label]="'User Dev cho ' + roleName"
-                          [value]="roleMapping(roleName, 'dev')"
-                          (change)="onRoleMappingChange(roleName, 'dev', $event)"
-                        >
-                          <option value="">Chưa gán</option>
-                          @if (roleMapping(roleName, 'dev')) {
-                            <option [value]="roleMapping(roleName, 'dev')">
-                              {{ roleMapping(roleName, 'dev') }}
-                            </option>
-                          }
-                        </select>
-                      </td>
-                      <td>
-                        <select
-                          class="f mono role-select"
-                          [attr.aria-label]="'User Staging cho ' + roleName"
-                          [value]="roleMapping(roleName, 'staging')"
-                          (change)="onRoleMappingChange(roleName, 'staging', $event)"
-                        >
-                          <option value="">Chưa gán</option>
-                          @if (roleMapping(roleName, 'staging')) {
-                            <option [value]="roleMapping(roleName, 'staging')">
-                              {{ roleMapping(roleName, 'staging') }}
-                            </option>
-                          }
-                        </select>
-                      </td>
-                      <td>
-                        <select
-                          class="f mono role-select"
-                          [class.cell-unhealthy]="isUnhealthy(roleMapping(roleName, 'uat'))"
-                          [attr.data-unhealthy]="isUnhealthy(roleMapping(roleName, 'uat')) ? 'true' : null"
-                          [attr.aria-label]="'User UAT cho ' + roleName"
-                          [value]="roleMapping(roleName, 'uat')"
-                          (change)="onRoleMappingChange(roleName, 'uat', $event)"
-                        >
-                          <option value="">Chưa gán</option>
-                          @for (u of users(); track u.data.username) {
-                            <option [value]="u.data.username">{{ u.data.username }}</option>
-                          }
-                        </select>
-                      </td>
+                      @for (env of appState.environments(); track env.id) {
+                        <td>
+                          <select
+                            class="f mono role-select"
+                            [class.cell-unhealthy]="env.id === envId() && isUnhealthy(roleMapping(roleName, env.id))"
+                            [attr.data-unhealthy]="env.id === envId() && isUnhealthy(roleMapping(roleName, env.id)) ? 'true' : null"
+                            [attr.aria-label]="'User ' + env.name + ' cho ' + roleName"
+                            [value]="roleMapping(roleName, env.id)"
+                            (change)="onRoleMappingChange(roleName, env.id, $event)"
+                          >
+                            <option value="">Chưa gán</option>
+                            @if (env.id === envId()) {
+                              @for (u of users(); track u.data.username) {
+                                <option [value]="u.data.username">{{ u.data.username }}</option>
+                              }
+                            } @else if (roleMapping(roleName, env.id)) {
+                              <option [value]="roleMapping(roleName, env.id)">{{ roleMapping(roleName, env.id) }}</option>
+                            }
+                          </select>
+                        </td>
+                      }
                       <td class="muted">{{ workflowUsageCount(roleName) }} workflow</td>
                     </tr>
                   }
@@ -373,9 +349,9 @@ type UsersTab = 'users' | 'roles' | 'import';
     }
   `,
 })
-export class UsersComponent implements OnInit {
+export class UsersComponent {
   private readonly api = inject(API_CLIENT);
-  private readonly appState = inject(AppStateService);
+  protected readonly appState = inject(AppStateService);
 
   readonly activeTab = signal<UsersTab>('users');
   readonly loading = signal(true);
@@ -393,7 +369,7 @@ export class UsersComponent implements OnInit {
   readonly importError = signal<string | null>(null);
   readonly committingImport = signal(false);
 
-  readonly envId = computed(() => this.appState.selectedEnv() || 'uat');
+  readonly envId = computed(() => this.appState.selectedEnv());
   readonly envLabel = computed(() => {
     const id = this.envId();
     return this.appState.environments().find((e) => e.id === id)?.name ?? id.toUpperCase();
@@ -409,11 +385,16 @@ export class UsersComponent implements OnInit {
     () => this.importPreview()?.rows.filter((r) => r.result === 'error').length ?? 0,
   );
 
-  ngOnInit(): void {
-    void this.loadData();
-  }
+  /** Load once the environment is known, and again whenever it changes in the topbar. */
+  private readonly reloadOnEnv = effect(() => {
+    if (!this.envId()) { void untracked(() => this.appState.load()); return; }
+    untracked(() => void this.loadData());
+  });
+
+  private loadSeq = 0;
 
   async loadData(): Promise<void> {
+    const seq = ++this.loadSeq;
     this.loading.set(true);
     this.loadError.set(null);
     try {
@@ -422,13 +403,15 @@ export class UsersComponent implements OnInit {
         this.api.getRoles(),
         this.api.listWorkflows(),
       ]);
+      if (seq !== this.loadSeq) return; // a newer load (other environment) is in flight
       this.users.set(usersRes.items);
       this.rolesRev.set(rolesRes);
       this.workflows.set(wfsRes.items.map((w) => w.data));
     } catch (err: unknown) {
+      if (seq !== this.loadSeq) return;
       this.loadError.set(err instanceof Error ? err.message : 'Không tải được danh sách users');
     } finally {
-      this.loading.set(false);
+      if (seq === this.loadSeq) this.loading.set(false);
     }
   }
 
