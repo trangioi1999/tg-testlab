@@ -7,6 +7,8 @@ import { SettingsComponent } from './features/settings/settings';
 import { UsersComponent } from './features/users/users';
 import { WorkflowsListComponent } from './features/workflows/list/workflows-list';
 import { WorkflowDetailComponent } from './features/workflows/detail/workflow-detail';
+import { LiveSessionComponent } from './features/live/live-session';
+import { AiReviewComponent } from './features/review/ai-review';
 
 export const routes: Routes = [
   { path: 'setup', component: SetupComponent },
@@ -17,8 +19,8 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', component: PlaceholderComponent, data: { title: 'Tổng quan' } },
       { path: 'workflows', component: WorkflowsListComponent },
       { path: 'workflows/:id', component: WorkflowDetailComponent },
-      { path: 'workflows/:id/live', component: PlaceholderComponent, data: { title: 'Phiên ghi trực tiếp' } },
-      { path: 'workflows/:id/review', component: PlaceholderComponent, data: { title: 'Duyệt code AI' } },
+      { path: 'workflows/:id/live', component: LiveSessionComponent },
+      { path: 'workflows/:id/review', component: AiReviewComponent },
       { path: 'tickets', component: PlaceholderComponent, data: { title: 'Test theo ticket' } },
       { path: 'api-specs', component: PlaceholderComponent, data: { title: 'API specs' } },
       { path: 'runs', component: PlaceholderComponent, data: { title: 'Lần chạy' } },
