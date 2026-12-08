@@ -9,6 +9,8 @@ import { WorkflowsListComponent } from './features/workflows/list/workflows-list
 import { WorkflowDetailComponent } from './features/workflows/detail/workflow-detail';
 import { LiveSessionComponent } from './features/live/live-session';
 import { AiReviewComponent } from './features/review/ai-review';
+import { ApiSpecsComponent } from './features/api-specs/api-specs';
+import { TicketTestingComponent } from './features/tickets/ticket-testing';
 
 export const routes: Routes = [
   { path: 'setup', component: SetupComponent },
@@ -21,8 +23,8 @@ export const routes: Routes = [
       { path: 'workflows/:id', component: WorkflowDetailComponent },
       { path: 'workflows/:id/live', component: LiveSessionComponent },
       { path: 'workflows/:id/review', component: AiReviewComponent },
-      { path: 'tickets', component: PlaceholderComponent, data: { title: 'Test theo ticket' } },
-      { path: 'api-specs', component: PlaceholderComponent, data: { title: 'API specs' } },
+      { path: 'tickets', component: TicketTestingComponent },
+      { path: 'api-specs', component: ApiSpecsComponent },
       { path: 'runs', component: PlaceholderComponent, data: { title: 'Lần chạy' } },
       { path: 'runs/:id', component: PlaceholderComponent, data: { title: 'Chi tiết lần chạy' } },
       { path: 'test-cases', component: PlaceholderComponent, data: { title: 'Test cases' } },
