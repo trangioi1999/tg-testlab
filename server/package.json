@@ -11,7 +11,8 @@
     "start": "tsx src/main.ts"
   },
   "dependencies": {
-    "@tg/shared": "*"
+    "@tg/shared": "*",
+    "simple-git": "^4.2.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
