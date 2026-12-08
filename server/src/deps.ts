@@ -8,6 +8,10 @@ import { GitLabClient } from './integrations/gitlab/gitlab-client.js';
 import { JiraClient } from './integrations/jira/jira-client.js';
 import { LocalConfigFile } from './local-config.js';
 import { checkUserHealth } from './session/check-user.js';
+import { playwrightExecutor } from './runner/playwright-job.js';
+import { RunQueue } from './runner/queue.js';
+import { RunStore } from './runner/run-store.js';
+import { runRoutes } from './routes/runs.js';
 import { SecretsFile } from './secrets/secrets-file.js';
 import { ChainTokenStore, EnvTokenStore, KeychainTokenStore, type TokenStore } from './secrets/token-store.js';
 import { FileStore } from './store/file-store.js';
@@ -24,7 +28,21 @@ export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = proces
 
   let aiCache: boolean | undefined;
   const secrets = new SecretsFile(join(rootDir, 'secrets.enc.yaml'), key);
+  const who = async () => (await run('git', ['config', 'user.name'], { cwd: rootDir }).then((r) => r.stdout.trim(), () => '')) || process.env['USER'] || 'Tôi';
+
+  const runStore = new RunStore(join(rootDir, '.testlab/runs'));
+  const localCfg = await local.get();
+  await runStore.prune(localCfg.keepRunsDays).catch(() => undefined);
+  const queue: RunQueue = new RunQueue(runStore, playwrightExecutor({
+    rootDir, store,
+    request: (id) => queue.request(id),
+    secretKey: () => secrets.currentKey,
+    workers: async () => (await local.get()).workers,
+  }), { defaultSessionMode: localCfg.sessionMode });
+  await queue.init();
+
   return {
+    plugins: [runRoutes(queue, runStore, who)],
     rootDir,
     store,
     git: new GitSync(rootDir),
