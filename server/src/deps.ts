@@ -14,6 +14,8 @@ import { RunStore } from './runner/run-store.js';
 import { runRoutes } from './routes/runs.js';
 import { openapiRoutes } from './routes/openapi.js';
 import { liveRoutes } from './routes/live.js';
+import { aiRoutes } from './routes/ai.js';
+import { ticketRoutes } from './routes/tickets.js';
 import { SecretsFile } from './secrets/secrets-file.js';
 import { ChainTokenStore, EnvTokenStore, KeychainTokenStore, type TokenStore } from './secrets/token-store.js';
 import { FileStore } from './store/file-store.js';
@@ -22,6 +24,11 @@ const run = promisify(execFile);
 
 /** Wire the real dependencies for a repo checkout at `rootDir`. */
 export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = process.env): Promise<AppDeps> {
+  return (await buildRuntime(rootDir, env)).deps;
+}
+
+/** Dependencies plus the run queue, for the server and the CLI. */
+export async function buildRuntime(rootDir: string, env: NodeJS.ProcessEnv = process.env): Promise<{ deps: AppDeps; queue: RunQueue; runStore: RunStore; who: () => Promise<string> }> {
   const store = new FileStore(rootDir);
   const local = new LocalConfigFile(join(rootDir, '.testlab'));
   const key = env['TESTLAB_KEY'] || (await local.readKey());
@@ -43,8 +50,8 @@ export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = proces
   }), { defaultSessionMode: localCfg.sessionMode });
   await queue.init();
 
-  return {
-    plugins: [runRoutes(queue, runStore, who), openapiRoutes, liveRoutes()],
+  const deps: AppDeps = {
+    plugins: [runRoutes(queue, runStore, who), openapiRoutes, liveRoutes(), aiRoutes(), ticketRoutes(runStore)],
     rootDir,
     store,
     git: new GitSync(rootDir),
@@ -65,4 +72,5 @@ export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = proces
       return aiCache;
     },
   };
+  return { deps, queue, runStore, who };
 }

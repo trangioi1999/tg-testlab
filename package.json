@@ -18,7 +18,8 @@
     "build": "npm run build --workspaces --if-present",
     "dev": "npm run dev --workspaces --if-present",
     "start": "npm start -w server",
-    "postinstall": "npm run build -w shared"
+    "postinstall": "npm run build -w shared",
+    "testlab": "npm run testlab -w server --"
   },
   "devDependencies": {
     "eslint": "^10.16.0",

@@ -1,0 +1,30 @@
+# TG TestLab: API smoke tests, started by a pipeline trigger (TestLab "Chạy trên CI" or a backend MR pipeline).
+# Variables expected on the trigger or in CI/CD settings (masked):
+#   TESTLAB_ENV       environment id, e.g. uat
+#   TESTLAB_SERVICE   optional, one service to test (default: all)
+#   TESTLAB_JIRA      optional, ticket key to comment the result on
+#   TESTLAB_KEY       key for secrets.enc.yaml (masked, protected)
+#   JIRA_TOKEN        optional, for the Jira comment (masked)
+api-smoke:
+  image: mcr.microsoft.com/playwright:v1.65.2-noble
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+  variables:
+    CI: "true"
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  cache:
+    key: npm-$CI_COMMIT_REF_SLUG
+    paths: [.npm/]
+  script:
+    - npm ci --ignore-scripts && npm run build -w shared
+    - >
+      npm run testlab -- run api --env "$TESTLAB_ENV"
+      ${TESTLAB_SERVICE:+--service "$TESTLAB_SERVICE"}
+      ${TESTLAB_JIRA:+--jira "$TESTLAB_JIRA"}
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - .testlab/runs/**
+    reports:
+      junit: .testlab/runs/*/junit.xml

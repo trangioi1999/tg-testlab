@@ -8,7 +8,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "dev": "tsx watch src/main.ts",
-    "start": "tsx src/main.ts"
+    "start": "tsx src/main.ts",
+    "testlab": "tsx src/cli.ts"
   },
   "dependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
@@ -27,5 +28,8 @@
     "@types/picomatch": "^4.0.3",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2"
+  },
+  "bin": {
+    "testlab": "src/cli.ts"
   }
 }
