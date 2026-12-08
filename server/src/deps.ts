@@ -7,6 +7,7 @@ import { GitSync } from './git/git-sync.js';
 import { GitLabClient } from './integrations/gitlab/gitlab-client.js';
 import { JiraClient } from './integrations/jira/jira-client.js';
 import { LocalConfigFile } from './local-config.js';
+import { checkUserHealth } from './session/check-user.js';
 import { SecretsFile } from './secrets/secrets-file.js';
 import { ChainTokenStore, EnvTokenStore, KeychainTokenStore, type TokenStore } from './secrets/token-store.js';
 import { FileStore } from './store/file-store.js';
@@ -22,11 +23,13 @@ export async function buildDeps(rootDir: string, env: NodeJS.ProcessEnv = proces
   const project = async () => (await store.get<Project>('project', 'project').catch(() => null))?.data ?? null;
 
   let aiCache: boolean | undefined;
+  const secrets = new SecretsFile(join(rootDir, 'secrets.enc.yaml'), key);
   return {
     rootDir,
     store,
     git: new GitSync(rootDir),
-    secrets: new SecretsFile(join(rootDir, 'secrets.enc.yaml'), key),
+    secrets,
+    checkUser: (envId, username) => checkUserHealth(store, secrets, envId, username),
     tokens,
     local,
     gitlab: async () => {
