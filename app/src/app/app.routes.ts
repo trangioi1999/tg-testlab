@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+import { ShellComponent } from './shell/shell';
+import { PlaceholderComponent } from './features/placeholder';
+import { NotFoundComponent } from './features/not-found';
+
+export const routes: Routes = [
+  { path: 'setup', component: PlaceholderComponent, data: { title: 'Khởi tạo' } },
+  {
+    path: '',
+    component: ShellComponent,
+    children: [
+      { path: '', pathMatch: 'full', component: PlaceholderComponent, data: { title: 'Tổng quan' } },
+      { path: 'workflows', component: PlaceholderComponent, data: { title: 'Workflows' } },
+      { path: 'workflows/:id', component: PlaceholderComponent, data: { title: 'Chi tiết workflow' } },
+      { path: 'workflows/:id/live', component: PlaceholderComponent, data: { title: 'Phiên ghi trực tiếp' } },
+      { path: 'workflows/:id/review', component: PlaceholderComponent, data: { title: 'Duyệt code AI' } },
+      { path: 'tickets', component: PlaceholderComponent, data: { title: 'Test theo ticket' } },
+      { path: 'api-specs', component: PlaceholderComponent, data: { title: 'API specs' } },
+      { path: 'runs', component: PlaceholderComponent, data: { title: 'Lần chạy' } },
+      { path: 'runs/:id', component: PlaceholderComponent, data: { title: 'Chi tiết lần chạy' } },
+      { path: 'test-cases', component: PlaceholderComponent, data: { title: 'Test cases' } },
+      { path: 'users', component: PlaceholderComponent, data: { title: 'Test users và roles' } },
+      { path: 'settings', component: PlaceholderComponent, data: { title: 'Cài đặt' } },
+      { path: '**', component: NotFoundComponent },
+    ],
+  },
+];
